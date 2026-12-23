@@ -3,6 +3,15 @@ name: STUDIO 808 Android APK
 on:
   push:
     branches: [main]
+    paths:
+      - ".github/workflows/android-apk.yml"
+      - "android-branding/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "src/**"
+      - "crates/**"
+      - "tools/android/**"
+      - "assets/icons/**"
   workflow_dispatch:
 
 permissions:
