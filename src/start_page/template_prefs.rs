@@ -67,14 +67,14 @@ impl Entry {
 }
 
 pub fn prefs_file() -> PathBuf {
-    match std::env::var_os("STUDIO 808_TEMPLATE_PREFS") {
+    match std::env::var_os("RUSTUDIO_TEMPLATE_PREFS") {
         Some(p) => PathBuf::from(p),
         None => rustudio_core::paths::config().join("rustudio").join("templates.json"),
     }
 }
 
 fn store_dir() -> PathBuf {
-    match std::env::var_os("STUDIO 808_TEMPLATE_PREFS") {
+    match std::env::var_os("RUSTUDIO_TEMPLATE_PREFS") {
         Some(p) => PathBuf::from(p).with_extension("d"),
         None => rustudio_core::paths::data().join("rustudio").join("templates"),
     }
@@ -330,7 +330,7 @@ mod tests {
         let dir = std::env::temp_dir().join(format!("rustudio-tpl-{}", std::process::id()));
         std::fs::create_dir_all(&dir).unwrap();
         // SAFETY: only this test reads the variable.
-        unsafe { std::env::set_var("STUDIO 808_TEMPLATE_PREFS", dir.join("templates.json")) };
+        unsafe { std::env::set_var("RUSTUDIO_TEMPLATE_PREFS", dir.join("templates.json")) };
         let roblox = measured();
         let mut p = TemplatePrefs::default();
         assert_eq!(p.entries(&roblox)[0].key(), "r:95206881");

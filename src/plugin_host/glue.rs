@@ -892,7 +892,7 @@ impl Editor {
         let uid = self.game.account.user_id().unwrap_or_else(|| {
             static FALLBACK_UID: std::sync::OnceLock<u64> = std::sync::OnceLock::new();
             *FALLBACK_UID.get_or_init(|| {
-                if std::env::var_os("STUDIO 808_NO_SESSION").is_some() {
+                if std::env::var_os("RUSTUDIO_NO_SESSION").is_some() {
                     0
                 } else {
                     crate::plugin_store::current_user_id()

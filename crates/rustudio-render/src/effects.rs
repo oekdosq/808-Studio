@@ -682,7 +682,7 @@ impl Pose {
 /// RUSTUDIO_FX_POSE_CHECK: every kept pose is read again and compared.
 fn pose_check() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_FX_POSE_CHECK").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_FX_POSE_CHECK").is_some())
 }
 
 /// Where an effect is (read through the document's properties), kept until
@@ -3033,7 +3033,7 @@ fn is_effect(d: &Document, r: Ref) -> bool {
 /// paints magenta where its light differs (world_gui.rs fx_checked).
 fn light_check() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_FX_LIGHT_CHECK").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_FX_LIGHT_CHECK").is_some())
 }
 
 /// Optional env override (`RUSTUDIO_FX_OVERDRAW_BUDGET`) for testing or tuning
@@ -3041,7 +3041,7 @@ fn light_check() -> bool {
 fn overdraw_budget_override() -> Option<f32> {
     static VAL: std::sync::OnceLock<Option<f32>> = std::sync::OnceLock::new();
     *VAL.get_or_init(|| {
-        std::env::var("STUDIO 808_FX_OVERDRAW_BUDGET")
+        std::env::var("RUSTUDIO_FX_OVERDRAW_BUDGET")
             .ok()?
             .parse::<f32>()
             .ok()
@@ -3956,7 +3956,7 @@ impl Effects {
             }
         }
         rustudio_core::bench::add("fx_particles", 0.0, n_particles as u64);
-        if std::env::var_os("STUDIO 808_FX_TRACE").is_some() && (now / 5.0).floor() != ((now - dt as f64) / 5.0).floor() {
+        if std::env::var_os("RUSTUDIO_FX_TRACE").is_some() && (now / 5.0).floor() != ((now - dt as f64) / 5.0).floor() {
             eprintln!(
                 "[fx] sim_seconds={now:.2} live={n_particles} submitted={} overdraw={total_area:.1}/{overdraw_budget:.1} sim={:.3}",
                 particle_budget - budget,

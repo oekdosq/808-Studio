@@ -165,7 +165,7 @@ impl Bridge {
 /// Runs the bridge until stdin closes. `argv`: the arguments after `mcp`.
 pub fn run(argv: &[String]) -> i32 {
     let pid = argv.iter().position(|a| a == "--pid").and_then(|i| argv.get(i + 1)).and_then(|p| p.parse().ok());
-    let token = std::env::var("STUDIO 808_MCP_TOKEN").ok().filter(|t| !t.is_empty()).unwrap_or_else(|| settings::McpSettings::load(settings::path().as_deref()).token);
+    let token = std::env::var("RUSTUDIO_MCP_TOKEN").ok().filter(|t| !t.is_empty()).unwrap_or_else(|| settings::McpSettings::load(settings::path().as_deref()).token);
     let mut b = Bridge { pid, token };
     let stdin = std::io::stdin();
     let mut out = std::io::stdout();
@@ -205,7 +205,7 @@ mod tests {
     #[test]
     fn the_bridge_lists_tools_without_a_window() {
         let dir = std::env::temp_dir().join(format!("rustudio-mcp-bridge-{}", std::process::id()));
-        std::env::set_var("STUDIO 808_MCP_SESSIONS", &dir);
+        std::env::set_var("RUSTUDIO_MCP_SESSIONS", &dir);
         let mut b = Bridge { pid: None, token: "x".into() };
         let init = b.handle(&json!({ "jsonrpc": "2.0", "id": 1, "method": "initialize", "params": { "protocolVersion": "2025-06-18" } })).unwrap();
         assert_eq!(init["result"]["protocolVersion"], "2025-06-18");

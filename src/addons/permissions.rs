@@ -167,7 +167,7 @@ impl PermissionStore {
 
 #[cfg(not(target_arch = "wasm32"))]
 pub fn permissions_file() -> PathBuf {
-    if let Some(p) = std::env::var_os("STUDIO 808_ADDON_PERMISSIONS").filter(|v| !v.is_empty()) {
+    if let Some(p) = std::env::var_os("RUSTUDIO_ADDON_PERMISSIONS").filter(|v| !v.is_empty()) {
         return PathBuf::from(p);
     }
     rustudio_core::paths::config()
@@ -178,7 +178,7 @@ pub fn permissions_file() -> PathBuf {
 #[cfg(not(target_arch = "wasm32"))]
 fn load_store() -> PermissionStore {
     if rustudio_core::deterministic()
-        && std::env::var_os("STUDIO 808_ADDON_PERMISSIONS").is_none()
+        && std::env::var_os("RUSTUDIO_ADDON_PERMISSIONS").is_none()
     {
         return PermissionStore::default();
     }
@@ -200,7 +200,7 @@ fn load_store() -> PermissionStore {
 #[cfg(not(target_arch = "wasm32"))]
 fn save_store(store: &PermissionStore) {
     if rustudio_core::deterministic()
-        && std::env::var_os("STUDIO 808_ADDON_PERMISSIONS").is_none()
+        && std::env::var_os("RUSTUDIO_ADDON_PERMISSIONS").is_none()
     {
         return;
     }

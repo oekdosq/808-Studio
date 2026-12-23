@@ -276,12 +276,12 @@ impl FileSync {
             return;
         }
         self.started = true;
-        let file = if keep || std::env::var_os("STUDIO 808_FILE_SYNC_SETTINGS").is_some() { settings::path() } else { None };
+        let file = if keep || std::env::var_os("RUSTUDIO_FILE_SYNC_SETTINGS").is_some() { settings::path() } else { None };
         self.settings = FileSyncSettings::load(file.as_deref());
         self.settings_file = file;
         // RUSTUDIO_FILE_SYNC_PANEL=sync | settings | project | log | mapping:
         // opens the dock panel from the start on that page (screenshots).
-        if let Ok(v) = std::env::var("STUDIO 808_FILE_SYNC_PANEL") {
+        if let Ok(v) = std::env::var("RUSTUDIO_FILE_SYNC_PANEL") {
             self.open_panel = !v.is_empty() && v != "0";
             match v.as_str() {
                 "settings" => {
@@ -297,7 +297,7 @@ impl FileSync {
                 _ => self.tab = ui::Tab::Sync,
             }
         }
-        if let Ok(v) = std::env::var("STUDIO 808_FILE_SYNC_ATTACH") {
+        if let Ok(v) = std::env::var("RUSTUDIO_FILE_SYNC_ATTACH") {
             let (p, mode) = v.rsplit_once('#').map(|(p, m)| (p.to_string(), Initial::parse(m))).unwrap_or((v.clone(), None));
             if !p.is_empty() {
                 self.env_attach = Some((PathBuf::from(p), mode.unwrap_or(self.settings.initial)));
@@ -406,14 +406,14 @@ impl Editor {
     /// RUSTUDIO_FILE_SYNC_FAKE_LIVE=1 (checks only) treats any place as one,
     /// for File Sync's own rules (prompts, batches); nothing is sent.
     fn file_sync_live(&self) -> bool {
-        self.live_team_create_place().is_some() || std::env::var_os("STUDIO 808_FILE_SYNC_FAKE_LIVE").is_some_and(|v| v == "1")
+        self.live_team_create_place().is_some() || std::env::var_os("RUSTUDIO_FILE_SYNC_FAKE_LIVE").is_some_and(|v| v == "1")
     }
 
     /// Whether the open live Team Create session is still connected and healthy
     /// enough to accept further batched File Sync edits.
     fn file_sync_live_can_send(&self) -> bool {
         self.live_team_create_healthy()
-            || std::env::var_os("STUDIO 808_FILE_SYNC_FAKE_LIVE").is_some_and(|v| v == "1")
+            || std::env::var_os("RUSTUDIO_FILE_SYNC_FAKE_LIVE").is_some_and(|v| v == "1")
     }
 
     /// Aborts an in-flight live batch queue when Team Create disconnects or

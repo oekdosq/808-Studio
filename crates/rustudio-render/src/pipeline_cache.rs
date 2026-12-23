@@ -87,7 +87,7 @@ pub fn is_disabled_for(info: &wgpu::AdapterInfo) -> bool {
 /// it: offscreen.rs `wgpu_options`), or a second time.
 pub fn init(device: &wgpu::Device, info: &wgpu::AdapterInfo, dir: PathBuf) {
     let _ = CACHE.get_or_init(|| {
-        if std::env::var_os("STUDIO 808_NO_PIPELINE_CACHE").is_some() {
+        if std::env::var_os("RUSTUDIO_NO_PIPELINE_CACHE").is_some() {
             return None;
         }
         if !device.features().contains(wgpu::Features::PIPELINE_CACHE) {

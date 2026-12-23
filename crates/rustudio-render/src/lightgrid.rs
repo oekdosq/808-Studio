@@ -1098,7 +1098,7 @@ pub fn build_grid(
     // depend on it, only the sun channel is swept again below)
     let kept = kept.filter(|(st, _, l)| {
         st.origin == origin && st.shadows == shadows && same_terrain(&st.terrain) && l.origin == origin
-            && std::env::var_os("STUDIO 808_LIGHTGRID_FULL").is_none()
+            && std::env::var_os("RUSTUDIO_LIGHTGRID_FULL").is_none()
     });
     if let Some((mut state, occ, mut locals)) = kept {
         let sun_turned = state.sun != sun_bits;

@@ -1308,7 +1308,7 @@ pub fn open_plugins_folder(m: &mut PluginManager) {
     #[cfg(not(any(target_arch = "wasm32", target_os = "android", target_os = "ios")))]
     match m.store.ensure_plugins_dir() {
         Ok(d) => {
-            if std::env::var_os("STUDIO 808_NO_OPEN").is_none() {
+            if std::env::var_os("RUSTUDIO_NO_OPEN").is_none() {
                 let _ = rustudio_core::platform::open_path(&d);
             }
             m.lines.push(super::manager::Line { level: super::watcher::Level::Info, text: format!("Plugins folder: {}", d.display()) });

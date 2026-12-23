@@ -459,7 +459,7 @@ impl SelfTest {
             .zip(ed.game.render_state.as_ref())
             .and_then(|(r, rs)| r.read_frame(rs));
         // RUSTUDIO_LIGHT_DUMP=DIR: the frame each scene was read from (debugging).
-        if let (Some(dir), Some((w, h, px))) = (std::env::var_os("STUDIO 808_LIGHT_DUMP"), &frame) {
+        if let (Some(dir), Some((w, h, px))) = (std::env::var_os("RUSTUDIO_LIGHT_DUMP"), &frame) {
             let _ = image::save_buffer(
                 std::path::Path::new(&dir).join(format!("{}.png", scene.step)),
                 px,
@@ -476,7 +476,7 @@ impl SelfTest {
         if drift > 0.01 {
             notes.push(format!("camera moved {drift:.3} studs from the calibration view"));
         }
-        if std::env::var_os("STUDIO 808_LIGHT_DUMP").is_some() {
+        if std::env::var_os("RUSTUDIO_LIGHT_DUMP").is_some() {
             notes.push(format!("view rect {:?}", ed.game.viewport_rect));
         }
         match &frame {

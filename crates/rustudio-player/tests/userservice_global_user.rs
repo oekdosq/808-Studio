@@ -17,7 +17,7 @@ use rustudio_player::game::Game;
 
 /// Set only in the child process that runs the Play cases, to the scratch
 /// directory its signed-out environment lives in.
-const CHILD: &str = "STUDIO 808_USERSERVICE_TEST_CHILD";
+const CHILD: &str = "RUSTUDIO_USERSERVICE_TEST_CHILD";
 const COOKIE: &str = "no-such-cookie";
 const CONFIG: &str = "account.toml";
 
@@ -105,10 +105,10 @@ fn get_user_from_global_user_id_async_in_play() {
     let out = Command::new(std::env::current_exe().unwrap())
         .args(["--exact", "play_cases_signed_out", "--ignored", "--nocapture", "--test-threads=1"])
         .env(CHILD, dir_s)
-        .env("STUDIO 808_COOKIE_FILE", &cookie)
-        .env("STUDIO 808_ACCOUNT_CONFIG", &config)
-        .env("STUDIO 808_NO_KEYRING", "1")
-        .env_remove("STUDIO 808_ACCOUNT_ID")
+        .env("RUSTUDIO_COOKIE_FILE", &cookie)
+        .env("RUSTUDIO_ACCOUNT_CONFIG", &config)
+        .env("RUSTUDIO_NO_KEYRING", "1")
+        .env_remove("RUSTUDIO_ACCOUNT_ID")
         .output()
         .unwrap();
     drop(scratch);
@@ -136,13 +136,13 @@ fn play_cases_signed_out() {
     // files that don't exist, no keyring and no account ID.
     let dir = PathBuf::from(dir);
     let (cookie, config) = (dir.join(COOKIE), dir.join(CONFIG));
-    for (var, want) in [("STUDIO 808_COOKIE_FILE", &cookie), ("STUDIO 808_ACCOUNT_CONFIG", &config)] {
+    for (var, want) in [("RUSTUDIO_COOKIE_FILE", &cookie), ("RUSTUDIO_ACCOUNT_CONFIG", &config)] {
         assert_eq!(std::env::var(var).ok().map(PathBuf::from).as_ref(), Some(want), "{var}");
         let missing = std::fs::symlink_metadata(want).err().map(|e| e.kind());
         assert_eq!(missing, Some(std::io::ErrorKind::NotFound), "{} must not exist", want.display());
     }
-    assert_eq!(std::env::var("STUDIO 808_NO_KEYRING").as_deref(), Ok("1"));
-    assert!(std::env::var_os("STUDIO 808_ACCOUNT_ID").is_none());
+    assert_eq!(std::env::var("RUSTUDIO_NO_KEYRING").as_deref(), Ok("1"));
+    assert!(std::env::var_os("RUSTUDIO_ACCOUNT_ID").is_none());
     // The worker's error names the cookie file it read: the fixture's.
     let signed_out = escape_lines(&format!("{} holds no Roblox session", cookie.display()));
 

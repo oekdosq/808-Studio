@@ -214,7 +214,7 @@ impl crate::app::Editor {
                     && !self.game.assets.busy()
                     && !self.game.textures.decoding()
                     && !self.game.materials_busy();
-                if std::env::var_os("STUDIO 808_CONTROL_DEBUG").is_some() {
+                if std::env::var_os("RUSTUDIO_CONTROL_DEBUG").is_some() {
                     eprintln!(
                         "[control] {:.2}s frame {} moved {} view {} loading {} waiting {} queue {} assets {} decoding {}",
                         s.asked.elapsed().as_secs_f32(),
@@ -240,7 +240,7 @@ impl crate::app::Editor {
                         .as_ref()
                         .zip(self.game.render_state.as_ref())
                         .and_then(|(r, rs)| r.read_frame(rs));
-                    if std::env::var_os("STUDIO 808_CONTROL_DEBUG").is_some() {
+                    if std::env::var_os("RUSTUDIO_CONTROL_DEBUG").is_some() {
                         eprintln!(
                             "[control] read the frame in {:.0} ms ({})",
                             t_read.elapsed().as_secs_f64() * 1000.0,
@@ -263,7 +263,7 @@ impl crate::app::Editor {
                             Ok(()) => format!("ok {} {w}x{h}{}", s.path.display(), if s.settled { "" } else { " unsettled" }),
                             Err(e) => format!("error {e}"),
                         };
-                        if std::env::var_os("STUDIO 808_CONTROL_DEBUG").is_some() {
+                        if std::env::var_os("RUSTUDIO_CONTROL_DEBUG").is_some() {
                             let epoch = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).unwrap_or_default();
                             eprintln!("[control] shot saved {:.0} ms after it was read, reply sent at {:.3}", t_read.elapsed().as_secs_f64() * 1000.0, epoch.as_secs_f64());
                         }

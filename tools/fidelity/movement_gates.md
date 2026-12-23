@@ -2,7 +2,7 @@
 
 The movement score of a place is `movement_compare.py`'s: rustudio's trace against a Studio capture, per lane.
 A change to the character must not lower these. Run: `fidelity.py run --places <place> --skip-studio --skip-perf`
-with `STUDIO 808_FIXED_DT=60 STUDIO 808_GAME_CLOCK=1 STUDIO 808_NO_SESSION=1` (and `RS_FIDELITY_TMP` on a disk when
+with `RUSTUDIO_FIXED_DT=60 RUSTUDIO_GAME_CLOCK=1 RUSTUDIO_NO_SESSION=1` (and `RS_FIDELITY_TMP` on a disk when
 /tmp is short: the Place B project copy is 7 GB).
 
 | place | gate | measured 2026-11-13 (the dynamic Humanoid, the only path) | note |

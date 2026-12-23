@@ -213,7 +213,7 @@ where
 
 impl Editor {
     pub(crate) fn mcp_roblox_session(&self) -> R<(rustudio_account::session::Session, u64)> {
-        if std::env::var_os("STUDIO 808_NO_SESSION").is_some() {
+        if std::env::var_os("RUSTUDIO_NO_SESSION").is_some() {
             return Err(
                 "Not signed in to a Roblox account (sign in via the account button in the top-right corner)."
                     .into(),

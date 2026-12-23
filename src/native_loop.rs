@@ -914,7 +914,7 @@ fn quantile(samples: &VecDeque<f32>, q: f32) -> Option<f32> {
 
 fn wheel_trace_enabled() -> bool {
     static ENABLED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ENABLED.get_or_init(|| std::env::var_os("STUDIO 808_INPUT_TRACE").is_some())
+    *ENABLED.get_or_init(|| std::env::var_os("RUSTUDIO_INPUT_TRACE").is_some())
 }
 
 /// Whether `NativeLoop::window_event` should forward an event to `eframe`.

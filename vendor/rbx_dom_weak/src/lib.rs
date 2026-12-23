@@ -62,7 +62,7 @@ pub fn ref_order(r: types::Ref) -> u128 {
 pub fn deterministic() -> bool {
     use std::sync::OnceLock;
     static ON: OnceLock<bool> = OnceLock::new();
-    *ON.get_or_init(|| std::env::var("STUDIO 808_DETERMINISTIC").is_ok_and(|v| v == "1"))
+    *ON.get_or_init(|| std::env::var("RUSTUDIO_DETERMINISTIC").is_ok_and(|v| v == "1"))
 }
 
 thread_local! {

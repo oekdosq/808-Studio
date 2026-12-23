@@ -147,7 +147,7 @@ pub fn compile_o2_fallback(source: &str) -> Option<Vec<u8>> {
 
 fn enabled() -> bool {
     static ON: OnceLock<bool> = OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_NO_BYTECODE_CACHE").is_none_or(|v| v == "0"))
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_NO_BYTECODE_CACHE").is_none_or(|v| v == "0"))
 }
 
 /// What the bytecode depends on besides the source: the compiler settings

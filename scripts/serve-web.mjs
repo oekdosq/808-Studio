@@ -647,7 +647,7 @@ function sendAndroidOembedJson(req, res, manifest) {
 }
 
 const GH_RELEASES_URL =
-  process.env.STUDIO 808_RELEASES_API ||
+  process.env.RUSTUDIO_RELEASES_API ||
   "https://api.github.com/repos/rustudio-org/rustudio/releases?per_page=10";
 const GH_CACHE_TTL_MS = 5 * 60 * 1000;
 let ghReleasesCache = { fetchedAt: 0, releases: [], inflight: null };

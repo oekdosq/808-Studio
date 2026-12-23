@@ -1314,7 +1314,7 @@ pub fn with_graph<R>(d: &Document, f: impl FnOnce(&Graph) -> R) -> R {
 /// RUSTUDIO_GRAPH_CHECK=1: compare every incremental update with a full build.
 fn graph_check() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_GRAPH_CHECK").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_GRAPH_CHECK").is_some())
 }
 
 impl Graph {

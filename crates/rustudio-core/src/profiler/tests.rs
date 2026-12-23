@@ -400,7 +400,7 @@ fn per_frame_stats_gpu_passes_and_categories() {
 #[test]
 #[ignore]
 fn analysis_speed() {
-    let Some(path) = std::env::var_os("STUDIO 808_PROFILE_FILE") else { return };
+    let Some(path) = std::env::var_os("RUSTUDIO_PROFILE_FILE") else { return };
     let t = std::time::Instant::now();
     let cap = export::open(std::path::Path::new(&path)).unwrap();
     println!("open: {:?} ({} spans)", t.elapsed(), cap.span_count());

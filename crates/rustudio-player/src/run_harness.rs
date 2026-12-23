@@ -440,7 +440,7 @@ impl RunHarness {
             // at the first shot, for offline repros of a played map
             // (without PackageLinks, whose PackageContent a server sends
             // as a string the file format refuses).
-            if let Ok(place) = std::env::var("STUDIO 808_SAVE_PLACE") {
+            if let Ok(place) = std::env::var("RUSTUDIO_SAVE_PLACE") {
                 if self.shot_next == 0 {
                     let doc = &game.doc;
                     let roots: Vec<_> = doc
@@ -464,7 +464,7 @@ impl RunHarness {
                     }
                 }
             }
-            if let Ok(hdr_path) = std::env::var("STUDIO 808_DUMP_HDR") {
+            if let Ok(hdr_path) = std::env::var("RUSTUDIO_DUMP_HDR") {
                 if let Some((w,h,data)) = game.renderer.as_ref().zip(game.render_state.as_ref()).and_then(|(r,rs)| r.read_hdr(rs)) {
                     if std::fs::write(&hdr_path, data).is_ok() { eprintln!("HDR {w} {h} RGBA16Float {hdr_path}"); }
                 }
@@ -555,7 +555,7 @@ impl RunHarness {
         if let Some(b) = self.bench.as_mut() {
             // Edit-mode benchmark: turn the camera slowly so several views count.
             // (RUSTUDIO_BENCH_STILL=1: the camera stays put, an idle editor)
-            if !b.play && std::env::var_os("STUDIO 808_BENCH_STILL").is_none() {
+            if !b.play && std::env::var_os("RUSTUDIO_BENCH_STILL").is_none() {
                 game.cam.yaw += rustudio_core::mech::BENCH_TURN_DEG_PER_S.to_radians() * dt;
                 game.cam.focus = game.cam.pos + game.cam.forward() * (game.cam.focus - game.cam.pos).length();
             }
@@ -1150,7 +1150,7 @@ pub fn frame_grid(dt: f32) -> f32 {
     use std::sync::{Mutex, OnceLock};
     static HZ: OnceLock<Option<f32>> = OnceLock::new();
     static OWED: Mutex<f32> = Mutex::new(0.0);
-    let Some(hz) = *HZ.get_or_init(|| std::env::var("STUDIO 808_FRAME_GRID").ok().and_then(|v| v.parse::<f32>().ok()).filter(|h| *h > 0.0))
+    let Some(hz) = *HZ.get_or_init(|| std::env::var("RUSTUDIO_FRAME_GRID").ok().and_then(|v| v.parse::<f32>().ok()).filter(|h| *h > 0.0))
     else {
         return dt;
     };

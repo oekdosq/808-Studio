@@ -297,7 +297,7 @@ pub fn make_owned(lua: &Lua, owner: Ref, class: &str, props: Vec<(&str, Variant)
 pub fn record_ui(lua: &Lua, owner: Ref, r: Ref, kind: UiKind) {
     if let Some(mut v) = vm(lua) {
         let Some(id) = v.by_root(owner).map(|p| p.id) else { return };
-        if std::env::var_os("STUDIO 808_PLUGIN_TRACE").is_some() {
+        if std::env::var_os("RUSTUDIO_PLUGIN_TRACE").is_some() {
             eprintln!("[plugin-trace] record_ui plugin={id:?} ref={r:?} kind={kind:?}");
         }
         v.ui.push(UiItem { plugin: id, r, kind });

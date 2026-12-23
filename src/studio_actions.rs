@@ -1434,7 +1434,7 @@ impl Editor {
         }
         #[cfg(not(target_arch = "wasm32"))]
         {
-            if std::env::var_os("STUDIO 808_NO_DIALOGS").is_some() {
+            if std::env::var_os("RUSTUDIO_NO_DIALOGS").is_some() {
                 self.save_local_plugin_to(default);
                 return;
             }

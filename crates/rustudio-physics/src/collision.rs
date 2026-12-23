@@ -697,7 +697,7 @@ mod tests {
     fn stretched_unit_shapes_match_shapes_of_stretched_points() {
         let id = "rbxtemp://rustudio/test/l-shape-stretch.obj";
         rustudio_core::assets::register_generated(id, l_prism_obj().into_bytes());
-        std::env::set_var("STUDIO 808_CACHE_DIR", std::env::temp_dir().join("rustudio-collision-test"));
+        std::env::set_var("RUSTUDIO_CACHE_DIR", std::env::temp_dir().join("rustudio-collision-test"));
         let Lookup::Ready(dec) = wait_ready(id, FIDELITY_PRECISE, std::time::Duration::from_secs(60)) else {
             panic!("decomposition")
         };
@@ -789,7 +789,7 @@ mod tests {
         let id = "rbxtemp://rustudio/test/l-shape.obj";
         rustudio_core::assets::register_generated(id, l_prism_obj().into_bytes());
         std::env::set_var(
-            "STUDIO 808_CACHE_DIR",
+            "RUSTUDIO_CACHE_DIR",
             std::env::temp_dir().join("rustudio-collision-test"),
         );
         let Lookup::Ready(hull) = hulls(id, FIDELITY_HULL) else {
@@ -849,7 +849,7 @@ mod tests {
         let id = "rbxtemp://rustudio/test/open-ramp.obj";
         rustudio_core::assets::register_generated(id, obj.into_bytes());
         std::env::set_var(
-            "STUDIO 808_CACHE_DIR",
+            "RUSTUDIO_CACHE_DIR",
             std::env::temp_dir().join("rustudio-collision-test"),
         );
         let Lookup::Ready(dec) = wait_ready(id, FIDELITY_DEFAULT, std::time::Duration::from_secs(60)) else {

@@ -222,7 +222,7 @@ pub fn install(lua: &Lua) -> mlua::Result<()> {
                     let bytes=if name=="LoadAssetVersion" {
                         let session = match crate::runtime::domains::avatar::web::session() {
                             Some(session) => session,
-                            None if std::env::var_os("STUDIO 808_NO_SESSION").is_some() => {
+                            None if std::env::var_os("RUSTUDIO_NO_SESSION").is_some() => {
                                 return Err("HTTP 401 (Unauthorized)".to_string());
                             }
                             None => {

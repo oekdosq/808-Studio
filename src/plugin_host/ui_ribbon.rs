@@ -779,7 +779,7 @@ impl Editor {
                     .unwrap_or_default()
             }
         };
-        if std::env::var_os("STUDIO 808_PLUGIN_TRACE").is_some() && self.plugin_bar.model.groups != model.groups {
+        if std::env::var_os("RUSTUDIO_PLUGIN_TRACE").is_some() && self.plugin_bar.model.groups != model.groups {
             for g in &model.groups {
                 eprintln!(
                     "[plugin-trace] ribbon plugin={} toolbar={} buttons={} hidden={}",
@@ -1102,7 +1102,7 @@ impl Editor {
     }
 
     fn harness_tooltips(&self) -> bool {
-        std::env::var_os("STUDIO 808_PLUGIN_TIPS").is_some()
+        std::env::var_os("RUSTUDIO_PLUGIN_TIPS").is_some()
     }
 
     // ------------------------------------------------------- Plugins menu

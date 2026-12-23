@@ -150,9 +150,9 @@ pub fn sample_hz() -> u32 {
 pub fn init_from_env() {
     static ONCE: std::sync::Once = std::sync::Once::new();
     ONCE.call_once(|| {
-        let Some(v) = std::env::var_os("STUDIO 808_SCRIPT_PROFILE") else { return };
+        let Some(v) = std::env::var_os("RUSTUDIO_SCRIPT_PROFILE") else { return };
         let v = v.to_string_lossy().to_string();
-        PROFILE_WORK.store(std::env::var_os("STUDIO 808_BENCH_INSTR").is_some(), Relaxed);
+        PROFILE_WORK.store(std::env::var_os("RUSTUDIO_BENCH_INSTR").is_some(), Relaxed);
         match v.as_str() {
             "" | "0" => {}
             "live" => set_live(true),
@@ -2018,7 +2018,7 @@ pub fn bench_report() -> Option<serde_json::Value> {
     if FLAGS.load(Relaxed) == 0 {
         return None;
     }
-    if let Some(out) = std::env::var_os("STUDIO 808_SCRIPT_PROFILE_OUT") {
+    if let Some(out) = std::env::var_os("RUSTUDIO_SCRIPT_PROFILE_OUT") {
         if let Err(e) = write_capture(std::path::Path::new(&out)) {
             eprintln!("script profile: can't write {}: {e}", out.to_string_lossy());
         }

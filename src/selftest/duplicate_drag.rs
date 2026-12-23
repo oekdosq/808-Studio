@@ -50,7 +50,7 @@ impl Editor {
                     else { self.update_drag(rect, q, false, false); }
                     let originals = parts.clone();
                     let frozen: Vec<_> = originals.iter().map(|r| self.game.doc.dom.get_by_ref(*r).unwrap().properties.clone()).collect();
-                    if std::env::var_os("STUDIO 808_DUPLICATE_DRAG_BEFORE").is_some() {
+                    if std::env::var_os("RUSTUDIO_DUPLICATE_DRAG_BEFORE").is_some() {
                         // Reproduce the original action, which only replaced selection.
                         let refs = self.game.doc.duplicate(&self.game.doc.selection.clone());
                         self.select(refs);

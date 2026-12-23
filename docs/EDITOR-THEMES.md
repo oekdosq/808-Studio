@@ -73,7 +73,7 @@ Additional colors in `[chrome]` are `window_border`, `control_border`,
 The system title bar option applies on Linux and Windows. Under Hyprland,
 STUDIO 808 keeps its integrated window controls even when a theme requests
 a native frame. This leaves the saved preference intact for KDE. The existing
-`STUDIO 808_NATIVE_TITLEBAR` environment override still forces native controls.
+`RUSTUDIO_NATIVE_TITLEBAR` environment override still forces native controls.
 Your desktop provides any actual translucent outer frame.
 
 ## Icon pack file
@@ -107,6 +107,6 @@ revision and cache. A Studio class atlas remains a separate runtime resource.
 
 Zip the contents with `addon.toml` at the root using stored or Deflate entries.
 Keep the same ID to upgrade a package. For an isolated preview set both
-`STUDIO 808_ADDONS_DIR` and `STUDIO 808_SETTINGS_FILE` and use `--with-addons`.
+`RUSTUDIO_ADDONS_DIR` and `RUSTUDIO_SETTINGS_FILE` and use `--with-addons`.
 Check a second theme ID, a menu, the start page, and `--no-addons`. Use a
 compositor screenshot to check native decorations.

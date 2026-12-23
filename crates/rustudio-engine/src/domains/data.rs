@@ -159,7 +159,7 @@ pub static PLAY_UNIVERSE: std::sync::atomic::AtomicU64 = std::sync::atomic::Atom
 /// A scratch experience of your own where Play may write cloud data:
 /// `RUSTUDIO_SCRATCH_UNIVERSE=<universe id>` (unset or 0: none).
 pub fn scratch_universe() -> u64 {
-    std::env::var("STUDIO 808_SCRATCH_UNIVERSE")
+    std::env::var("RUSTUDIO_SCRATCH_UNIVERSE")
         .ok()
         .and_then(|v| v.trim().parse().ok())
         .unwrap_or(0)
@@ -174,7 +174,7 @@ pub fn scratch_universe() -> u64 {
 /// for this universe, live cloud calls stay disabled even if `live_data()` is on.
 /// `RUSTUDIO_LOCAL_DATASTORE=1` (a test aid) always keeps everything in memory.
 pub fn local_mode_for(universe: u64) -> bool {
-    if std::env::var("STUDIO 808_LOCAL_DATASTORE").as_deref() == Ok("1") {
+    if std::env::var("RUSTUDIO_LOCAL_DATASTORE").as_deref() == Ok("1") {
         return true;
     }
     let api_allowed = rustudio_core::experience_security::studio_access_to_apis_allowed_for(universe);
@@ -194,13 +194,13 @@ thread_local! {
 
 #[cfg(not(target_arch = "wasm32"))]
 fn local_datastore_file(lua: &Lua) -> Option<std::path::PathBuf> {
-    if std::env::var("STUDIO 808_DATASTORE_MEMORY_ONLY").as_deref() == Ok("1") {
+    if std::env::var("RUSTUDIO_DATASTORE_MEMORY_ONLY").as_deref() == Ok("1") {
         return None;
     }
     #[cfg(test)]
     let base_dir = TEST_DATASTORE_DIR.with(|c| c.borrow().clone())?;
     #[cfg(not(test))]
-    let base_dir = std::env::var_os("STUDIO 808_LOCAL_DATASTORE_DIR")
+    let base_dir = std::env::var_os("RUSTUDIO_LOCAL_DATASTORE_DIR")
         .filter(|v| !v.is_empty())
         .map(std::path::PathBuf::from)
         .unwrap_or_else(|| rustudio_core::paths::state().join("rustudio").join("datastores"));

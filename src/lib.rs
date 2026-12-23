@@ -341,8 +341,8 @@ tools (no window; each exits when done):
                        and print every body's state
 
 physics (environment):
-  STUDIO 808_SOLVER=studio   Studio's own (legacy) solver: the default when unset
-  STUDIO 808_SOLVER=rapier   the old physics (rapier), as before the switch; use it
+  RUSTUDIO_SOLVER=studio   Studio's own (legacy) solver: the default when unset
+  RUSTUDIO_SOLVER=rapier   the old physics (rapier), as before the switch; use it
                        for a place that uses what the Studio solver does not
                        cover yet (rustudio names the class once when it sees one)
 ";
@@ -359,8 +359,8 @@ fn rerun_headless() -> Option<i32> {
     let offscreen = argv.iter().any(|a| a == "--headless" || a == "--no-render");
     if !testing
         || offscreen
-        || std::env::var_os("STUDIO 808_HEADLESS_CHILD").is_some()
-        || std::env::var_os("STUDIO 808_VISIBLE_TESTS").is_some()
+        || std::env::var_os("RUSTUDIO_HEADLESS_CHILD").is_some()
+        || std::env::var_os("RUSTUDIO_VISIBLE_TESTS").is_some()
     {
         return None;
     }
@@ -396,8 +396,8 @@ fn rerun_headless() -> Option<i32> {
         if let (true, Ok(f2)) = (made, f.try_clone()) {
             cmd.stdout(f)
                 .stderr(f2)
-                .env("STUDIO 808_PARENT_OUT", &fifos[0])
-                .env("STUDIO 808_PARENT_ERR", &fifos[1])
+                .env("RUSTUDIO_PARENT_OUT", &fifos[0])
+                .env("RUSTUDIO_PARENT_ERR", &fifos[1])
                 // (lsfg-vk's frame generation layer, when installed, only
                 // adds errors about its own config to a test run.)
                 .env("DISABLE_LSFGVK", "1");
@@ -452,11 +452,11 @@ fn rerun_headless() -> Option<i32> {
             "--",
             "sh",
             "-c",
-            "\"$0\" \"$@\"; echo $? > \"$STUDIO 808_HEADLESS_STATUS\"",
+            "\"$0\" \"$@\"; echo $? > \"$RUSTUDIO_HEADLESS_STATUS\"",
         ])
         .args(&argv)
-        .env("STUDIO 808_HEADLESS_CHILD", "1")
-        .env("STUDIO 808_HEADLESS_STATUS", &status_file)
+        .env("RUSTUDIO_HEADLESS_CHILD", "1")
+        .env("RUSTUDIO_HEADLESS_STATUS", &status_file)
         .status()
         .ok(); // no gamescope: fall back to a normal window
     let inner: Option<i32> = std::fs::read_to_string(&status_file).ok().and_then(|s| s.trim().parse().ok());
@@ -507,7 +507,7 @@ fn rerun_headless() -> Option<i32> {
 }
 
 /// Inside the headless gamescope: write to the launching process's stdout /
-/// stderr (FIFOs it copies from, STUDIO 808_PARENT_OUT / _ERR), not gamescope's.
+/// stderr (FIFOs it copies from, RUSTUDIO_PARENT_OUT / _ERR), not gamescope's.
 #[cfg(target_os = "linux")]
 fn restore_parent_fds() {
     for (var, to) in [("RUSTUDIO_PARENT_OUT", 1), ("RUSTUDIO_PARENT_ERR", 2)] {
@@ -640,7 +640,7 @@ pub fn run() -> eframe::Result<()> {
     if std::env::args().any(|a| matches!(a.as_str(), "--play-host" | "--play-connect")) {
         return player_app::run();
     }
-    // STUDIO 808_CRASH_TEST=panic|segv|thread: check the reports themselves.
+    // RUSTUDIO_CRASH_TEST=panic|segv|thread: check the reports themselves.
     match std::env::var("RUSTUDIO_CRASH_TEST").as_deref() {
         Ok("panic") => panic!("RUSTUDIO_CRASH_TEST panic"),
         Ok("thread") => {
@@ -658,7 +658,7 @@ pub fn run() -> eframe::Result<()> {
     // Before any thread makes a Luau VM: the flags are process-global.
     rustudio_engine::runtime::luau_flags();
     rustudio_render::matpack::init_from_env();
-    // STUDIO 808_PLACE_CONTEXT=ID: ask asset delivery in that Roblox place's
+    // RUSTUDIO_PLACE_CONTEXT=ID: ask asset delivery in that Roblox place's
     // context for a local file (a copy of a Roblox place).
     if let Some(p) = std::env::var("RUSTUDIO_PLACE_CONTEXT").ok().and_then(|v| v.parse().ok()) {
         rustudio_account::session::set_place_context(p);
@@ -1418,7 +1418,7 @@ pub fn run() -> eframe::Result<()> {
     // Studio Settings: the user's for plain runs (src/studio_settings.rs).
     studio_settings::init(layout_store::enabled(&harness));
     // rustudio's own options: likewise only for runs a person drives, never
-    // under STUDIO 808_DETERMINISTIC (crates/rustudio-core/src/rustudio_settings.rs).
+    // under RUSTUDIO_DETERMINISTIC (crates/rustudio-core/src/rustudio_settings.rs).
     rustudio_core::rustudio_settings::init(layout_store::enabled(&harness));
     if layout_store::enabled(&harness) {
         android_bridge::set_orientation(rustudio_core::rustudio_settings::rotation_lock_mode());
@@ -1479,7 +1479,7 @@ pub fn run() -> eframe::Result<()> {
         let px = [size[0].round() as u32, size[1].round() as u32];
         let code = offscreen::run(
             wgpu_options,
-            // (STUDIO 808_HEADLESS_HZ paces a bench too: frame work at a display's rate)
+            // (RUSTUDIO_HEADLESS_HZ paces a bench too: frame work at a display's rate)
             offscreen::Options {
                 size: px,
                 render: !no_render,

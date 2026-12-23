@@ -242,7 +242,7 @@ impl Default for PluginHost {
 
 /// RUSTUDIO_NO_PLUGINS=1 (or --no-plugins): no plugin loads at all.
 pub fn disabled_by_env() -> bool {
-    std::env::var_os("STUDIO 808_NO_PLUGINS").is_some_and(|v| !v.is_empty() && v != "0")
+    std::env::var_os("RUSTUDIO_NO_PLUGINS").is_some_and(|v| !v.is_empty() && v != "0")
 }
 
 impl PluginHost {
@@ -330,7 +330,7 @@ impl PluginHost {
         manifest: &'static builtin_lazy::LazyManifest,
     ) -> Result<PluginId, String> {
         if !self.enabled {
-            return Err("plugins are turned off (--no-plugins / STUDIO 808_NO_PLUGINS)".into());
+            return Err("plugins are turned off (--no-plugins / RUSTUDIO_NO_PLUGINS)".into());
         }
         let id = PluginId(self.next);
         self.next += 1;
@@ -371,7 +371,7 @@ impl PluginHost {
     /// is listed in `loaded()`).
     pub fn load(&mut self, source: PluginSource) -> Result<PluginId, String> {
         if !self.enabled {
-            return Err("plugins are turned off (--no-plugins / STUDIO 808_NO_PLUGINS)".into());
+            return Err("plugins are turned off (--no-plugins / RUSTUDIO_NO_PLUGINS)".into());
         }
         let id = PluginId(self.next);
         self.next += 1;
@@ -1856,7 +1856,7 @@ fn fire_trigger(rt: &Runtime, t: &Trigger, log: &mut Vec<(Level, String)>) {
     if let Trigger::Fire(r, ev) = t {
         // RUSTUDIO_PLUGIN_TRACE: each UI fire and whether anything listens
         // on the object (checks/plugins/ui/check.py's corpus clicks).
-        if std::env::var_os("STUDIO 808_PLUGIN_TRACE").is_some() {
+        if std::env::var_os("RUSTUDIO_PLUGIN_TRACE").is_some() {
             let listening = rustudio_engine::runtime::world(&rt.lua).is_ok_and(|w| w.listening.contains(r));
             log.push((Level::Info, format!("plugin-ui: {ev} {r:?} listening {listening}")));
         }

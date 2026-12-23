@@ -4606,7 +4606,7 @@ pub fn grass_geometry_density(v: &Voxels, key: [i32; 3], length: f32, density: f
     // Optional retained RenderDoc diagnostic: captured post-VS positions,
     // with zero encoded displacement, bypass generation only when requested.
     static CAPTURED_GRASS: std::sync::OnceLock<Option<String>> = std::sync::OnceLock::new();
-    if let Some(path) = CAPTURED_GRASS.get_or_init(|| std::env::var("STUDIO 808_CAPTURED_GRASS").ok()) {
+    if let Some(path) = CAPTURED_GRASS.get_or_init(|| std::env::var("RUSTUDIO_CAPTURED_GRASS").ok()) {
         if key != [0, 0, 0] { return GrassGeometry::default(); }
         return GrassGeometry { vertices: std::fs::read(path).expect("captured grass diagnostic")
             .chunks_exact(28)
@@ -4619,7 +4619,7 @@ pub fn grass_geometry_density(v: &Voxels, key: [i32; 3], length: f32, density: f
     }
 
     static COVERAGE_EXPORT: std::sync::OnceLock<Option<std::ffi::OsString>> = std::sync::OnceLock::new();
-    let export = COVERAGE_EXPORT.get_or_init(|| std::env::var_os("STUDIO 808_COVERAGE_EXPORT")).as_ref();
+    let export = COVERAGE_EXPORT.get_or_init(|| std::env::var_os("RUSTUDIO_COVERAGE_EXPORT")).as_ref();
     if export.is_none() && !v.has_mat_near(key, 2) {
         return GrassGeometry::default();
     }
@@ -6788,7 +6788,7 @@ mod tests {
             assert!((tall[2].pos[1] - root.y - ((0.45 + 0.825 * 0.6999) / (0.45 + 0.825 * 0.7)) * height).abs() < 8.0 / 512.0);
         }
         assert!(roots.len() > blades.len() / 6, "blades must not pile up at one root");
-        if std::env::var_os("STUDIO 808_GRASS_MEASURE").is_some() {
+        if std::env::var_os("RUSTUDIO_GRASS_MEASURE").is_some() {
             for batch in 0..=1 {
                 let mut ranges = [[f32::INFINITY, f32::NEG_INFINITY]; 3];
                 for b in blades.chunks_exact(3).filter(|b| b[0].axis[3] == batch) {

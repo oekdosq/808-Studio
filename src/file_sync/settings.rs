@@ -187,7 +187,7 @@ impl Default for FileSyncSettings {
 
 /// The settings file, when this run keeps settings.
 pub fn path() -> Option<PathBuf> {
-    if let Some(p) = std::env::var_os("STUDIO 808_FILE_SYNC_SETTINGS") {
+    if let Some(p) = std::env::var_os("RUSTUDIO_FILE_SYNC_SETTINGS") {
         return Some(PathBuf::from(p));
     }
     Some(dirs::config_dir()?.join("rustudio").join("file-sync.json"))

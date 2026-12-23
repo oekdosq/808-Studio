@@ -9,7 +9,7 @@ use std::path::PathBuf;
 use serde_json::Value as J;
 
 pub fn dir() -> Option<PathBuf> {
-    if let Some(d) = std::env::var_os("STUDIO 808_MCP_SESSIONS") {
+    if let Some(d) = std::env::var_os("RUSTUDIO_MCP_SESSIONS") {
         return Some(PathBuf::from(d));
     }
     Some(dirs::cache_dir()?.join("rustudio").join("mcp").join("sessions"))

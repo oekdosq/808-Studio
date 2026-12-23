@@ -150,14 +150,14 @@ impl SelfTest {
         // The asset check fills a throwaway cache, never the real one; the
         // content folder is our own generated files; sounds stay silent.
         std::env::set_var(
-            "STUDIO 808_CACHE_DIR",
+            "RUSTUDIO_CACHE_DIR",
             std::env::temp_dir().join("rustudio-selftest-cache"),
         );
         std::env::set_var(
-            "STUDIO 808_CONTENT_DIR",
+            "RUSTUDIO_CONTENT_DIR",
             std::env::temp_dir().join("rustudio-selftest-content"),
         );
-        std::env::set_var("STUDIO 808_NO_AUDIO", "1");
+        std::env::set_var("RUSTUDIO_NO_AUDIO", "1");
         SelfTest {
             out,
             step_secs: Vec::new(),
@@ -269,13 +269,13 @@ impl SelfTest {
     /// Advances the script one frame; returns true when finished.
     pub fn tick(&mut self, ed: &mut Editor, _ctx: &egui::Context) -> bool {
         self.frame += 1;
-        if std::env::var_os("STUDIO 808_DRAG_PARITY_REGRESSION").is_some() {
+        if std::env::var_os("RUSTUDIO_DRAG_PARITY_REGRESSION").is_some() {
             if self.frame < 3 { return false; }
             let (cases, bad) = ed.regression_drag_parity();
             std::fs::write(&self.out, json!({"test": "drag_parity", "passed": bad.is_empty(), "cases": cases, "failures": bad}).to_string()).unwrap();
             return true;
         }
-        if let Ok(phase) = std::env::var("STUDIO 808_STUDIO_SETTINGS_REGRESSION") {
+        if let Ok(phase) = std::env::var("RUSTUDIO_STUDIO_SETTINGS_REGRESSION") {
             return match self.studio_settings_regression(ed, &phase) {
                 Some(result) => {
                     std::fs::write(&self.out, result.to_string()).unwrap();
@@ -284,7 +284,7 @@ impl SelfTest {
                 None => false,
             };
         }
-        if std::env::var_os("STUDIO 808_DUPLICATE_DRAG_REGRESSION").is_some() {
+        if std::env::var_os("RUSTUDIO_DUPLICATE_DRAG_REGRESSION").is_some() {
             if self.frame < 3 { return false; }
             let cases = ed.regression_duplicate_during_drag();
             std::fs::write(&self.out, format!("{{\"test\":\"duplicate_during_drag\",\"passed\":true,\"cases\":{cases}}}")).unwrap();
@@ -298,7 +298,7 @@ impl SelfTest {
         }
         // RUSTUDIO_SELFTEST_FROM=<phase>: start at a later step (development).
         if self.frame == 1 {
-            if let Some(p) = std::env::var("STUDIO 808_SELFTEST_FROM")
+            if let Some(p) = std::env::var("RUSTUDIO_SELFTEST_FROM")
                 .ok()
                 .and_then(|v| v.parse().ok())
             {
@@ -2205,7 +2205,7 @@ impl SelfTest {
             96 => return self.finish(),
             // og.rbxl (or RUSTUDIO_PERF_PLACE): 10 s of Play, frame times.
             4 => {
-                let place = std::env::var_os("STUDIO 808_PERF_PLACE")
+                let place = std::env::var_os("RUSTUDIO_PERF_PLACE")
                     .map(PathBuf::from)
                     .unwrap_or_else(|| {
                         [rustudio_core::mech::PERF_PLACE, rustudio_core::mech::PERF_PLACE_FALLBACK]
@@ -2219,7 +2219,7 @@ impl SelfTest {
                         step: "perf",
                         passed: true,
                         detail: format!(
-                            "skipped: {} not found (set STUDIO 808_PERF_PLACE)",
+                            "skipped: {} not found (set RUSTUDIO_PERF_PLACE)",
                             place.display()
                         ),
                     });
@@ -2483,7 +2483,7 @@ impl SelfTest {
                         .with_property("Source", GUI_CLIENT_SRC.to_string()),
                 );
                 // (GUI events are logged too, for the step's detail if it fails.)
-                std::env::set_var("STUDIO 808_GUI_DEBUG", "1");
+                std::env::set_var("RUSTUDIO_GUI_DEBUG", "1");
                 self.r6 = R6Test {
                     started: f,
                     mark: ed.game.log.len(),
@@ -2579,7 +2579,7 @@ impl SelfTest {
                             .collect();
                         self.r6.notes.push(format!("log: {lines:?}"));
                     }
-                    std::env::remove_var("STUDIO 808_GUI_DEBUG");
+                    std::env::remove_var("RUSTUDIO_GUI_DEBUG");
                     ed.stop_play();
                     self.steps.push(Step {
                         step: "gui",
@@ -2598,7 +2598,7 @@ impl SelfTest {
                     dir.join(format!("{FBX_ASSET_ID}.fbx")),
                     rustudio_core::fbx::sample([200.0, 100.0, 300.0], [500.0, 0.0, 0.0]),
                 );
-                std::env::set_var("STUDIO 808_LOCAL_ASSETS", &dir);
+                std::env::set_var("RUSTUDIO_LOCAL_ASSETS", &dir);
                 ed.set_document(Document::new_place());
                 let root = ed.game.doc.dom.root_ref();
                 let sss = ed.game.doc.find_child(root, "ServerScriptService").expect("sss");
@@ -2638,7 +2638,7 @@ end"#
                     .is_some_and(|l| l.contains("fbx part Crate in Pack 2.00 1.00 3.00"))
                     && meshes >= 1;
                 ed.stop_play();
-                std::env::remove_var("STUDIO 808_LOCAL_ASSETS");
+                std::env::remove_var("RUSTUDIO_LOCAL_ASSETS");
                 self.steps.push(Step {
                     step: "fbx-pack",
                     passed: ok,

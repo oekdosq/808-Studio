@@ -8,8 +8,8 @@ fn studio_drags_through_the_editor() {
     let status = std::process::Command::new(env!("CARGO_BIN_EXE_rustudio"))
         .arg("--self-test")
         .arg(&out)
-        .env("STUDIO 808_DRAG_PARITY_REGRESSION", "1")
-        .env("STUDIO 808_NO_AUDIO", "1")
+        .env("RUSTUDIO_DRAG_PARITY_REGRESSION", "1")
+        .env("RUSTUDIO_NO_AUDIO", "1")
         .status()
         .expect("run rustudio");
     let json = std::fs::read_to_string(&out).unwrap_or_default();

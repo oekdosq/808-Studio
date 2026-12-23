@@ -1,7 +1,7 @@
 # Engine gaps (measured)
 
 What real games touch that rustudio doesn't implement, counted by the gap
-telemetry (`STUDIO 808_GAPS=FILE`, crates/rustudio-core/src/telemetry.rs) while playing the
+telemetry (`RUSTUDIO_GAPS=FILE`, crates/rustudio-core/src/telemetry.rs) while playing the
 fidelity corpus: **Place A** (lobby, START GAME, 60 s of a Map 1 match with
 walking and firing), the **demo** scene and the **control** place (Play,
 walking, jumping, clicking). Every member is checked against Roblox's API
@@ -164,7 +164,7 @@ small test places:
 
 ## Round 19: the whole corpus, and what was wrong rather than missing
 
-Ranked by `STUDIO 808_GAPS` calls summed over the six fidelity places (Place A's
+Ranked by `RUSTUDIO_GAPS` calls summed over the six fidelity places (Place A's
 lobby, Place A mid-match, Place C, Place B, demo, control; each place's
 `checks/compare/<place>/rustudio/gaps.json`). Only two stubbed members are
 still called anywhere in the corpus; the rest of the round's engine work is
@@ -256,7 +256,7 @@ fires (otherwise every event would look wired).
 **Ranked by real calls.** Place A's match, the newer Place A build
 (`place-a/build/place-a.rbxl`), Place B (og.rbxl), Place B'
 laser tag, Godelz RPG, demo and control, each played (walk, jump, clicks,
-E / F), with `STUDIO 808_GAPS` (`../checks/coverage/gaps-*-r14.json`):
+E / F), with `RUSTUDIO_GAPS` (`../checks/coverage/gaps-*-r14.json`):
 
 | # | Count | Member | Kind | Places | Status |
 |---|---|---|---|---|---|
@@ -434,7 +434,7 @@ character at a random point on the SpawnLocation, so both engines now get a
 prelude that puts it on the centre (demo settled MAE 40 → 21.7; thresholds
 lowered to demo 24, control 25); Place A's menu camera sways on `os.clock()`, so
 rustudio's `os.clock` now counts like Studio's (from the process start) and
-the harness passes Studio's reading at Play (`STUDIO 808_CLOCK_BASE`): Place A
+the harness passes Studio's reading at Play (`RUSTUDIO_CLOCK_BASE`): Place A
 camera 75 → 100 with the 2° tolerance unchanged.
 
 ## Studio-side services plugins call

@@ -65,11 +65,11 @@ fn main() {
     capture.extensions.insert("scripts".into(), serde_json::from_str(&profile).expect("json"));
     let mut state = ScriptsTabState::default();
     // RUSTUDIO_PREVIEW_SELECT=<script suffix>: select that script first.
-    if let Ok(sel) = std::env::var("STUDIO 808_PREVIEW_SELECT") {
+    if let Ok(sel) = std::env::var("RUSTUDIO_PREVIEW_SELECT") {
         let snap: rustudio_engine::script_profiler::Snapshot = serde_json::from_str(&profile).unwrap();
         state.selected = snap.scripts.iter().find(|s| s.path.ends_with(&sel)).map(|s| (s.vm, s.path.to_string()));
     }
-    if std::env::var_os("STUDIO 808_PREVIEW_EXACT").is_some() {
+    if std::env::var_os("RUSTUDIO_PREVIEW_EXACT").is_some() {
         state.exact = true;
     }
     let opts = eframe::NativeOptions {

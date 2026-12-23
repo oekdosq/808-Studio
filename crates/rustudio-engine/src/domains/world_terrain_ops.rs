@@ -111,7 +111,7 @@ thread_local! {
 fn beta_on() -> bool {
     BETA.with(|b| {
         *b.get().get_or_insert_with(|| {
-            std::env::var_os("STUDIO 808_TERRAIN_ASYNC_BETA").is_some_and(|v| !v.is_empty() && v != "0")
+            std::env::var_os("RUSTUDIO_TERRAIN_ASYNC_BETA").is_some_and(|v| !v.is_empty() && v != "0")
         })
     })
 }

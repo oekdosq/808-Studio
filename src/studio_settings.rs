@@ -219,7 +219,7 @@ struct Store {
 fn store() -> &'static RwLock<Store> {
     static S: OnceLock<RwLock<Store>> = OnceLock::new();
     S.get_or_init(|| {
-        let file = std::env::var_os("STUDIO 808_STUDIO_SETTINGS").map(PathBuf::from);
+        let file = std::env::var_os("RUSTUDIO_STUDIO_SETTINGS").map(PathBuf::from);
         let mut s = Store { vals: DEFS.iter().map(Def::default_val).collect(), file: None, dirty: None };
         if let Some(f) = file {
             load_into(&mut s, &f);
@@ -2337,7 +2337,7 @@ mod tests {
         use rustudio_physics::physics::Physics;
 
         // The overrides are process-global. Run each case in a fresh store.
-        if let Ok(expected) = std::env::var("STUDIO 808_TEST_EXPECT_AWAKE") {
+        if let Ok(expected) = std::env::var("RUSTUDIO_TEST_EXPECT_AWAKE") {
             crate::studio_hooks::install();
             let mut doc = Document::new_place();
             let ws = doc.workspace().unwrap();
@@ -2362,9 +2362,9 @@ mod tests {
             std::fs::write(&path, format!(r#"{{"PhysicsSettings.AllowSleep":{allow_sleep}}}"#)).unwrap();
             let output = std::process::Command::new(std::env::current_exe().unwrap())
                 .args(["--exact", "studio_settings::tests::explicit_allow_sleep_false_keeps_dynamic_body_awake"])
-                .env("STUDIO 808_STUDIO_SETTINGS", &path)
-                .env("STUDIO 808_SOLVER", "rapier")
-                .env("STUDIO 808_TEST_EXPECT_AWAKE", awake)
+                .env("RUSTUDIO_STUDIO_SETTINGS", &path)
+                .env("RUSTUDIO_SOLVER", "rapier")
+                .env("RUSTUDIO_TEST_EXPECT_AWAKE", awake)
                 .output().unwrap();
             let _ = std::fs::remove_file(&path);
             assert!(output.status.success(), "{}", String::from_utf8_lossy(&output.stdout));

@@ -75,7 +75,7 @@ pub fn data_root() -> PathBuf {
         return crate::plugin_store::default_root();
     }
     #[cfg(not(target_arch = "wasm32"))]
-    match std::env::var_os("STUDIO 808_PLUGIN_DATA") {
+    match std::env::var_os("RUSTUDIO_PLUGIN_DATA") {
         Some(p) if !p.is_empty() => PathBuf::from(p),
         _ => crate::plugin_store::default_root(),
     }
@@ -83,8 +83,8 @@ pub fn data_root() -> PathBuf {
 
 #[cfg(not(target_arch = "wasm32"))]
 fn legacy_file(key: &str) -> Option<PathBuf> {
-    if std::env::var_os("STUDIO 808_PLUGIN_DATA").is_some_and(|p| !p.is_empty())
-        || std::env::var_os("STUDIO 808_PLUGIN_ROOT").is_some_and(|p| !p.is_empty())
+    if std::env::var_os("RUSTUDIO_PLUGIN_DATA").is_some_and(|p| !p.is_empty())
+        || std::env::var_os("RUSTUDIO_PLUGIN_ROOT").is_some_and(|p| !p.is_empty())
     {
         return None;
     }

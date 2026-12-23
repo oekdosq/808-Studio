@@ -38,7 +38,7 @@ enum DebugEnv {
 fn debug_env(e: DebugEnv) -> bool {
     static ON: std::sync::OnceLock<[bool; 4]> = std::sync::OnceLock::new();
     ON.get_or_init(|| {
-        ["STUDIO 808_GUI_CACHE_WHY", "STUDIO 808_GUI_CACHE_VERIFY", "STUDIO 808_GUI_LAYOUT_VERIFY", "STUDIO 808_GUI_BLACK_BG"]
+        ["RUSTUDIO_GUI_CACHE_WHY", "RUSTUDIO_GUI_CACHE_VERIFY", "RUSTUDIO_GUI_LAYOUT_VERIFY", "RUSTUDIO_GUI_BLACK_BG"]
             .map(|n| std::env::var_os(n).is_some())
     })[e as usize]
 }
@@ -1858,7 +1858,7 @@ impl Gui {
             && ppp == was.ppp;
         if grew {
             rustudio_core::bench::add("gui_atlas_grow", 0.0, 1);
-            if std::env::var_os("STUDIO 808_ATLAS_TRACE").is_some() {
+            if std::env::var_os("RUSTUDIO_ATLAS_TRACE").is_some() {
                 eprintln!("[atlas] grew {:?} -> {:?}: kept GUIs rescaled", was.atlas, atlas);
             }
             self.rescale_font_uvs(was.atlas[1] as f32 / atlas[1] as f32, atlas[1]);
@@ -1880,7 +1880,7 @@ impl Gui {
                 || ppp != was.ppp)
         {
             rustudio_core::bench::add("gui_atlas_reset", 0.0, 1);
-            if std::env::var_os("STUDIO 808_ATLAS_TRACE").is_some() {
+            if std::env::var_os("RUSTUDIO_ATLAS_TRACE").is_some() {
                 eprintln!("[atlas] {:?} -> {:?} fill {} -> {} gen {} -> {} fonts {:?} -> {:?}", was.atlas, atlas, was.fill, fill, was.atlas_gen, atlas_gen, was.fonts, fonts);
             }
             if fonts != was.fonts || fonts_reset_gen != was.fonts_reset_gen || ppp != was.ppp {
@@ -3815,7 +3815,7 @@ impl Gui {
         // (RUSTUDIO_GUI_BATCH_HASH: print a hash of the frame's world GUI
         // triangles, to compare builds frame by frame without the 3D view)
         static BATCH_HASH: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-        if *BATCH_HASH.get_or_init(|| std::env::var_os("STUDIO 808_GUI_BATCH_HASH").is_some()) {
+        if *BATCH_HASH.get_or_init(|| std::env::var_os("RUSTUDIO_GUI_BATCH_HASH").is_some()) {
             use std::hash::{Hash, Hasher};
             let mut h = std::collections::hash_map::DefaultHasher::new();
             for b in &self.world_batches {

@@ -40,7 +40,7 @@ impl Editor {
                     .map(|g| g.as_ref().map(|c| (c.session.downloader(), c.user_id())));
                 if let Some(s) = got {
                     #[cfg(not(target_arch = "wasm32"))]
-                    let no_session = std::env::var_os("STUDIO 808_NO_SESSION").is_some();
+                    let no_session = std::env::var_os("RUSTUDIO_NO_SESSION").is_some();
                     #[cfg(target_arch = "wasm32")]
                     let no_session = false;
                     self.asset_manager.set_session(s.filter(|_| !no_session));

@@ -90,7 +90,7 @@ pub struct HostBridge {
 impl PluginRuntime for HostBridge {
     fn load(&mut self, src: &PluginSource) -> Result<(), String> {
         if !self.host_enabled {
-            return Err("plugins are turned off (--no-plugins / STUDIO 808_NO_PLUGINS)".into());
+            return Err("plugins are turned off (--no-plugins / RUSTUDIO_NO_PLUGINS)".into());
         }
         if !self.loaded.contains(&src.id) {
             self.loaded.push(src.id.clone());

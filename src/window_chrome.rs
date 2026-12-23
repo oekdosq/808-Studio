@@ -11,7 +11,7 @@ pub(crate) fn supports_integrated_frame() -> bool {
     static ENABLED: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *ENABLED.get_or_init(|| {
         cfg!(any(windows, target_os = "linux"))
-            && std::env::var_os("STUDIO 808_NATIVE_TITLEBAR").is_none()
+            && std::env::var_os("RUSTUDIO_NATIVE_TITLEBAR").is_none()
     })
 }
 

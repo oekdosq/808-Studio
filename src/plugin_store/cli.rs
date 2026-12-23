@@ -77,7 +77,7 @@ pub fn run(argv: &[String]) -> Option<i32> {
             }
         } else {
             // Commands that need the session.
-            if std::env::var_os("STUDIO 808_NO_SESSION").is_some() {
+            if std::env::var_os("RUSTUDIO_NO_SESSION").is_some() {
                 return Err(rp::Failure::SignedOut.describe());
             }
             let client = rustudio_account::Client::open(rustudio_account::AccountConfig::load().map_err(|e| e.0)?)

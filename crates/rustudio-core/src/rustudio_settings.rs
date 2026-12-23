@@ -186,14 +186,14 @@ impl BuiltinTool {
 
     pub fn env(self) -> &'static str {
         match self {
-            BuiltinTool::Toolbox => "STUDIO 808_BUILTIN_TOOLBOX",
-            BuiltinTool::TerrainEditor => "STUDIO 808_BUILTIN_TERRAIN_EDITOR",
-            BuiltinTool::Draggers => "STUDIO 808_BUILTIN_DRAGGERS",
-            BuiltinTool::ViewSelector => "STUDIO 808_BUILTIN_VIEW_SELECTOR",
-            BuiltinTool::RigBuilder => "STUDIO 808_BUILTIN_RIG_BUILDER",
-            BuiltinTool::MaterialPicker => "STUDIO 808_BUILTIN_MATERIAL_PICKER",
-            BuiltinTool::AnimationEditor => "STUDIO 808_BUILTIN_ANIMATION_EDITOR",
-            BuiltinTool::UiEditor => "STUDIO 808_BUILTIN_UI_EDITOR",
+            BuiltinTool::Toolbox => "RUSTUDIO_BUILTIN_TOOLBOX",
+            BuiltinTool::TerrainEditor => "RUSTUDIO_BUILTIN_TERRAIN_EDITOR",
+            BuiltinTool::Draggers => "RUSTUDIO_BUILTIN_DRAGGERS",
+            BuiltinTool::ViewSelector => "RUSTUDIO_BUILTIN_VIEW_SELECTOR",
+            BuiltinTool::RigBuilder => "RUSTUDIO_BUILTIN_RIG_BUILDER",
+            BuiltinTool::MaterialPicker => "RUSTUDIO_BUILTIN_MATERIAL_PICKER",
+            BuiltinTool::AnimationEditor => "RUSTUDIO_BUILTIN_ANIMATION_EDITOR",
+            BuiltinTool::UiEditor => "RUSTUDIO_BUILTIN_UI_EDITOR",
         }
     }
 
@@ -313,23 +313,23 @@ impl BuiltinToolChoices {
 }
 
 pub const OPTS: &[Opt] = &[
-    Opt { key: "quality", cat: "Performance", label: "Graphics quality", desc: "Automatic adjusts the viewport quality level using recent frame times. Manual uses the settings below.", env: "STUDIO 808_PERF_QUALITY", kind: OptKind::Choice(&[("manual", "Manual"), ("automatic", "Automatic")]) },
-    Opt { key: "resolution", cat: "Performance", label: "3D resolution", desc: "Scales the 3D scene while keeping editor text sharp. The biggest saving on a weak graphics chip: 50% draws a quarter of the pixels.", env: "STUDIO 808_PERF_RESOLUTION", kind: OptKind::Choice(&[("100", "100%"), ("75", "75%"), ("50", "50%"), ("33", "33%"), ("25", "25%")]) },
-    Opt { key: "detail", cat: "Performance", label: "Shading detail", desc: "Medium drops sky reflections and extra lighting work; Low also drops material maps, the light grid, local lights and multisample anti-aliasing (as Studio's lower quality levels do), keeping sun, shadow and ambient. The biggest saving on a weak graphics chip.", env: "STUDIO 808_PERF_DETAIL", kind: OptKind::Choice(&[("high", "High"), ("medium", "Medium"), ("low", "Low")]) },
-    Opt { key: "ssao", cat: "Performance", label: "Ambient occlusion", desc: "Darkens creases and corners. Off skips the screen-space pass, which costs several milliseconds a frame on a weak graphics chip.", env: "STUDIO 808_PERF_SSAO", kind: OptKind::Choice(&[("on", "On"), ("off", "Off")]) },
-    Opt { key: "shadows", cat: "Performance", label: "Shadow quality", desc: "Reduced draws smaller sun shadow tiles. Off also disables local light shadows.", env: "STUDIO 808_PERF_SHADOWS", kind: OptKind::Choice(&[("full", "Full"), ("reduced", "Reduced"), ("off", "Off")]) },
-    Opt { key: "grass", cat: "Performance", label: "Grass detail", desc: "Reduced grows fewer blades over a shorter distance.", env: "STUDIO 808_PERF_GRASS", kind: OptKind::Choice(&[("full", "Full"), ("reduced", "Reduced"), ("off", "Off")]) },
-    Opt { key: "bloom", cat: "Performance", label: "Glow effects", desc: "Controls the bloom glow around bright surfaces.", env: "STUDIO 808_PERF_BLOOM", kind: OptKind::Choice(&[("on", "On"), ("off", "Off")]) },
-    Opt { key: "fps", cat: "Performance", label: "Editor frame limit", desc: "Limits scheduled editor and playtest redraws. Display refresh matches your monitor; Unlimited runs uncapped with Low latency presentation. Input and window changes can redraw immediately.", env: "STUDIO 808_PERF_FPS", kind: OptKind::Choice(FPS_PRESETS) },
-    Opt { key: "present", cat: "Performance", label: "Presentation", desc: "Low latency shows each finished frame at the next screen refresh without waiting for one, like Studio, and paces redraws to the frame limit (the screen's refresh rate on Display refresh, or uncapped on Unlimited). Wait for vsync blocks each frame on the refresh. Applies after a restart.", env: "STUDIO 808_PERF_PRESENT", kind: OptKind::Choice(&[("mailbox", "Low latency"), ("fifo", "Wait for vsync")]) },
-    Opt { key: "idle", cat: "Performance", label: "Idle grass animation", desc: "Pauses grass animation redraws while the editor is idle.", env: "STUDIO 808_PERF_IDLE", kind: OptKind::Choice(&[("animate", "Animate"), ("pause", "Pause when idle")]) },
-    Opt { key: "background", cat: "Performance", label: "Hidden window", desc: "Keeps a running playtest and Team Create going while the window is on another workspace or minimized, without drawing (as Studio does behind other windows). Pause freezes them until the window shows again.", env: "STUDIO 808_PERF_BACKGROUND", kind: OptKind::Choice(&[("run", "Keep running"), ("pause", "Pause")]) },
+    Opt { key: "quality", cat: "Performance", label: "Graphics quality", desc: "Automatic adjusts the viewport quality level using recent frame times. Manual uses the settings below.", env: "RUSTUDIO_PERF_QUALITY", kind: OptKind::Choice(&[("manual", "Manual"), ("automatic", "Automatic")]) },
+    Opt { key: "resolution", cat: "Performance", label: "3D resolution", desc: "Scales the 3D scene while keeping editor text sharp. The biggest saving on a weak graphics chip: 50% draws a quarter of the pixels.", env: "RUSTUDIO_PERF_RESOLUTION", kind: OptKind::Choice(&[("100", "100%"), ("75", "75%"), ("50", "50%"), ("33", "33%"), ("25", "25%")]) },
+    Opt { key: "detail", cat: "Performance", label: "Shading detail", desc: "Medium drops sky reflections and extra lighting work; Low also drops material maps, the light grid, local lights and multisample anti-aliasing (as Studio's lower quality levels do), keeping sun, shadow and ambient. The biggest saving on a weak graphics chip.", env: "RUSTUDIO_PERF_DETAIL", kind: OptKind::Choice(&[("high", "High"), ("medium", "Medium"), ("low", "Low")]) },
+    Opt { key: "ssao", cat: "Performance", label: "Ambient occlusion", desc: "Darkens creases and corners. Off skips the screen-space pass, which costs several milliseconds a frame on a weak graphics chip.", env: "RUSTUDIO_PERF_SSAO", kind: OptKind::Choice(&[("on", "On"), ("off", "Off")]) },
+    Opt { key: "shadows", cat: "Performance", label: "Shadow quality", desc: "Reduced draws smaller sun shadow tiles. Off also disables local light shadows.", env: "RUSTUDIO_PERF_SHADOWS", kind: OptKind::Choice(&[("full", "Full"), ("reduced", "Reduced"), ("off", "Off")]) },
+    Opt { key: "grass", cat: "Performance", label: "Grass detail", desc: "Reduced grows fewer blades over a shorter distance.", env: "RUSTUDIO_PERF_GRASS", kind: OptKind::Choice(&[("full", "Full"), ("reduced", "Reduced"), ("off", "Off")]) },
+    Opt { key: "bloom", cat: "Performance", label: "Glow effects", desc: "Controls the bloom glow around bright surfaces.", env: "RUSTUDIO_PERF_BLOOM", kind: OptKind::Choice(&[("on", "On"), ("off", "Off")]) },
+    Opt { key: "fps", cat: "Performance", label: "Editor frame limit", desc: "Limits scheduled editor and playtest redraws. Display refresh matches your monitor; Unlimited runs uncapped with Low latency presentation. Input and window changes can redraw immediately.", env: "RUSTUDIO_PERF_FPS", kind: OptKind::Choice(FPS_PRESETS) },
+    Opt { key: "present", cat: "Performance", label: "Presentation", desc: "Low latency shows each finished frame at the next screen refresh without waiting for one, like Studio, and paces redraws to the frame limit (the screen's refresh rate on Display refresh, or uncapped on Unlimited). Wait for vsync blocks each frame on the refresh. Applies after a restart.", env: "RUSTUDIO_PERF_PRESENT", kind: OptKind::Choice(&[("mailbox", "Low latency"), ("fifo", "Wait for vsync")]) },
+    Opt { key: "idle", cat: "Performance", label: "Idle grass animation", desc: "Pauses grass animation redraws while the editor is idle.", env: "RUSTUDIO_PERF_IDLE", kind: OptKind::Choice(&[("animate", "Animate"), ("pause", "Pause when idle")]) },
+    Opt { key: "background", cat: "Performance", label: "Hidden window", desc: "Keeps a running playtest and Team Create going while the window is on another workspace or minimized, without drawing (as Studio does behind other windows). Pause freezes them until the window shows again.", env: "RUSTUDIO_PERF_BACKGROUND", kind: OptKind::Choice(&[("run", "Keep running"), ("pause", "Pause")]) },
     Opt {
         key: "camera_sensitivity",
         cat: "Camera",
         label: "Camera sensitivity",
         desc: "Scales viewport camera mouse look speed (right-drag and Alt-drag orbit). Lower this if a high-DPI mouse feels too sensitive. 1.00 matches Studio.",
-        env: "STUDIO 808_CAMERA_SENSITIVITY",
+        env: "RUSTUDIO_CAMERA_SENSITIVITY",
         kind: OptKind::Float {
             default: CAMERA_SENSITIVITY_DEFAULT,
             min: CAMERA_SENSITIVITY_MIN,
@@ -344,7 +344,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Camera",
         label: "Playtest mouse sensitivity",
         desc: "Scales raw mouse look input during Play (multiplies Roblox's in-game Camera Sensitivity). Lower this if a high-DPI mouse feels too fast in Play. 1.00 matches Studio.",
-        env: "STUDIO 808_PLAY_MOUSE_SENSITIVITY",
+        env: "RUSTUDIO_PLAY_MOUSE_SENSITIVITY",
         kind: OptKind::Float {
             default: CAMERA_SENSITIVITY_DEFAULT,
             min: CAMERA_SENSITIVITY_MIN,
@@ -359,7 +359,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Camera",
         label: "Invert camera Y",
         desc: "Inverts vertical mouse look when right-dragging or Alt-dragging in the editor viewport.",
-        env: "STUDIO 808_CAMERA_INVERT_Y",
+        env: "RUSTUDIO_CAMERA_INVERT_Y",
         kind: OptKind::Bool,
     },
     Opt {
@@ -367,7 +367,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Interface",
         label: "Rotation lock",
         desc: "Controls screen orientation on mobile devices. Off (Auto) rotates freely; Locked (Current) freezes the current rotation; Landscape and Portrait lock to that orientation.",
-        env: "STUDIO 808_ROTATION_LOCK",
+        env: "RUSTUDIO_ROTATION_LOCK",
         kind: OptKind::Choice(ROTATION_LOCK_MODES),
     },
     Opt {
@@ -375,7 +375,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Interface",
         label: "Virtual mouse pointer",
         desc: "Shows a draggable on-screen touchpad with LMB/RMB/MMB buttons and a virtual mouse cursor.",
-        env: "STUDIO 808_VIRTUAL_MOUSE",
+        env: "RUSTUDIO_VIRTUAL_MOUSE",
         kind: OptKind::Bool,
     },
     Opt {
@@ -383,7 +383,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Interface",
         label: "Virtual mouse sensitivity",
         desc: "Pointer movement speed multiplier for the on-screen virtual touchpad.",
-        env: "STUDIO 808_VIRTUAL_MOUSE_SENSITIVITY",
+        env: "RUSTUDIO_VIRTUAL_MOUSE_SENSITIVITY",
         kind: OptKind::Choice(&[
             ("0.5x", "0.5x"),
             ("0.75x", "0.75x"),
@@ -398,7 +398,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Interface",
         label: "Auto-hide virtual mouse",
         desc: "Automatically hides the on-screen virtual touchpad while a physical mouse or the soft keyboard is active.",
-        env: "STUDIO 808_VIRTUAL_MOUSE_AUTO_HIDE",
+        env: "RUSTUDIO_VIRTUAL_MOUSE_AUTO_HIDE",
         kind: OptKind::Bool,
     },
     Opt {
@@ -406,7 +406,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Interface",
         label: "Virtual mouse tap to click",
         desc: "Single-finger tap on the virtual touchpad emits a left click.",
-        env: "STUDIO 808_VIRTUAL_MOUSE_TAP_CLICK",
+        env: "RUSTUDIO_VIRTUAL_MOUSE_TAP_CLICK",
         kind: OptKind::Bool,
     },
     Opt {
@@ -414,7 +414,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Interface",
         label: "Virtual mouse double-tap drag",
         desc: "Tap, then tap and hold on the virtual touchpad to drag with the left mouse button held.",
-        env: "STUDIO 808_VIRTUAL_MOUSE_DOUBLE_TAP_DRAG",
+        env: "RUSTUDIO_VIRTUAL_MOUSE_DOUBLE_TAP_DRAG",
         kind: OptKind::Bool,
     },
     Opt {
@@ -422,7 +422,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Interface",
         label: "Virtual mouse two-finger right-click",
         desc: "Quickly tap the virtual touchpad with two fingers to emit a right click.",
-        env: "STUDIO 808_VIRTUAL_MOUSE_TWO_FINGER_RMB",
+        env: "RUSTUDIO_VIRTUAL_MOUSE_TWO_FINGER_RMB",
         kind: OptKind::Bool,
     },
     Opt {
@@ -430,7 +430,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Interface",
         label: "Virtual mouse natural scrolling",
         desc: "Reverses two-finger scroll direction on the virtual touchpad.",
-        env: "STUDIO 808_VIRTUAL_MOUSE_NATURAL_SCROLL",
+        env: "RUSTUDIO_VIRTUAL_MOUSE_NATURAL_SCROLL",
         kind: OptKind::Bool,
     },
     Opt {
@@ -438,7 +438,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Interface",
         label: "Virtual mouse scroll speed",
         desc: "Two-finger scroll speed multiplier for the on-screen virtual touchpad.",
-        env: "STUDIO 808_VIRTUAL_MOUSE_SCROLL_SPEED",
+        env: "RUSTUDIO_VIRTUAL_MOUSE_SCROLL_SPEED",
         kind: OptKind::Choice(&[
             ("0.5x", "0.5x"),
             ("0.75x", "0.75x"),
@@ -452,7 +452,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Interface",
         label: "Virtual mouse opacity",
         desc: "Transparency of the on-screen virtual touchpad overlay (25%–100%, default 90%).",
-        env: "STUDIO 808_VIRTUAL_MOUSE_OPACITY",
+        env: "RUSTUDIO_VIRTUAL_MOUSE_OPACITY",
         kind: OptKind::IntRange { min: VIRTUAL_MOUSE_OPACITY_MIN, max: VIRTUAL_MOUSE_OPACITY_MAX, suffix: "%" },
     },
     Opt {
@@ -468,7 +468,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Physics",
         label: "Physics solver",
         desc: "Studio solver matches Roblox; Legacy (rapier) is the old physics, for places the Studio solver doesn't cover yet. Takes effect at the next Play.",
-        env: "STUDIO 808_SOLVER",
+        env: "RUSTUDIO_SOLVER",
         kind: OptKind::Choice(SOLVERS),
     },
     Opt {
@@ -476,7 +476,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Physics",
         label: "Spin guard",
         desc: "Stops thin fast-spinning parts gaining speed without limit; off gives Studio's exact rotation step. Studio solver only. Next Play.",
-        env: "STUDIO 808_SOLVER_GYRO_GUARD",
+        env: "RUSTUDIO_SOLVER_GYRO_GUARD",
         kind: OptKind::Bool,
     },
     Opt {
@@ -484,7 +484,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Physics",
         label: "Client loose parts react to the character",
         desc: "Parts simulated on the client get pushed by your character during Play. Next Play.",
-        env: "STUDIO 808_NO_CLIENT_LINK",
+        env: "RUSTUDIO_NO_CLIENT_LINK",
         kind: OptKind::Bool,
     },
     Opt {
@@ -492,7 +492,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Assets",
         label: "Classic death sound",
         desc: "Downloads the classic \"oof\" once from Roblox's CDN and plays it for the death sound; off plays Studio's replacement.",
-        env: "STUDIO 808_NO_STUDIO_FETCH",
+        env: "RUSTUDIO_NO_STUDIO_FETCH",
         kind: OptKind::Bool,
     },
     Opt {
@@ -500,7 +500,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Assets",
         label: "Local asset folder",
         desc: "A folder of <id> or <id>.<ext> files, used only when Roblox's copy of an asset can't be fetched. Empty = off.",
-        env: "STUDIO 808_LOCAL_ASSETS",
+        env: "RUSTUDIO_LOCAL_ASSETS",
         kind: OptKind::Path,
     },
     Opt {
@@ -508,7 +508,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Data",
         label: "Use live DataStores",
         desc: "Off: in a published place, saves made while playing stay in memory and are thrown away when Play stops. On: Play reads and writes the place's real DataStores, MemoryStores and Messaging, like Studio with API access enabled. Next Play.",
-        env: "STUDIO 808_LIVE_DATA",
+        env: "RUSTUDIO_LIVE_DATA",
         kind: OptKind::Bool,
     },
     Opt {
@@ -516,7 +516,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Team Create",
         label: "Read-only safe mode",
         desc: "Joins Team Create sessions without sending any edits, script commits, comments, or cloud saves to the server. Local edits stay in this window and Ctrl+S saves a local file. Applies on the next Team Create join.",
-        env: "STUDIO 808_TEAM_CREATE_READ_ONLY",
+        env: "RUSTUDIO_TEAM_CREATE_READ_ONLY",
         kind: OptKind::Bool,
     },
     Opt {
@@ -524,7 +524,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Play",
         label: "Roblox's CoreScripts",
         desc: "Play runs Roblox's own CoreScripts and CorePackages from Studio's data model patch (in-game chat, top bar, player list and escape menu) when installed, falling back to rustudio's built-in UI when absent or turned off. Next Play.",
-        env: "STUDIO 808_CORE_SCRIPTS",
+        env: "RUSTUDIO_CORE_SCRIPTS",
         kind: OptKind::Bool,
     },
     Opt {
@@ -532,7 +532,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Plugins",
         label: "Roblox's built-in plugins (experimental)",
         desc: "Loads Roblox Studio's own built-in plugins from Studio's BuiltInPlugins folder in Edit mode when installed. Off by default. Applies when opening a place or restarting.",
-        env: "STUDIO 808_BUILTIN_PLUGINS",
+        env: "RUSTUDIO_BUILTIN_PLUGINS",
         kind: OptKind::Bool,
     },
     Opt {
@@ -540,7 +540,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Plugins",
         label: "Toolbox",
         desc: "Use rustudio's native Toolbox or Roblox's built-in Toolbox plugin. Applies when opening a place or restarting.",
-        env: "STUDIO 808_BUILTIN_TOOLBOX",
+        env: "RUSTUDIO_BUILTIN_TOOLBOX",
         kind: OptKind::Choice(TOOL_IMPLS),
     },
     Opt {
@@ -548,7 +548,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Plugins",
         label: "Terrain Editor",
         desc: "Use rustudio's native Terrain Editor or Roblox's built-in TerrainEditor plugin. Applies when opening a place or restarting.",
-        env: "STUDIO 808_BUILTIN_TERRAIN_EDITOR",
+        env: "RUSTUDIO_BUILTIN_TERRAIN_EDITOR",
         kind: OptKind::Choice(TOOL_IMPLS),
     },
     Opt {
@@ -556,7 +556,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Plugins",
         label: "Select / Move / Scale / Rotate",
         desc: "Use rustudio's native viewport tools or Roblox's built-in Select, Move, Scale and Rotate dragger plugins. Applies when opening a place or restarting.",
-        env: "STUDIO 808_BUILTIN_DRAGGERS",
+        env: "RUSTUDIO_BUILTIN_DRAGGERS",
         kind: OptKind::Choice(TOOL_IMPLS),
     },
     Opt {
@@ -564,7 +564,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Plugins",
         label: "View cube",
         desc: "Use rustudio's native viewport orientation cube or Roblox's built-in ViewSelector plugin. Applies when opening a place or restarting.",
-        env: "STUDIO 808_BUILTIN_VIEW_SELECTOR",
+        env: "RUSTUDIO_BUILTIN_VIEW_SELECTOR",
         kind: OptKind::Choice(TOOL_IMPLS),
     },
     Opt {
@@ -572,7 +572,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Plugins",
         label: "Character / Rig Builder",
         desc: "Use rustudio's native Character builder or Roblox's built-in RigGenerator plugin. Applies when opening a place or restarting.",
-        env: "STUDIO 808_BUILTIN_RIG_BUILDER",
+        env: "RUSTUDIO_BUILTIN_RIG_BUILDER",
         kind: OptKind::Choice(TOOL_IMPLS),
     },
     Opt {
@@ -580,7 +580,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Plugins",
         label: "Material Picker",
         desc: "Use rustudio's native Material picker or Roblox's built-in MaterialPicker plugin. Applies when opening a place or restarting.",
-        env: "STUDIO 808_BUILTIN_MATERIAL_PICKER",
+        env: "RUSTUDIO_BUILTIN_MATERIAL_PICKER",
         kind: OptKind::Choice(TOOL_IMPLS),
     },
     Opt {
@@ -588,7 +588,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Plugins",
         label: "Animation Editor",
         desc: "Use rustudio's native Animation Editor or Roblox's built-in AnimationClipEditor plugin. Applies when opening a place or restarting.",
-        env: "STUDIO 808_BUILTIN_ANIMATION_EDITOR",
+        env: "RUSTUDIO_BUILTIN_ANIMATION_EDITOR",
         kind: OptKind::Choice(TOOL_IMPLS),
     },
     Opt {
@@ -596,7 +596,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Plugins",
         label: "UI Editor",
         desc: "Use rustudio's native 2D GUI gizmos or Roblox's built-in UIEditor plugin. Applies when opening a place or restarting.",
-        env: "STUDIO 808_BUILTIN_UI_EDITOR",
+        env: "RUSTUDIO_BUILTIN_UI_EDITOR",
         kind: OptKind::Choice(TOOL_IMPLS),
     },
     Opt {
@@ -604,7 +604,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Script Editor",
         label: "Cursor style",
         desc: "Cursor for regular editing without Vim Mode.",
-        env: "STUDIO 808_SCRIPT_CURSOR",
+        env: "RUSTUDIO_SCRIPT_CURSOR",
         kind: OptKind::Choice(CURSOR_STYLES),
     },
     Opt {
@@ -612,7 +612,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Script Editor",
         label: "Vim cursor style",
         desc: "Cursor for Normal and Visual modes when the Vim Mode addon is enabled.",
-        env: "STUDIO 808_VIM_CURSOR",
+        env: "RUSTUDIO_VIM_CURSOR",
         kind: OptKind::Choice(CURSOR_STYLES),
     },
     Opt {
@@ -620,7 +620,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Script Editor",
         label: "Vim Insert cursor style",
         desc: "Cursor while typing in Vim Insert mode.",
-        env: "STUDIO 808_VIM_INSERT_CURSOR",
+        env: "RUSTUDIO_VIM_INSERT_CURSOR",
         kind: OptKind::Choice(CURSOR_STYLES),
     },
     Opt {
@@ -628,7 +628,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Addons",
         label: "UI theme",
         desc: "Color theme for rustudio's editor UI (built-in or from an installed addon). Applies immediately.",
-        env: "STUDIO 808_UI_THEME",
+        env: "RUSTUDIO_UI_THEME",
         kind: OptKind::UiTheme,
     },
     Opt {
@@ -636,7 +636,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Addons",
         label: "Script syntax theme",
         desc: "Syntax highlighting and chrome theme for the Script Editor ('Studio Settings' uses Roblox Studio Settings colors). Applies immediately.",
-        env: "STUDIO 808_SCRIPT_THEME",
+        env: "RUSTUDIO_SCRIPT_THEME",
         kind: OptKind::ScriptTheme,
     },
     Opt {
@@ -644,7 +644,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Addons",
         label: "Icon pack",
         desc: "Optional addon icon pack overriding Explorer class and UI icons (falls back to Tabler). Applies immediately.",
-        env: "STUDIO 808_ICON_PACK",
+        env: "RUSTUDIO_ICON_PACK",
         kind: OptKind::IconPack,
     },
     Opt {
@@ -652,7 +652,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Addons",
         label: "Font pack",
         desc: "Optional addon font pack overriding UI and Script Editor fonts (falls back to Builder Sans / Mono). Applies immediately.",
-        env: "STUDIO 808_FONT_PACK",
+        env: "RUSTUDIO_FONT_PACK",
         kind: OptKind::FontPack,
     },
     Opt {
@@ -660,7 +660,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Addons",
         label: "Keymap preset",
         desc: "Declarative shortcut preset applied beneath your personal Customize Shortcuts overrides. Applies immediately.",
-        env: "STUDIO 808_KEYMAP",
+        env: "RUSTUDIO_KEYMAP",
         kind: OptKind::KeymapPreset,
     },
     Opt {
@@ -668,7 +668,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Projects",
         label: "Let project files reach outside their repository",
         desc: "Off: a project file's $path, symlinks and write-back stay inside the git repository the project file is in (its folder when it isn't in one), so a downloaded project can't read or overwrite other files on your computer. On: any path the project names is used, as in Rojo. Applies the next time a project opens.",
-        env: "STUDIO 808_PROJECT_ANY_PATH",
+        env: "RUSTUDIO_PROJECT_ANY_PATH",
         kind: OptKind::Bool,
     },
     Opt {
@@ -676,7 +676,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Diagnostics",
         label: "Debug logging",
         desc: "Records extra diagnostic lines for Help > Send Debug Report. Off by default; on Desktop nothing is sent until you click Send Report.",
-        env: "STUDIO 808_DEBUG_LOGGING",
+        env: "RUSTUDIO_DEBUG_LOGGING",
         kind: OptKind::Bool,
     },
     Opt {
@@ -684,7 +684,7 @@ pub const OPTS: &[Opt] = &[
         cat: "Updates",
         label: "Check for updates on start",
         desc: "Looks for a newer rustudio release on GitHub when rustudio starts. Takes effect at the next start.",
-        env: "STUDIO 808_NO_UPDATE_CHECK",
+        env: "RUSTUDIO_NO_UPDATE_CHECK",
         kind: OptKind::Bool,
     },
 ];
@@ -740,7 +740,7 @@ pub fn init(persist: bool) {
     let file = file_for(
         persist,
         crate::deterministic(),
-        std::env::var_os("STUDIO 808_SETTINGS_FILE").map(PathBuf::from),
+        std::env::var_os("RUSTUDIO_SETTINGS_FILE").map(PathBuf::from),
     );
     let Some(f) = file else { return };
     let vals = std::fs::read_to_string(&f)
@@ -914,7 +914,7 @@ pub fn resolve_bool_on_default(env: Option<&str>, saved: Option<&Value>) -> bool
 /// then saved, then `1.0`).
 pub fn camera_sensitivity() -> f32 {
     resolve_float(
-        env("STUDIO 808_CAMERA_SENSITIVITY").as_deref(),
+        env("RUSTUDIO_CAMERA_SENSITIVITY").as_deref(),
         saved("camera_sensitivity").as_ref(),
         CAMERA_SENSITIVITY_DEFAULT,
         CAMERA_SENSITIVITY_MIN,
@@ -926,7 +926,7 @@ pub fn camera_sensitivity() -> f32 {
 /// then saved, then `1.0`).
 pub fn play_mouse_sensitivity() -> f32 {
     resolve_float(
-        env("STUDIO 808_PLAY_MOUSE_SENSITIVITY").as_deref(),
+        env("RUSTUDIO_PLAY_MOUSE_SENSITIVITY").as_deref(),
         saved("play_mouse_sensitivity").as_ref(),
         CAMERA_SENSITIVITY_DEFAULT,
         CAMERA_SENSITIVITY_MIN,
@@ -938,7 +938,7 @@ pub fn play_mouse_sensitivity() -> f32 {
 /// then saved, then `false`).
 pub fn camera_invert_y() -> bool {
     resolve_bool_off_default(
-        env("STUDIO 808_CAMERA_INVERT_Y").as_deref(),
+        env("RUSTUDIO_CAMERA_INVERT_Y").as_deref(),
         saved("camera_invert_y").as_ref(),
     )
 }
@@ -946,7 +946,7 @@ pub fn camera_invert_y() -> bool {
 /// Opt-in verbose debug logging (`RUSTUDIO_DEBUG_LOGGING`, then saved, then `false`).
 pub fn debug_logging() -> bool {
     resolve_bool_off_default(
-        env("STUDIO 808_DEBUG_LOGGING").as_deref(),
+        env("RUSTUDIO_DEBUG_LOGGING").as_deref(),
         saved("debug_logging").as_ref(),
     )
 }
@@ -959,7 +959,7 @@ pub fn android_auto_telemetry() -> bool {
         return false;
     }
     resolve_bool_on_default(
-        env("STUDIO 808_AUTO_TELEMETRY").as_deref(),
+        env("RUSTUDIO_AUTO_TELEMETRY").as_deref(),
         saved("android_auto_telemetry").as_ref(),
     )
 }
@@ -983,7 +983,7 @@ pub fn set_explorer_expand_selection(enabled: bool) {
 
 /// Whether the user has completed or skipped the first-run Setup Screen.
 pub fn setup_done() -> bool {
-    if std::env::var_os("STUDIO 808_SKIP_SETUP").is_some() {
+    if std::env::var_os("RUSTUDIO_SKIP_SETUP").is_some() {
         return true;
     }
     resolve_bool_off_default(None, saved("setup_done").as_ref())
@@ -1002,7 +1002,7 @@ pub fn resolve_solver(env: Option<&str>, saved: Option<&Value>) -> SolverKind {
         Some("studio-nextgen") => SolverKind::StudioNextGen,
         Some("rapier") => SolverKind::Rapier,
         Some(other) => {
-            eprintln!("STUDIO 808_SOLVER={other:?}: unknown (studio|rapier|studio-nextgen), using studio");
+            eprintln!("RUSTUDIO_SOLVER={other:?}: unknown (studio|rapier|studio-nextgen), using studio");
             SolverKind::Studio
         }
         None => match saved.and_then(Value::as_str) {
@@ -1041,11 +1041,11 @@ pub fn resolve_local_assets(env: Option<&str>, saved: Option<&Value>) -> Option<
 }
 
 pub fn solver_now() -> SolverKind {
-    resolve_solver(env("STUDIO 808_SOLVER").as_deref(), saved("solver").as_ref())
+    resolve_solver(env("RUSTUDIO_SOLVER").as_deref(), saved("solver").as_ref())
 }
 
 pub fn spin_guard_now() -> bool {
-    resolve_spin_guard(env("STUDIO 808_SOLVER_GYRO_GUARD").as_deref(), saved("spin_guard").as_ref())
+    resolve_spin_guard(env("RUSTUDIO_SOLVER_GYRO_GUARD").as_deref(), saved("spin_guard").as_ref())
 }
 
 /// Live cloud data in a published place: `RUSTUDIO_LIVE_DATA` when set (only
@@ -1061,7 +1061,7 @@ pub fn resolve_live_data(env: Option<&str>, saved: Option<&Value>) -> bool {
 /// Project paths outside the project's repository: `RUSTUDIO_PROJECT_ANY_PATH=1`
 /// when set, then saved, then off (project.rs `bound`).
 pub fn project_any_path() -> bool {
-    match env("STUDIO 808_PROJECT_ANY_PATH") {
+    match env("RUSTUDIO_PROJECT_ANY_PATH") {
         Some(v) => v == "1",
         None => saved("project_any_path").and_then(|v| v.as_bool()).unwrap_or(false),
     }
@@ -1078,38 +1078,38 @@ pub fn resolve_team_create_read_only(env: Option<&str>, saved: Option<&Value>) -
 
 pub fn team_create_read_only() -> bool {
     resolve_team_create_read_only(
-        env("STUDIO 808_TEAM_CREATE_READ_ONLY").as_deref(),
+        env("RUSTUDIO_TEAM_CREATE_READ_ONLY").as_deref(),
         saved("team_create_read_only").as_ref(),
     )
 }
 
 pub fn live_data_now() -> bool {
-    resolve_live_data(env("STUDIO 808_LIVE_DATA").as_deref(), saved("live_data").as_ref())
+    resolve_live_data(env("RUSTUDIO_LIVE_DATA").as_deref(), saved("live_data").as_ref())
 }
 
 pub fn client_link_now() -> bool {
-    resolve_off_switch(env("STUDIO 808_NO_CLIENT_LINK").is_some(), saved("client_link").as_ref(), true)
+    resolve_off_switch(env("RUSTUDIO_NO_CLIENT_LINK").is_some(), saved("client_link").as_ref(), true)
 }
 
 /// Fetch the classic death sound: off under `RUSTUDIO_NO_STUDIO_FETCH`.
 pub fn classic_death_sound_fetch() -> bool {
-    resolve_off_switch(env("STUDIO 808_NO_STUDIO_FETCH").is_some(), saved("classic_death_sound").as_ref(), true)
+    resolve_off_switch(env("RUSTUDIO_NO_STUDIO_FETCH").is_some(), saved("classic_death_sound").as_ref(), true)
 }
 
 /// Play the classic death sound once fetched. `RUSTUDIO_NO_STUDIO_FETCH`
 /// only stops downloads (as before), so with it set a fetched file still plays.
 pub fn classic_death_sound_use() -> bool {
-    env("STUDIO 808_NO_STUDIO_FETCH").is_some() || saved("classic_death_sound").and_then(|v| v.as_bool()).unwrap_or(true)
+    env("RUSTUDIO_NO_STUDIO_FETCH").is_some() || saved("classic_death_sound").and_then(|v| v.as_bool()).unwrap_or(true)
 }
 
 /// The GitHub release check at start (`RUSTUDIO_UI_SHOTS` keeps it off too).
 pub fn update_check() -> bool {
-    env("STUDIO 808_UI_SHOTS").is_none()
-        && resolve_off_switch(env("STUDIO 808_NO_UPDATE_CHECK").is_some(), saved("update_check").as_ref(), true)
+    env("RUSTUDIO_UI_SHOTS").is_none()
+        && resolve_off_switch(env("RUSTUDIO_NO_UPDATE_CHECK").is_some(), saved("update_check").as_ref(), true)
 }
 
 pub fn local_assets() -> Option<PathBuf> {
-    resolve_local_assets(env("STUDIO 808_LOCAL_ASSETS").as_deref(), saved("local_assets").as_ref())
+    resolve_local_assets(env("RUSTUDIO_LOCAL_ASSETS").as_deref(), saved("local_assets").as_ref())
 }
 
 /// Roblox's CoreScripts in Play (core_scripts.rs): `RUSTUDIO_CORE_SCRIPTS`
@@ -1124,14 +1124,14 @@ pub fn resolve_core_scripts(env: Option<&str>, saved: Option<&Value>) -> bool {
 }
 
 pub fn core_scripts() -> bool {
-    resolve_core_scripts(env("STUDIO 808_CORE_SCRIPTS").as_deref(), saved("core_scripts").as_ref())
+    resolve_core_scripts(env("RUSTUDIO_CORE_SCRIPTS").as_deref(), saved("core_scripts").as_ref())
 }
 
 /// True only when the user explicitly forced CoreScripts on via
 /// `RUSTUDIO_CORE_SCRIPTS=1` (so missing `DataModelPatch.rbxm` reports an error
 /// instead of silently falling back to the native UI).
 pub fn core_scripts_forced() -> bool {
-    matches!(env("STUDIO 808_CORE_SCRIPTS").as_deref(), Some(v) if !(v == "0" || v.eq_ignore_ascii_case("false") || v.eq_ignore_ascii_case("off")))
+    matches!(env("RUSTUDIO_CORE_SCRIPTS").as_deref(), Some(v) if !(v == "0" || v.eq_ignore_ascii_case("false") || v.eq_ignore_ascii_case("off")))
 }
 
 /// Roblox Studio's built-in plugins (experimental): `RUSTUDIO_BUILTIN_PLUGINS`
@@ -1149,7 +1149,7 @@ pub fn resolve_builtin_plugins(env: Option<&str>, saved: Option<&Value>) -> bool
 }
 
 pub fn builtin_plugins() -> bool {
-    resolve_builtin_plugins(env("STUDIO 808_BUILTIN_PLUGINS").as_deref(), saved("builtin_plugins").as_ref())
+    resolve_builtin_plugins(env("RUSTUDIO_BUILTIN_PLUGINS").as_deref(), saved("builtin_plugins").as_ref())
 }
 
 /// Implementation choice for a duplicated tool: env var (`rustudio`|`roblox`,
@@ -1200,7 +1200,7 @@ pub fn use_roblox_tool(tool: BuiltinTool) -> bool {
 /// `AlignmentTool,TerrainEditor`). Returns `None` when all built-in plugins
 /// should load (`1` / `true` / `on` / saved setting).
 pub fn builtin_plugins_filter() -> Option<Vec<String>> {
-    let raw = env("STUDIO 808_BUILTIN_PLUGINS")?;
+    let raw = env("RUSTUDIO_BUILTIN_PLUGINS")?;
     let v = raw.trim();
     if v.is_empty()
         || v == "0"
@@ -1338,8 +1338,8 @@ pub fn overridden_by(o: &Opt) -> Option<&'static str> {
     if env(o.env).is_some() {
         return Some(o.env);
     }
-    if o.key == "update_check" && env("STUDIO 808_UI_SHOTS").is_some() {
-        return Some("STUDIO 808_UI_SHOTS");
+    if o.key == "update_check" && env("RUSTUDIO_UI_SHOTS").is_some() {
+        return Some("RUSTUDIO_UI_SHOTS");
     }
     None
 }
@@ -1572,7 +1572,7 @@ fn virtual_mouse_enabled_key(mobile_ui_mode: bool) -> &'static str {
 pub fn virtual_mouse_enabled_for(mobile_ui_mode: bool) -> bool {
     let key = virtual_mouse_enabled_key(mobile_ui_mode);
     resolve_bool_opt(
-        env("STUDIO 808_VIRTUAL_MOUSE").as_deref(),
+        env("RUSTUDIO_VIRTUAL_MOUSE").as_deref(),
         saved(key).as_ref(),
         bool_default("virtual_mouse"),
     )
@@ -1625,7 +1625,7 @@ pub fn rotation_lock_mode() -> u8 {
 
 /// Whether the user has an explicit saved `"rotation_lock"` setting (or env override).
 pub fn has_saved_rotation_lock() -> bool {
-    env("STUDIO 808_ROTATION_LOCK").is_some() || saved("rotation_lock").is_some()
+    env("RUSTUDIO_ROTATION_LOCK").is_some() || saved("rotation_lock").is_some()
 }
 
 /// Persists the orientation / rotation lock mode (`0..=3`) and flushes to disk.
@@ -1651,7 +1651,7 @@ pub fn set_virtual_mouse_sensitivity(id: &str) {
 
 pub fn virtual_mouse_auto_hide() -> bool {
     resolve_bool_opt(
-        env("STUDIO 808_VIRTUAL_MOUSE_AUTO_HIDE").as_deref(),
+        env("RUSTUDIO_VIRTUAL_MOUSE_AUTO_HIDE").as_deref(),
         saved("virtual_mouse_auto_hide").as_ref(),
         bool_default("virtual_mouse_auto_hide"),
     )
@@ -1663,7 +1663,7 @@ pub fn set_virtual_mouse_auto_hide(on: bool) {
 
 pub fn virtual_mouse_tap_click() -> bool {
     resolve_bool_opt(
-        env("STUDIO 808_VIRTUAL_MOUSE_TAP_CLICK").as_deref(),
+        env("RUSTUDIO_VIRTUAL_MOUSE_TAP_CLICK").as_deref(),
         saved("virtual_mouse_tap_click").as_ref(),
         bool_default("virtual_mouse_tap_click"),
     )
@@ -1675,7 +1675,7 @@ pub fn set_virtual_mouse_tap_click(on: bool) {
 
 pub fn virtual_mouse_double_tap_drag() -> bool {
     resolve_bool_opt(
-        env("STUDIO 808_VIRTUAL_MOUSE_DOUBLE_TAP_DRAG").as_deref(),
+        env("RUSTUDIO_VIRTUAL_MOUSE_DOUBLE_TAP_DRAG").as_deref(),
         saved("virtual_mouse_double_tap_drag").as_ref(),
         bool_default("virtual_mouse_double_tap_drag"),
     )
@@ -1687,7 +1687,7 @@ pub fn set_virtual_mouse_double_tap_drag(on: bool) {
 
 pub fn virtual_mouse_two_finger_rmb() -> bool {
     resolve_bool_opt(
-        env("STUDIO 808_VIRTUAL_MOUSE_TWO_FINGER_RMB").as_deref(),
+        env("RUSTUDIO_VIRTUAL_MOUSE_TWO_FINGER_RMB").as_deref(),
         saved("virtual_mouse_two_finger_rmb").as_ref(),
         bool_default("virtual_mouse_two_finger_rmb"),
     )
@@ -1699,7 +1699,7 @@ pub fn set_virtual_mouse_two_finger_rmb(on: bool) {
 
 pub fn virtual_mouse_natural_scroll() -> bool {
     resolve_bool_opt(
-        env("STUDIO 808_VIRTUAL_MOUSE_NATURAL_SCROLL").as_deref(),
+        env("RUSTUDIO_VIRTUAL_MOUSE_NATURAL_SCROLL").as_deref(),
         saved("virtual_mouse_natural_scroll").as_ref(),
         bool_default("virtual_mouse_natural_scroll"),
     )
@@ -1742,7 +1742,7 @@ pub fn parse_virtual_mouse_opacity_pct(raw: &str) -> Option<u64> {
 }
 
 pub fn virtual_mouse_opacity_pct() -> u64 {
-    if let Some(raw) = env("STUDIO 808_VIRTUAL_MOUSE_OPACITY") {
+    if let Some(raw) = env("RUSTUDIO_VIRTUAL_MOUSE_OPACITY") {
         if let Some(n) = parse_virtual_mouse_opacity_pct(&raw) {
             return n;
         }
@@ -1871,7 +1871,7 @@ pub enum FpsLimit {
 /// The Editor frame limit mode from `RUSTUDIO_PERF_FPS` or the saved setting
 /// (defaults to `FpsLimit::Display`, matching the screen's refresh rate).
 pub fn fps_limit_mode() -> FpsLimit {
-    let Some(v) = env("STUDIO 808_PERF_FPS").or_else(|| saved("fps")?.as_str().map(str::to_owned)) else {
+    let Some(v) = env("RUSTUDIO_PERF_FPS").or_else(|| saved("fps")?.as_str().map(str::to_owned)) else {
         return FpsLimit::Display;
     };
     parse_fps_limit(&v).unwrap_or(FpsLimit::Display)
@@ -1943,7 +1943,7 @@ pub fn resolve_ui_theme(env: Option<&str>, saved: Option<&Value>) -> String {
 
 /// Active UI theme addon id (`RUSTUDIO_UI_THEME`, then saved, then `"rustudio.studio-dark"`).
 pub fn addon_ui_theme() -> String {
-    resolve_ui_theme(env("STUDIO 808_UI_THEME").as_deref(), saved("addon_ui_theme").as_ref())
+    resolve_ui_theme(env("RUSTUDIO_UI_THEME").as_deref(), saved("addon_ui_theme").as_ref())
 }
 
 /// Persists the chosen UI theme id (removing the key when reset to `"rustudio.studio-dark"`).
@@ -1958,7 +1958,7 @@ pub fn set_addon_ui_theme(id: &str) {
 /// Active script syntax theme id (`RUSTUDIO_SCRIPT_THEME` > saved `addon_script_theme` > `"studio-settings"`).
 pub fn addon_script_theme() -> String {
     resolve_addon_choice(
-        env("STUDIO 808_SCRIPT_THEME").as_deref(),
+        env("RUSTUDIO_SCRIPT_THEME").as_deref(),
         saved("addon_script_theme").as_ref(),
         DEFAULT_SCRIPT_THEME,
     )
@@ -1976,7 +1976,7 @@ pub fn set_addon_script_theme(id: &str) {
 /// Active icon pack id (`RUSTUDIO_ICON_PACK` > saved `addon_icon_pack` > `"default"`).
 pub fn addon_icon_pack() -> String {
     resolve_addon_choice(
-        env("STUDIO 808_ICON_PACK").as_deref(),
+        env("RUSTUDIO_ICON_PACK").as_deref(),
         saved("addon_icon_pack").as_ref(),
         DEFAULT_ICON_PACK,
     )
@@ -1994,7 +1994,7 @@ pub fn set_addon_icon_pack(id: &str) {
 /// Active font pack id (`RUSTUDIO_FONT_PACK` > saved `addon_font_pack` > `"default"`).
 pub fn addon_font_pack() -> String {
     resolve_addon_choice(
-        env("STUDIO 808_FONT_PACK").as_deref(),
+        env("RUSTUDIO_FONT_PACK").as_deref(),
         saved("addon_font_pack").as_ref(),
         DEFAULT_FONT_PACK,
     )
@@ -2012,7 +2012,7 @@ pub fn set_addon_font_pack(id: &str) {
 /// Active keymap preset id (`RUSTUDIO_KEYMAP` > saved `addon_keymap` > `"default"`).
 pub fn addon_keymap() -> String {
     resolve_addon_choice(
-        env("STUDIO 808_KEYMAP").as_deref(),
+        env("RUSTUDIO_KEYMAP").as_deref(),
         saved("addon_keymap").as_ref(),
         DEFAULT_KEYMAP,
     )
@@ -2446,7 +2446,7 @@ pub fn clients() -> usize {
     if n > 0 {
         return n;
     }
-    if let Ok(v) = std::env::var("STUDIO 808_CLIENTS") {
+    if let Ok(v) = std::env::var("RUSTUDIO_CLIENTS") {
         if let Ok(parsed) = v.trim().parse::<usize>() {
             if parsed >= 1 {
                 return parsed;
@@ -2470,7 +2470,7 @@ pub fn rtt_ms() -> f64 {
     if bits != u64::MAX {
         return f64::from_bits(bits);
     }
-    if let Ok(v) = std::env::var("STUDIO 808_RTT_MS") {
+    if let Ok(v) = std::env::var("RUSTUDIO_RTT_MS") {
         if let Ok(ms) = v.trim().parse::<f64>() {
             if ms.is_finite() && ms > 0.0 {
                 return ms;

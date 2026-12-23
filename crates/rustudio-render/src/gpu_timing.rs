@@ -34,7 +34,7 @@ const RESOLVE_AFTER: u64 = 3;
 
 fn benchmark_enabled() -> bool {
     static ON: OnceLock<bool> = OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_GPU_TIMING").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_GPU_TIMING").is_some())
 }
 
 static AUTOMATIC: AtomicBool = AtomicBool::new(false);
@@ -104,7 +104,7 @@ static UNSUPPORTED: OnceLock<()> = OnceLock::new();
 fn init(device: &wgpu::Device, queue: &wgpu::Queue) -> Option<State> {
     let need = wgpu::Features::TIMESTAMP_QUERY | wgpu::Features::TIMESTAMP_QUERY_INSIDE_ENCODERS;
     if !device.features().contains(need) {
-        UNSUPPORTED.get_or_init(|| eprintln!("STUDIO 808_GPU_TIMING: the adapter has no timestamp queries inside encoders"));
+        UNSUPPORTED.get_or_init(|| eprintln!("RUSTUDIO_GPU_TIMING: the adapter has no timestamp queries inside encoders"));
         return None;
     }
     // The bench (core) asks for the timings through this callback.

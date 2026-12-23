@@ -229,7 +229,7 @@ fn data(state: &mut ScriptsTabState, ctx: &TabCtx<'_>) -> Arc<Snapshot> {
         let t0 = Instant::now();
         state.cache.snap = Some(Arc::new(sp::snapshot()));
         state.cache.at = Some(Instant::now());
-        if std::env::var_os("STUDIO 808_SCRIPT_PROFILE_DEBUG").is_some() {
+        if std::env::var_os("RUSTUDIO_SCRIPT_PROFILE_DEBUG").is_some() {
             let snap = state.cache.snap.as_ref().unwrap();
             eprintln!(
                 "scripts tab: snapshot {:.2} ms, lock held {:.3} ms ({} scripts, {} tree + {} exact nodes, {} functions)",

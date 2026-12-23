@@ -134,7 +134,7 @@ Captured in an offline Studio by opening each editor on a Part
 `color-dialog-picked.png`, `props-slider.png`, `props-color-row.png`);
 pairs in `checks/ui/side-brickcolor-popup.png`, `side-color-dialog.png`,
 `side-props-slider.png` (`tools/ui_compare.py … --editors DIR`, from
-`STUDIO 808_UI_SHOTS=editors`). Self-tests `brickcolor-palette`,
+`RUSTUDIO_UI_SHOTS=editors`). Self-tests `brickcolor-palette`,
 `color-dialog`, `property-slider`.
 
 | Item | Studio | rustudio | Status |

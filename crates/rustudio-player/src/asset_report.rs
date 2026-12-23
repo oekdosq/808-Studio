@@ -109,7 +109,7 @@ impl Game {
 
     /// RUSTUDIO_ASSET_REPORT: write the report (called at each harness shot).
     pub fn write_asset_report(&self) {
-        let Some(path) = std::env::var_os("STUDIO 808_ASSET_REPORT") else { return };
+        let Some(path) = std::env::var_os("RUSTUDIO_ASSET_REPORT") else { return };
         let r = self.asset_report();
         let _ = std::fs::write(path, serde_json::to_string_pretty(&r).unwrap_or_default());
     }

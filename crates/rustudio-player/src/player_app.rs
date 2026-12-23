@@ -63,7 +63,7 @@ impl PlayerApp {
         rustudio_engine::mouse_lock::note_window(wayland);
         let mut game = Game::new(rs);
         game.info(format!(
-            "rustudio {} ready. Reflection database has {} classes.",
+            "STUDIO 808 {} ready. Reflection database has {} classes.",
             env!("CARGO_PKG_VERSION"),
             rustudio_core::doc::db().classes.len()
         ));
@@ -96,17 +96,17 @@ impl PlayerApp {
             game.cam.focus = game.cam.pos + game.cam.forward() * 50.0;
         }
         game.fixed_dt = rustudio_core::sim_clock::dt().or_else(|| {
-            std::env::var("STUDIO 808_FIXED_DT").ok()?.parse::<f32>().ok()
+            std::env::var("RUSTUDIO_FIXED_DT").ok()?.parse::<f32>().ok()
                 .filter(|hz| *hz > 0.0).map(|hz| 1.0 / hz)
         });
-        if network.is_none() && (run.bench.is_none() || std::env::var_os("STUDIO 808_SESSION").is_some())
-            && std::env::var_os("STUDIO 808_NO_SESSION").is_none()
+        if network.is_none() && (run.bench.is_none() || std::env::var_os("RUSTUDIO_SESSION").is_some())
+            && std::env::var_os("RUSTUDIO_NO_SESSION").is_none()
         {
             game.account.restore();
         }
         game.keep_game_settings = run.bench.is_none() && run.screenshot.is_none()
             && run.input.actions.is_empty() && run.shots.is_empty()
-            && std::env::var_os("STUDIO 808_NO_LAYOUT").is_none();
+            && std::env::var_os("RUSTUDIO_NO_LAYOUT").is_none();
         game.show_core_gui = run.show_core_gui;
         game.allow_multi_window = false;
         Self { game, host: PlayerHost::default(), run, multi_clients, network, last_frame: Instant::now(), last_work_ms: 0.0, applied_theme_rev: theme::rev(), profiler: None }
@@ -116,7 +116,7 @@ impl PlayerApp {
         rustudio_core::profiler::frame(rustudio_core::profiler::FrameKind::Render);
         let _frame_scope = rustudio_core::bench::scope("frame");
         rustudio_core::sim_clock::advance();
-        if std::env::var_os("STUDIO 808_GAME_CLOCK").is_none() {
+        if std::env::var_os("RUSTUDIO_GAME_CLOCK").is_none() {
             if let Some(sim_dt) = rustudio_core::sim_clock::dt_f64() {
                 rustudio_engine::runtime::advance_sim_clock_frame(sim_dt);
             }
@@ -197,7 +197,7 @@ impl PlayerApp {
             };
         }
         let toggle = ctx.input_mut(|i| i.consume_key(egui::Modifiers::CTRL, egui::Key::F6))
-            || (self.profiler.is_none() && game.frame_no == 2 && std::env::var_os("STUDIO 808_PROFILER_OVERLAY").is_some());
+            || (self.profiler.is_none() && game.frame_no == 2 && std::env::var_os("RUSTUDIO_PROFILER_OVERLAY").is_some());
         if toggle {
             self.profiler = match self.profiler.take() {
                 Some(_) => None,
@@ -560,13 +560,13 @@ pub fn run() -> eframe::Result<()> {
             Network::connect(addr, &key)
         }.unwrap_or_else(|e| invalid(&e))
     });
-    if headless && !argv.iter().any(|a| a == "--audio") && std::env::var_os("STUDIO 808_NO_AUDIO").is_none() {
-        std::env::set_var("STUDIO 808_NO_AUDIO", "1");
+    if headless && !argv.iter().any(|a| a == "--audio") && std::env::var_os("RUSTUDIO_NO_AUDIO").is_none() {
+        std::env::set_var("RUSTUDIO_NO_AUDIO", "1");
     }
     if headless && std::env::var_os("DISABLE_LSFGVK").is_none() {
         std::env::set_var("DISABLE_LSFGVK", "1");
     }
-    let place_context = std::env::var("STUDIO 808_PLACE_CONTEXT").ok().and_then(|v| v.parse().ok())
+    let place_context = std::env::var("RUSTUDIO_PLACE_CONTEXT").ok().and_then(|v| v.parse().ok())
         .or_else(|| {
             let origin = open.as_ref()?.parent()?.join("origin.json");
             let text = std::fs::read_to_string(origin).ok()?;
@@ -580,7 +580,7 @@ pub fn run() -> eframe::Result<()> {
     let _ = rustudio_engine::runtime::process_start();
     rustudio_engine::runtime::luau_flags();
     rustudio_render::matpack::init_from_env();
-    rustudio_core::rustudio_settings::init(std::env::var_os("STUDIO 808_LAYOUT").is_some());
+    rustudio_core::rustudio_settings::init(std::env::var_os("RUSTUDIO_LAYOUT").is_some());
     if profile_capture.is_none() {
         rustudio_core::profiler::load_saved_config();
     }
@@ -596,7 +596,7 @@ pub fn run() -> eframe::Result<()> {
     demo |= network.is_none() && screenshot.is_some() && open.is_none();
     let (show_core_gui, show_core_gui_explicit) = crate::run_harness::resolve_show_core_gui(
         show_core_ui,
-        std::env::var("STUDIO 808_SHOW_CORE_UI").ok().as_deref(),
+        std::env::var("RUSTUDIO_SHOW_CORE_UI").ok().as_deref(),
         headless,
     );
     let run = RunHarness {
@@ -649,7 +649,7 @@ pub fn run() -> eframe::Result<()> {
             offscreen::Options {
                 size: [width, height],
                 render: !no_render,
-                paced: !bench_mode || std::env::var_os("STUDIO 808_HEADLESS_HZ").is_some(),
+                paced: !bench_mode || std::env::var_os("RUSTUDIO_HEADLESS_HZ").is_some(),
                 scale: device_scale.unwrap_or(1.0),
             },
             move |ctx, rs| PlayerApp::new(ctx, rs, None, open, run, demo, multi_clients, network),

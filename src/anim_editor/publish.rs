@@ -116,7 +116,7 @@ fn open_session() -> Result<Session, String> {
     }
     #[cfg(not(target_arch = "wasm32"))]
     {
-        if std::env::var_os("STUDIO 808_NO_SESSION").is_some() {
+        if std::env::var_os("RUSTUDIO_NO_SESSION").is_some() {
             return Err("Sign in to your Roblox account to publish animations.".into());
         }
         let config = AccountConfig::load().map_err(|e| e.0)?;

@@ -345,7 +345,7 @@ pub fn rustudio_suite_plugins_dir() -> Option<PathBuf> {
     }
     #[cfg(not(target_arch = "wasm32"))]
     {
-        if let Some(env) = std::env::var_os("STUDIO 808_SUITE_PLUGINS_DIR") {
+        if let Some(env) = std::env::var_os("RUSTUDIO_SUITE_PLUGINS_DIR") {
             let p = PathBuf::from(env);
             if p.is_dir() {
                 return Some(p);

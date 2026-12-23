@@ -637,7 +637,7 @@ pub fn call_masked_check(
 /// `RUSTUDIO_ROUTE_CHECK=1`: every read also asks the domains its route
 /// skipped, and reports any that answers (a member a claim missed).
 pub fn route_check_on() -> bool {
-    static ON: LazyLock<bool> = LazyLock::new(|| std::env::var_os("STUDIO 808_ROUTE_CHECK").is_some());
+    static ON: LazyLock<bool> = LazyLock::new(|| std::env::var_os("RUSTUDIO_ROUTE_CHECK").is_some());
     *ON
 }
 

@@ -367,7 +367,7 @@ fn bench_parenting_1000_styled_rows() {
     eprintln!(
         "[bench] bench_parenting_1000_styled_rows: parent={parent_ms:.2}ms restyle={restyle_ms:.2}ms snapshot={snapshot_ms:.2}ms destroy+restyle+snap={destroy_ms:.2}ms (lua={destroy_lua_ms:.2}ms restyle={destroy_restyle_ms:.2}ms snap={destroy_snap_ms:.2}ms) total={total_ms:.2}ms"
     );
-    if std::env::var_os("STUDIO 808_BENCH_BREAKDOWN").is_some() {
+    if std::env::var_os("RUSTUDIO_BENCH_BREAKDOWN").is_some() {
         let mut totals = rustudio_core::bench::totals();
         totals.sort_by(|a, b| b.1.total_cmp(&a.1));
         for (name, ms) in totals.into_iter().take(20) {
@@ -648,7 +648,7 @@ fn bench_cold_layout_and_draw_1000_nodes() {
     eprintln!(
         "[bench] bench_cold_layout_and_draw_1000_nodes: avg={ms_per_run:.2}ms/cold_draw ({runs} runs) layout_boxes={last_boxes}"
     );
-    if std::env::var_os("STUDIO 808_BENCH_DETAIL").is_some() {
+    if std::env::var_os("RUSTUDIO_BENCH_DETAIL").is_some() {
         let mut deltas: Vec<(&'static str, f64)> = rustudio_core::bench::totals()
             .into_iter()
             .map(|(k, v)| (k, (v - before_sections.get(k).copied().unwrap_or(0.0)) / runs as f64))

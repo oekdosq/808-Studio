@@ -224,7 +224,7 @@ pub fn env_disables_addons(val: Option<&str>) -> bool {
 /// else `rustudio_core::paths::addons()`).
 pub fn default_addons_dir() -> PathBuf {
     #[cfg(not(target_arch = "wasm32"))]
-    if let Some(dir) = std::env::var_os("STUDIO 808_ADDONS_DIR").filter(|v| !v.is_empty()) {
+    if let Some(dir) = std::env::var_os("RUSTUDIO_ADDONS_DIR").filter(|v| !v.is_empty()) {
         return PathBuf::from(dir);
     }
     rustudio_core::paths::addons()

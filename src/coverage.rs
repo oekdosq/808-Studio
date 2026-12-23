@@ -75,7 +75,7 @@ __cov_fails = fails
 "#;
 
 pub fn run(out: &Path, gap_files: &[std::path::PathBuf]) -> Result<serde_json::Value, String> {
-    let api = rustudio_core::api::get().ok_or("app/api-dump.json not found (STUDIO 808_API_DUMP)")?;
+    let api = rustudio_core::api::get().ok_or("app/api-dump.json not found (RUSTUDIO_API_DUMP)")?;
     rustudio_core::telemetry::enable();
 
     let mut doc = Document::new_place();

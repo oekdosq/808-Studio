@@ -620,7 +620,7 @@ fn save_persisted_opened_panels(
 
 #[cfg(not(target_arch = "wasm32"))]
 fn default_storage_dir() -> PathBuf {
-    if let Some(dir) = std::env::var_os("STUDIO 808_ADDON_STORAGE_DIR").filter(|v| !v.is_empty()) {
+    if let Some(dir) = std::env::var_os("RUSTUDIO_ADDON_STORAGE_DIR").filter(|v| !v.is_empty()) {
         return PathBuf::from(dir);
     }
     rustudio_core::paths::state()
@@ -946,7 +946,7 @@ impl Default for AddonHost {
     fn default() -> Self {
         #[cfg(not(target_arch = "wasm32"))]
         let persist_storage = !rustudio_core::deterministic()
-            || std::env::var_os("STUDIO 808_ADDON_STORAGE_DIR").is_some();
+            || std::env::var_os("RUSTUDIO_ADDON_STORAGE_DIR").is_some();
         #[cfg(target_arch = "wasm32")]
         let persist_storage = true;
 

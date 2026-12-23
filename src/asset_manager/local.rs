@@ -2386,9 +2386,9 @@ mod tests {
     }
 
     #[test]
-    #[ignore = "Set STUDIO 808_MESH_FIXTURE to a place with local meshes for an offline conversion check"]
+    #[ignore = "Set RUSTUDIO_MESH_FIXTURE to a place with local meshes for an offline conversion check"]
     fn local_mesh_place_round_trip() {
-        let path = std::env::var_os("STUDIO 808_MESH_FIXTURE").unwrap();
+        let path = std::env::var_os("RUSTUDIO_MESH_FIXTURE").unwrap();
         let mut doc = Document::open(std::path::Path::new(&path)).unwrap();
         let rows = local_assets::scan_in(&doc.save_snapshot_async(), doc.path.as_deref().and_then(|p| p.parent()));
         let mut converted = vec![];
@@ -2896,10 +2896,10 @@ mod tests {
 
     #[cfg(not(target_arch = "wasm32"))]
     #[test]
-    #[ignore = "Set STUDIO 808_LIVE_UPLOAD_IN and STUDIO 808_LIVE_UPLOAD_OUT to run a live Roblox upload check"]
+    #[ignore = "Set RUSTUDIO_LIVE_UPLOAD_IN and RUSTUDIO_LIVE_UPLOAD_OUT to run a live Roblox upload check"]
     fn live_place_upload_round_trip() {
-        let src = std::env::var_os("STUDIO 808_LIVE_UPLOAD_IN").expect("STUDIO 808_LIVE_UPLOAD_IN");
-        let dst = std::env::var_os("STUDIO 808_LIVE_UPLOAD_OUT").expect("STUDIO 808_LIVE_UPLOAD_OUT");
+        let src = std::env::var_os("RUSTUDIO_LIVE_UPLOAD_IN").expect("RUSTUDIO_LIVE_UPLOAD_IN");
+        let dst = std::env::var_os("RUSTUDIO_LIVE_UPLOAD_OUT").expect("RUSTUDIO_LIVE_UPLOAD_OUT");
         let (cookie, _) = rustudio_account::session::load_cookie(true)
             .expect("load_cookie")
             .expect("no saved Roblox cookie");

@@ -82,14 +82,14 @@ rustudio place.rbxl --headless --play-only --window 1200x900 --device-scale 1.5 
 rustudio --write-corpus tools/fidelity/corpus # regenerate the demo / control places
 cargo test --workspace # unit tests (undo/redo, files, Luau runtime, physics, meshes, FBX, GUI, PKCE)
 ```
-`STUDIO 808_DETERMINISTIC=1` makes a run reproducible, for comparing with REE:
+`RUSTUDIO_DETERMINISTIC=1` makes a run reproducible, for comparing with REE:
 the Play VM's random seed is fixed, objects get ids in creation order, and
 neither the settings file nor the game-settings file is read or written.
 Off by default; only the value `1` enables it. Any other value no longer
 skips loading the settings file, as it did before.
-`STUDIO 808_GUI_DEBUG=1` logs GUI clicks and remote calls to Output;
-`STUDIO 808_NO_GUI=1` hides every GUI (to tell GUI from 3D in a picture).
-`STUDIO 808_TEXT_SUBPIXEL` sets how GUI text advances from glyph to glyph.
+`RUSTUDIO_GUI_DEBUG=1` logs GUI clicks and remote calls to Output;
+`RUSTUDIO_NO_GUI=1` hides every GUI (to tell GUI from 3D in a picture).
+`RUSTUDIO_TEXT_SUBPIXEL` sets how GUI text advances from glyph to glyph.
 Unset or `off`, the default, gives whole-pixel text: each glyph's exact
 advance is rounded to a whole device pixel on its own. `on` (or `true`,
 `1`) gives quarter-pixel text: one pen runs through the whole text and only
@@ -98,14 +98,14 @@ where whole pixels give 30. Whole pixels are the default because the Roblox
 client captures rustudio is checked against were taken that way: RUR's
 text and layout datasets and REE's text probes (text_fit is 232 of 238 lines
 with whole pixels, 120 with the pen). The value is read once at startup.
-`STUDIO 808_HEADLESS_HZ=144` paces a headless run (and a `--bench` with it,
+`RUSTUDIO_HEADLESS_HZ=144` paces a headless run (and a `--bench` with it,
 which is otherwise unpaced) at that display rate instead of 60 Hz, to see
 how Play behaves on a faster monitor.
-`STUDIO 808_MOTION_TRACE=FILE` writes how the player's character moves from
+`RUSTUDIO_MOTION_TRACE=FILE` writes how the player's character moves from
 one displayed frame to the next, for finding stutter: a line for each
 displayed frame, gameplay step and worker step
 (crates/rustudio-core/src/motion_trace.rs).
-`STUDIO 808_PRESENT_TRACE=FILE` writes the window's frame timeline, for
+`RUSTUDIO_PRESENT_TRACE=FILE` writes the window's frame timeline, for
 finding missed refreshes: per frame, when its redraw came, the UI pass,
 the swapchain acquire, submit and present, when the GPU finished it and,
 on Wayland, when and on which vblank the compositor showed it
@@ -132,10 +132,10 @@ section timers per frame (`play_tick`, `p6b_lua`, `gui_walk`, `gui_mesh`,
 thread ("(resume) Chunk:line" where it waits) and by script start, and
 `api`: the slowest engine members called from Lua ("call
 FindPartOnRayWithIgnoreList", "index Position") with their call counts.
-`STUDIO 808_HITCH=1` prints every Lua resume over 10 ms (with the engine
+`RUSTUDIO_HITCH=1` prints every Lua resume over 10 ms (with the engine
 calls inside one over 300 ms) and every engine call over 5 ms, to find
 hitches.
-`STUDIO 808_BENCH_SLOW=MS` prints `BENCH_SLOW <end> <ms> <work ms>` for each
+`RUSTUDIO_BENCH_SLOW=MS` prints `BENCH_SLOW <end> <ms> <work ms>` for each
 measured frame of MS or more, `<end>` in CLOCK_MONOTONIC seconds, so samples
 from `perf record -k CLOCK_MONOTONIC` can be matched to the slow frames.
 The cost of script execution per operation (pure Luau, property reads and
@@ -144,21 +144,21 @@ measured offline by an ignored engine test, in ns and user-space
 instructions per op (crates/rustudio-engine/src/luau_bench.rs; `_FILTER`,
 `_OUT=file.json` and `_MS` settings there):
 `cargo test --profile agent -p rustudio-engine --lib luau_bench -- --ignored --nocapture`.
-`STUDIO 808_SAVE_PLACE=FILE.rbxl` writes the Workspace and Lighting as
+`RUSTUDIO_SAVE_PLACE=FILE.rbxl` writes the Workspace and Lighting as
 drawn at the first `--shots` / `--screenshot` shot (a played map, for
-offline repros; PackageLinks left out). `STUDIO 808_CULL_OFF=LIST` switches
+offline repros; PackageLinks left out). `RUSTUDIO_CULL_OFF=LIST` switches
 culling stages off (`occlusion`, `frustum`, `lod`, `distance` or `all`),
-and `STUDIO 808_CULL_OFF_FILE=PATH` reads the same list from PATH every
+and `RUSTUDIO_CULL_OFF_FILE=PATH` reads the same list from PATH every
 frame while it exists, to compare one view with and without a stage.
 
 On macOS there is no gamescope: `--screenshot`, `--self-test` and `--bench`
 open a normal window (keep it in front; macOS slows down hidden windows).
 On Linux, `--screenshot`, `--self-test` and `--bench` run inside a headless gamescope,
-so they never open a window on your screen (`STUDIO 808_VISIBLE_TESTS=1` shows
+so they never open a window on your screen (`RUSTUDIO_VISIBLE_TESTS=1` shows
 them). gamescope's own lines (and its Xwayland's and Vulkan WSI layer's) stay
 out of the console: rustudio's stdout / stderr come through, gamescope's are
 shown only when the run fails. The self-test's last step opens your place
-(set `STUDIO 808_PERF_PLACE` to a local place file) read-only,
+(set `RUSTUDIO_PERF_PLACE` to a local place file) read-only,
 plays it for 5 s and records the average and 1%-low frame times.
 
 ## Which crate do I edit?

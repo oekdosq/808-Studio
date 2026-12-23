@@ -598,7 +598,7 @@ mod real {
     #[test]
     #[ignore]
     fn export_real_place() {
-        let place = std::env::var("STUDIO 808_EXPORT_PLACE").expect("STUDIO 808_EXPORT_PLACE");
+        let place = std::env::var("RUSTUDIO_EXPORT_PLACE").expect("RUSTUDIO_EXPORT_PLACE");
         let doc = Document::open(Path::new(&place)).unwrap();
         let dir = std::env::temp_dir().join(format!("rustudio-export-real-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);

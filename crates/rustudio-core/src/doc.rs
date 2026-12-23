@@ -2041,7 +2041,7 @@ impl Document {
         // RUSTUDIO_NO_SHARE_PROPS=1 leaves every instance with its own
         // values, to rule the sharing in or out of a property bug.
         static OFF: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-        if !*OFF.get_or_init(|| std::env::var_os("STUDIO 808_NO_SHARE_PROPS").is_some()) {
+        if !*OFF.get_or_init(|| std::env::var_os("RUSTUDIO_NO_SHARE_PROPS").is_some()) {
             // (a place's worth: the full-size maps / decode scratch buffers
             // are free now, and go back to the system)
             let shared = dom.share_properties();
@@ -5310,7 +5310,7 @@ impl Document {
     /// Inserts a pre-decoded model DOM under `parent`; returns the new top-level refs.
     pub fn try_paste_dom(&mut self, mut tmp: WeakDom, parent: Ref, label: &str) -> Vec<Ref> {
         static OFF: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-        if !*OFF.get_or_init(|| std::env::var_os("STUDIO 808_NO_SHARE_PROPS").is_some())
+        if !*OFF.get_or_init(|| std::env::var_os("RUSTUDIO_NO_SHARE_PROPS").is_some())
             && tmp.descendants().count() >= 10_000
         {
             tmp.share_properties();

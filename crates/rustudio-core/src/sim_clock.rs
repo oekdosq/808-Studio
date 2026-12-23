@@ -37,7 +37,7 @@ static ACTIVE: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::ne
 
 /// Turns simulated time on (once, at startup, before any clock is read).
 pub fn enable(dt: f64) {
-    let epoch = std::env::var("STUDIO 808_EPOCH")
+    let epoch = std::env::var("RUSTUDIO_EPOCH")
         .ok()
         .and_then(|v| v.parse::<f64>().ok())
         .unwrap_or(FIXED_EPOCH);

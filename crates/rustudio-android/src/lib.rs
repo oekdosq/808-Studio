@@ -19,7 +19,7 @@ static ALLOC: rustudio_core::profiler::alloc::CountingAlloc =
 #[no_mangle]
 pub fn android_main(app: AndroidApp) {
     rustudio_core::profiler::alloc::CountingAlloc::mark_installed();
-    rustudio_core::profiler::set_build(option_env!("STUDIO 808_GIT_SHA").unwrap_or(""));
+    rustudio_core::profiler::set_build(option_env!("RUSTUDIO_GIT_SHA").unwrap_or(""));
 
     let files_dir = app
         .internal_data_path()
@@ -68,7 +68,7 @@ pub fn android_main(app: AndroidApp) {
     rustudio_core::diagnostics::init();
     rustudio_core::android_telemetry::init(
         env!("CARGO_PKG_VERSION"),
-        option_env!("STUDIO 808_GIT_SHA").or(option_env!("STUDIO 808_GIT")),
+        option_env!("RUSTUDIO_GIT_SHA").or(option_env!("RUSTUDIO_GIT")),
     );
     rustudio_core::thermal::init();
 

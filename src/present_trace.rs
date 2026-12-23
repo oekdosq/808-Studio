@@ -27,9 +27,9 @@ struct Trace {
 }
 
 static TRACE: LazyLock<Option<Trace>> = LazyLock::new(|| {
-    let path = std::env::var_os("STUDIO 808_PRESENT_TRACE")?;
+    let path = std::env::var_os("RUSTUDIO_PRESENT_TRACE")?;
     let file = std::fs::File::create(&path)
-        .map_err(|e| eprintln!("STUDIO 808_PRESENT_TRACE: {}: {e}", path.to_string_lossy()))
+        .map_err(|e| eprintln!("RUSTUDIO_PRESENT_TRACE: {}: {e}", path.to_string_lossy()))
         .ok()?;
     let (tx, rx) = std::sync::mpsc::channel::<GpuWait>();
     let _ = std::thread::Builder::new().name("rustudio-present-trace".into()).spawn(move || {

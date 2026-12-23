@@ -1236,7 +1236,7 @@ pub fn r15_clothing_base(base: &Base, key: &str, part_name: &str) -> Option<Arc<
 /// kept for comparison and for machines without compute).
 pub fn cpu_skinning() -> bool {
     static CPU: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *CPU.get_or_init(|| std::env::var_os("STUDIO 808_SKIN_CPU").is_some_and(|v| v != "0"))
+    *CPU.get_or_init(|| std::env::var_os("RUSTUDIO_SKIN_CPU").is_some_and(|v| v != "0"))
 }
 
 /// This frame's pose of a skinned part: the palette (current × bind⁻¹ per

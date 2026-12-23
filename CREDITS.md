@@ -4,7 +4,7 @@ rustudio is the person's own editor for their Roblox places. Nothing from
 Roblox Studio is copied into this repository or compiled into the program. The
 files below are downloaded from Roblox's own CDN into
 `~/.local/share/rustudio/studio` on first launch and read at run time only,
-through `~/.local/share/rustudio/content` (`STUDIO 808_CONTENT_DIR` points it
+through `~/.local/share/rustudio/content` (`RUSTUDIO_CONTENT_DIR` points it
 elsewhere).
 
 | File in the game's folder | Used for |
@@ -23,7 +23,7 @@ rustudio): `NotoSansSymbols2-Regular.ttf`, `NotoSansSymbols-Regular.ttf`
 editor's own text.
 
 Read straight from the Studio install at run time (read only, never
-copied; found as `STUDIO 808_STUDIO_DIR`, else the folder the content link
+copied; found as `RUSTUDIO_STUDIO_DIR`, else the folder the content link
 points into, else the copy rustudio downloads on first run from Roblox's
 deployment CDN into `~/.local/share/rustudio/studio` (`crates/rustudio-core/src/studio_content.rs`),
 else `~/.local/share/rustudio/studio`):
@@ -55,7 +55,7 @@ rustudio's own code.
 With the person's own Roblox session (`docs/AUTH.md`; signed in only), the same endpoint also gives assets Roblox serves to signed-in accounts: the current dynamic head of the R15 body file (mesh, cage, face), the person's avatar items (clothing, accessories, layered clothing), models a place loads with InsertService, and the person's own places. Those meshes are often Draco-compressed; they are decoded with the `draco-core` crate (Apache-2.0, a Rust reading of Google's Draco format). The self-test's "catalog-assets" step puts on Roblox's catalog item "Hooded Jacket - Gray" (8516620262). The place-upload route `/ide/publish/UploadExistingAsset` is the one Studio uses for publishing (`docs/AUTH.md`).
 
 Other files read at run time, outside the game's folder: an optional local asset
-store (`STUDIO 808_LOCAL_ASSETS=<folder>` of `<id>[.ext]` files, off by default) and the person's rbxasset
+store (`RUSTUDIO_LOCAL_ASSETS=<folder>` of `<id>[.ext]` files, off by default) and the person's rbxasset
 upload ledger `~/.local/share/rbxasset/ledger.json` with the files it points
 at (FBX model uploads among them, imported in memory). All read only:
 rustudio writes nothing into either.
@@ -97,7 +97,7 @@ rustudio changed and why:
 | `luau0-src` (Luau) | MIT | host hooks, incl. `lua_hostcall` (`vendor/luau0-src/PATCHES.md`) |
 | `mlua` 0.12.2 | MIT | `Lua::with_current_state` for the direct Instance bridge (`vendor/mlua/PATCHES.md`) |
 | `rbx_dom_weak` 4.2.0 (rbx-dom) | MIT | bulk child detach and end-first child removal (`vendor/rbx_dom_weak/PATCHES.md`) |
-| `rustls` 0.23.46 | Apache-2.0 / ISC / MIT | `vendor/rustls/STUDIO 808-PATCH.md` |
+| `rustls` 0.23.46 | Apache-2.0 / ISC / MIT | `vendor/rustls/RUSTUDIO-PATCH.md` |
 | `egui` 0.36.2 | MIT / Apache-2.0 | click selection on press (see the root `Cargo.toml`) |
 | `mlua-sys` | MIT | see the root `Cargo.toml` |
 

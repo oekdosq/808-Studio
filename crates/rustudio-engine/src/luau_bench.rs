@@ -42,7 +42,7 @@ fn load(rt: &Runtime, src: &str) -> Table {
 
 /// (ns, instructions) per op of `run(n)` doing `n * per` operations.
 fn measure(mut run: impl FnMut(u64), per: u64) -> (f64, f64) {
-    let secs = std::env::var("STUDIO 808_LUAU_BENCH_MS").ok().and_then(|v| v.parse::<f64>().ok()).unwrap_or(20.0) / 1000.0;
+    let secs = std::env::var("RUSTUDIO_LUAU_BENCH_MS").ok().and_then(|v| v.parse::<f64>().ok()).unwrap_or(20.0) / 1000.0;
     let mut n = 64u64;
     loop {
         let t0 = Instant::now();
@@ -433,7 +433,7 @@ fn react_cases(filter: &str, report: &mut dyn FnMut(&str, (f64, f64))) {
 #[test]
 #[ignore]
 fn luau_bench() {
-    let filter = std::env::var("STUDIO 808_LUAU_BENCH_FILTER").unwrap_or_default();
+    let filter = std::env::var("RUSTUDIO_LUAU_BENCH_FILTER").unwrap_or_default();
     let mut rows: Vec<(String, f64, f64)> = Vec::new();
     let mut report = |name: &str, (ns, ins): (f64, f64)| {
         println!("{name:<32} {ns:>10.1} ns/op {ins:>10.0} instr/op");
@@ -500,7 +500,7 @@ fn luau_bench() {
     }
     react_cases(&filter, &mut report);
 
-    if let Ok(path) = std::env::var("STUDIO 808_LUAU_BENCH_OUT") {
+    if let Ok(path) = std::env::var("RUSTUDIO_LUAU_BENCH_OUT") {
         let json: serde_json::Map<String, serde_json::Value> = rows
             .iter()
             .map(|(n, ns, i)| (n.clone(), serde_json::json!({"ns": (ns * 10.0).round() / 10.0, "instr": i.round()})))

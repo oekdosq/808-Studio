@@ -6279,7 +6279,7 @@ enum LoadedAssetBytes {
 
 /// Resolves bytes for `InsertService:LoadAsset(id)`.
 ///
-/// Local-only sources (`STUDIO 808_LOCAL_ASSETS` / `asset-sources.json`) may
+/// Local-only sources (`RUSTUDIO_LOCAL_ASSETS` / `asset-sources.json`) may
 /// supply an `.fbx` directly. Uploaded assets recorded in `rbxasset/ledger.json`
 /// skip `.fbx` / `.png` source files first so Roblox's converted `.rbxm` (with
 /// real `rbxassetid://<meshId>` sub-meshes) is fetched when signed in, falling
@@ -16439,9 +16439,9 @@ end
     #[test]
     #[ignore]
     fn probe_file() {
-        let Ok(path) = std::env::var("STUDIO 808_PROBE") else { return };
+        let Ok(path) = std::env::var("RUSTUDIO_PROBE") else { return };
         let src = std::fs::read_to_string(path).unwrap();
-        let mut d = match std::env::var("STUDIO 808_PROBE_PLACE") {
+        let mut d = match std::env::var("RUSTUDIO_PROBE_PLACE") {
             Ok(p) => Document::open(std::path::Path::new(&p)).unwrap(),
             Err(_) => Document::new_place(),
         };

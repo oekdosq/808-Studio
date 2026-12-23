@@ -361,7 +361,7 @@ impl SelfTest {
                 }
             }
         }
-        if let Ok(dir) = std::env::var("STUDIO 808_SELFTEST_SHOTS") {
+        if let Ok(dir) = std::env::var("RUSTUDIO_SELFTEST_SHOTS") {
             if let Some((w, h, px)) = ed.game
                 .renderer
                 .as_ref()

@@ -1532,7 +1532,7 @@ mod studio_parity_tests {
     #[ignore = "needs a place file and a captured stream (env)"]
     fn repro_subtree_push_offline() {
         use rustudio_net::replicator::{Decoder, RepOp};
-        let (Ok(file), Ok(stream)) = (std::env::var("STUDIO 808_TC_REPRO_RBXL"), std::env::var("STUDIO 808_TC_REPRO_STREAM")) else {
+        let (Ok(file), Ok(stream)) = (std::env::var("RUSTUDIO_TC_REPRO_RBXL"), std::env::var("RUSTUDIO_TC_REPRO_STREAM")) else {
             return;
         };
         let data = std::fs::read(stream).unwrap();
@@ -1549,7 +1549,7 @@ mod studio_parity_tests {
         let schema = dec.schema.clone().unwrap();
         let mut doc = Document::open(std::path::Path::new(&file)).unwrap();
         let all = doc.subtree(doc.dom.root_ref());
-        let top = match (std::env::var("STUDIO 808_TC_REPRO_PATH"), std::env::var("STUDIO 808_TC_REPRO_CHILD")) {
+        let top = match (std::env::var("RUSTUDIO_TC_REPRO_PATH"), std::env::var("RUSTUDIO_TC_REPRO_CHILD")) {
             (Ok(want), _) => all.iter().copied().find(|&r| path(&doc, r) == want),
             (_, Ok(child)) => all.iter().copied().find(|&r| {
                 doc.dom.get_by_ref(r).unwrap().children().iter().any(|&c| doc.dom.get_by_ref(c).unwrap().name == child)
@@ -1888,9 +1888,9 @@ mod studio_parity_tests {
         use rbx_dom_weak::{InstanceBuilder, WeakDom};
         use rustudio_net::replicator::{Decoder, RepOp};
         let (Ok(project), Ok(stream), Ok(items)) = (
-            std::env::var("STUDIO 808_TC_REPRO_PROJECT"),
-            std::env::var("STUDIO 808_TC_REPRO_STREAM"),
-            std::env::var("STUDIO 808_TC_REPRO_ITEMS"),
+            std::env::var("RUSTUDIO_TC_REPRO_PROJECT"),
+            std::env::var("RUSTUDIO_TC_REPRO_STREAM"),
+            std::env::var("RUSTUDIO_TC_REPRO_ITEMS"),
         ) else {
             return;
         };

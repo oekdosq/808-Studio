@@ -13,7 +13,7 @@ fn login_session() -> Result<Arc<rustudio_account::Session>, String> {
     if rustudio_core::assets::offline() {
         return Err("HTTP unknown error (HttpError: ConnectFail)".into());
     }
-    if std::env::var_os("STUDIO 808_NO_SESSION").is_some() {
+    if std::env::var_os("RUSTUDIO_NO_SESSION").is_some() {
         return Err("signed out".into());
     }
     // Reuse the editor's already-validated session (same as services_http,

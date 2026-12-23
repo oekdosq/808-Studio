@@ -18,7 +18,7 @@ static ALLOC: rustudio_core::profiler::alloc::CountingAlloc = rustudio_core::pro
 use rustudio_core::ios_dialog as rfd;
 
 fn should_show_startup_dialog() -> bool {
-    if std::env::var_os("STUDIO 808_NO_DIALOG").is_some() {
+    if std::env::var_os("RUSTUDIO_NO_DIALOG").is_some() {
         return false;
     }
     let automated = std::env::args().any(|a| {
@@ -61,7 +61,7 @@ fn show_startup_error(error: &eframe::Error) {
 
 fn main() -> eframe::Result<()> {
     rustudio_core::profiler::alloc::CountingAlloc::mark_installed();
-    rustudio_core::profiler::set_build(option_env!("STUDIO 808_GIT_SHA").unwrap_or(""));
+    rustudio_core::profiler::set_build(option_env!("RUSTUDIO_GIT_SHA").unwrap_or(""));
     let result = rustudio::run();
     match &result {
         Ok(()) => log::info!("STUDIO 808 exited"),

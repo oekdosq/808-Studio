@@ -523,7 +523,7 @@ end)
 /// delivery. Resolve that explicit published context before scripts start,
 /// rather than requiring an upload merely to attach an existing place id.
 pub fn bind_context(lua: &Lua) -> mlua::Result<()> {
-    let Some(place) = std::env::var("STUDIO 808_PLACE_CONTEXT")
+    let Some(place) = std::env::var("RUSTUDIO_PLACE_CONTEXT")
         .ok()
         .and_then(|s| s.parse::<u64>().ok())
         .filter(|p| *p != 0)

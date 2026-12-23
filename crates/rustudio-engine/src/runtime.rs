@@ -2389,7 +2389,7 @@ pub(crate) fn fixed_epoch_time(lua: &Lua) -> Option<f64> {
 /// RUSTUDIO_FIXED_DT is set (test runs).
 fn fixed_dt_env() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_FIXED_DT").is_some_and(|v| !v.is_empty()))
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_FIXED_DT").is_some_and(|v| !v.is_empty()))
 }
 
 pub(crate) fn fixed_dt_env_active() -> bool {
@@ -3163,7 +3163,7 @@ impl World {
 /// 5 s of Play on stderr (src/play.rs collect_garbage).
 pub fn memstats_on() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_MEMSTATS").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_MEMSTATS").is_some())
 }
 
 /// Batch-resolves Lua userdata values for all `nodes` in a single subtree that
@@ -14056,7 +14056,7 @@ impl Runtime {
         }
         // Scripts marked --!native (and @native functions) run as native
         // code, as in Roblox (vendor mlua state/raw.rs: other chunks are
-        // interpreted). STUDIO 808_NO_NATIVE=1: everything interpreted.
+        // interpreted). RUSTUDIO_NO_NATIVE=1: everything interpreted.
         // Builds without luau-jit must not enqueue scripts for native compilation.
         let native_on = !cfg!(any(target_arch = "wasm32", target_os = "ios", target_os = "android"))
             && !std::env::var_os("RUSTUDIO_NO_NATIVE").is_some_and(|v| v != "0");
@@ -14065,14 +14065,14 @@ impl Runtime {
             lua.enable_jit(false);
         }
         // Their native code is built in the frames after they load
-        // (native_drain), not while Play starts. STUDIO 808_NATIVE_NOW=1: at
+        // (native_drain), not while Play starts. RUSTUDIO_NATIVE_NOW=1: at
         // the load, as before.
         lua.set_app_data(NativeQueue {
             on: native_on && !std::env::var_os("RUSTUDIO_NATIVE_NOW").is_some_and(|v| v != "0"),
             ..Default::default()
         });
         rustudio_core::load_trace::mark("runtime: Lua made");
-        // STUDIO 808_DETERMINISTIC (test runs): Luau seeds math.random from the time and the
+        // RUSTUDIO_DETERMINISTIC (test runs): Luau seeds math.random from the time and the
         // state's address; the default Animate script rolls its weighted variants with it,
         // and the chosen pose shapes the character. Seeded by creation order instead.
         if rustudio_core::deterministic() || rustudio_core::sim_clock::on() {
@@ -16823,7 +16823,7 @@ fn resolve_require_alias(lua: &Lua, ctx: Ref, raw_alias: &str, full_path: &str) 
         // machine's uptime that Luau's built-in gives on Linux). The fidelity
         // harness sets RUSTUDIO_CLOCK_BASE to Studio's reading at Play start
         // so time-driven game code (Place A's menu camera sway) runs in phase.
-        let base = std::env::var("STUDIO 808_CLOCK_BASE")
+        let base = std::env::var("RUSTUDIO_CLOCK_BASE")
             .ok()
             .and_then(|v| v.parse::<f64>().ok());
         let since = process_start();
@@ -16834,15 +16834,15 @@ fn resolve_require_alias(lua: &Lua, ctx: Ref, raw_alias: &str, full_path: &str) 
         let offset: std::cell::Cell<Option<f64>> = std::cell::Cell::new(None);
         // RUSTUDIO_CPU_CLOCK=1 (benchmarks only): the calling thread's CPU
         // time instead, so per-call costs can be timed on a loaded machine.
-        let cpu_clock = std::env::var_os("STUDIO 808_CPU_CLOCK").is_some();
+        let cpu_clock = std::env::var_os("RUSTUDIO_CPU_CLOCK").is_some();
         // RUSTUDIO_INSTR_CLOCK=1 (benchmarks only): the calling thread's
         // user-space instructions retired, in billions (a loop's time per
         // call in ns reads as instructions per call): stable under load
         // (checks/call-costs).
-        let instr_clock = std::env::var_os("STUDIO 808_INSTR_CLOCK").is_some();
+        let instr_clock = std::env::var_os("RUSTUDIO_INSTR_CLOCK").is_some();
         // RUSTUDIO_GAME_CLOCK=1 (tests only, with RUSTUDIO_FIXED_DT): the
         // game's time, so wall-clock probes are deterministic on a loaded machine.
-        if std::env::var_os("STUDIO 808_GAME_CLOCK").is_some() || rustudio_core::sim_clock::on() {
+        if std::env::var_os("RUSTUDIO_GAME_CLOCK").is_some() || rustudio_core::sim_clock::on() {
             use_game_clock(lua);
         }
         let clock = lua.create_function(move |lua, ()| {

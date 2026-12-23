@@ -151,7 +151,7 @@ pub fn run<A: eframe::App>(
     let start = Instant::now();
     let sim_start = rustudio_core::sim_clock::now();
     // RUSTUDIO_HEADLESS_HZ: another display rate (a 144 Hz monitor's vsync).
-    let hz = std::env::var("STUDIO 808_HEADLESS_HZ")
+    let hz = std::env::var("RUSTUDIO_HEADLESS_HZ")
         .ok()
         .and_then(|v| v.parse::<f64>().ok())
         .filter(|hz| hz.is_finite() && *hz > 1e-6)
@@ -411,7 +411,7 @@ pub fn wgpu_options(bench_mode: bool) -> egui_wgpu::WgpuConfiguration {
                 // instructions, GPU time and texture load time (RX 9070,
                 // Vulkan; Windows RTX 3070: 1.83-2.09 -> 1.58-1.61 GB).
                 // RUSTUDIO_GPU_MEMORY=performance: wgpu's default blocks.
-                if std::env::var("STUDIO 808_GPU_MEMORY").ok().as_deref() != Some("performance") {
+                if std::env::var("RUSTUDIO_GPU_MEMORY").ok().as_deref() != Some("performance") {
                     d.memory_hints = egui_wgpu::wgpu::MemoryHints::MemoryUsage;
                 }
                 d
@@ -421,7 +421,7 @@ pub fn wgpu_options(bench_mode: bool) -> egui_wgpu::WgpuConfiguration {
         surface: egui_wgpu::SurfaceConfig {
             // No vsync when measuring or driven for captures: a shot waits
             // for a few frames after each camera move.
-            present_mode: if bench_mode || std::env::var_os("STUDIO 808_CONTROL").is_some() {
+            present_mode: if bench_mode || std::env::var_os("RUSTUDIO_CONTROL").is_some() {
                 egui_wgpu::wgpu::PresentMode::AutoNoVsync
             } else if interactive_mailbox() {
                 // Studio presents without waiting for the refresh (its

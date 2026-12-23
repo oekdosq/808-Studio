@@ -41,7 +41,7 @@ struct Thread {
 static THREAD: LazyLock<Option<Thread>> = LazyLock::new(|| {
     // (the window's painter joins this thread / flushes HELD before egui's paint)
     egui_wgpu::prewarm::set_before_paint(wait);
-    if cfg!(target_arch = "wasm32") || std::env::var("STUDIO 808_RENDER_THREAD").is_ok_and(|v| v == "0") {
+    if cfg!(target_arch = "wasm32") || std::env::var("RUSTUDIO_RENDER_THREAD").is_ok_and(|v| v == "0") {
         return None;
     }
     let (tx, rx) = std::sync::mpsc::channel::<Job>();

@@ -184,7 +184,7 @@ impl SelfTest {
             ok = false;
             notes.push("couldn't read the viewport back".into());
         }
-        if let Ok(dir) = std::env::var("STUDIO 808_SELFTEST_SHOTS") {
+        if let Ok(dir) = std::env::var("RUSTUDIO_SELFTEST_SHOTS") {
             if let Some((w, h, px)) = &frame {
                 if let Some(img) = image::RgbaImage::from_raw(*w, *h, px.clone()) {
                     let _ = img.save(std::path::Path::new(&dir).join("material-packs.png"));

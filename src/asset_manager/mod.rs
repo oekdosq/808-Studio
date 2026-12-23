@@ -1151,7 +1151,7 @@ impl AssetManager {
 
     pub fn set_session(&mut self, session: Option<(rustudio_account::session::Session, u64)>) {
         #[cfg(not(target_arch = "wasm32"))]
-        let offline = std::env::var_os("STUDIO 808_TOOLBOX_OFFLINE").is_some();
+        let offline = std::env::var_os("RUSTUDIO_TOOLBOX_OFFLINE").is_some();
         let new_uid = session.as_ref().map(|(_, u)| *u).unwrap_or(0);
         let new_signed = session.is_some();
         if new_uid == self.user_id && new_signed == self.signed_in {

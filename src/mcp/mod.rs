@@ -410,7 +410,7 @@ impl Mcp {
         self.started = true;
         #[cfg(not(target_arch = "wasm32"))]
         {
-            let file = if keep || std::env::var_os("STUDIO 808_MCP_SETTINGS").is_some() { settings::path() } else { None };
+            let file = if keep || std::env::var_os("RUSTUDIO_MCP_SETTINGS").is_some() { settings::path() } else { None };
             self.settings = McpSettings::load(file.as_deref());
             // A token made now is kept, so the snippet stays valid.
             if let Some(f) = &file {
@@ -419,14 +419,14 @@ impl Mcp {
                 }
             }
             self.settings_file = file;
-            self.env_port = std::env::var("STUDIO 808_MCP").ok().and_then(|v| match v.trim() {
+            self.env_port = std::env::var("RUSTUDIO_MCP").ok().and_then(|v| match v.trim() {
                 "" | "0" => None,
                 "1" => Some(self.settings.port),
                 p => p.parse().ok(),
             });
             // RUSTUDIO_MCP_PANEL=1 | settings | connect | activity: the panel
             // open from the start, on that page (screenshots).
-            if let Ok(v) = std::env::var("STUDIO 808_MCP_PANEL") {
+            if let Ok(v) = std::env::var("RUSTUDIO_MCP_PANEL") {
                 self.panel_open = !v.is_empty() && v != "0";
                 self.tab = match v.as_str() {
                     "permissions" => ui::Tab::Permissions,
@@ -435,7 +435,7 @@ impl Mcp {
                     _ => ui::Tab::Settings,
                 };
             }
-            if let Ok(t) = std::env::var("STUDIO 808_MCP_TOKEN") {
+            if let Ok(t) = std::env::var("RUSTUDIO_MCP_TOKEN") {
                 if !t.is_empty() {
                     self.settings.token = t;
                 }

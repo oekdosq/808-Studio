@@ -740,7 +740,7 @@ impl Editor {
         let touch_sized = mcp_touch_sized(narrow);
 
         #[cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "android")))]
-        let forced = std::env::var_os("STUDIO 808_MCP").is_some_and(|v| !v.is_empty() && v != "0");
+        let forced = std::env::var_os("RUSTUDIO_MCP").is_some_and(|v| !v.is_empty() && v != "0");
         #[cfg(any(target_arch = "wasm32", target_os = "ios", target_os = "android"))]
         let forced = false;
 
@@ -750,7 +750,7 @@ impl Editor {
             changed |= toggle_row(ui, &mut self.mcp.settings.enabled, None, touch_sized);
             if forced {
                 ui.add_space(3.0);
-                ui.label(RichText::new("Forced on via STUDIO 808_MCP").size(11.5).color(theme::text_dim()));
+                ui.label(RichText::new("Forced on via RUSTUDIO_MCP").size(11.5).color(theme::text_dim()));
             }
         });
 
@@ -788,7 +788,7 @@ impl Editor {
                     }
                     if let Some(p) = self.mcp.port() {
                         if self.mcp.env_port.is_some() {
-                            ui.label(RichText::new(format!("using {p} (STUDIO 808_MCP)")).size(11.5).color(theme::text_dim()));
+                            ui.label(RichText::new(format!("using {p} (RUSTUDIO_MCP)")).size(11.5).color(theme::text_dim()));
                         } else if p != self.mcp.settings.port {
                             ui.label(RichText::new(format!("using {p} (port taken)")).size(11.5).color(theme::text_dim()));
                         }

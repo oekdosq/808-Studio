@@ -866,7 +866,7 @@ static PACKS_OFF: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool:
 /// RUSTUDIO_MATPACKS=0 turns material packs (parts and terrain) off for the
 /// run: test runs compared with the offline Studio, which can't load them.
 pub fn init_from_env() {
-    if std::env::var("STUDIO 808_MATPACKS").is_ok_and(|v| v == "0") {
+    if std::env::var("RUSTUDIO_MATPACKS").is_ok_and(|v| v == "0") {
         set_enabled(false);
     }
 }
@@ -1431,7 +1431,7 @@ const ACR_REPS: [(&str, &str); 3] = [
 
 fn acr_enabled() -> bool {
     static ON: OnceLock<bool> = OnceLock::new();
-    *ON.get_or_init(|| !std::env::var("STUDIO 808_TERRAIN_ACR").is_ok_and(|v| v == "0"))
+    *ON.get_or_init(|| !std::env::var("RUSTUDIO_TERRAIN_ACR").is_ok_and(|v| v == "0"))
 }
 
 fn acr_cache_path(pack: u64, fidelity: &str) -> std::path::PathBuf {

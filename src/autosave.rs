@@ -380,18 +380,18 @@ pub fn is_enabled_for_run(harness: &Harness) -> bool {
     if cfg!(target_arch = "wasm32") {
         return false;
     }
-    if std::env::var_os("STUDIO 808_NO_AUTOSAVE").is_some() {
+    if std::env::var_os("RUSTUDIO_NO_AUTOSAVE").is_some() {
         return false;
     }
-    if std::env::var_os("STUDIO 808_AUTOSAVE_DIR").is_some_and(|v| !v.is_empty()) {
+    if std::env::var_os("RUSTUDIO_AUTOSAVE_DIR").is_some_and(|v| !v.is_empty()) {
         return true;
     }
-    harness.plain() && std::env::var_os("STUDIO 808_NO_LAYOUT").is_none()
+    harness.plain() && std::env::var_os("RUSTUDIO_NO_LAYOUT").is_none()
 }
 
 /// Directory holding local Auto-Recovery `.rbxl` / `.rbxm` files.
 pub fn autosave_dir() -> PathBuf {
-    if let Some(dir) = std::env::var_os("STUDIO 808_AUTOSAVE_DIR").filter(|v| !v.is_empty()) {
+    if let Some(dir) = std::env::var_os("RUSTUDIO_AUTOSAVE_DIR").filter(|v| !v.is_empty()) {
         return PathBuf::from(dir);
     }
     rustudio_core::paths::autosaves()
@@ -399,7 +399,7 @@ pub fn autosave_dir() -> PathBuf {
 
 /// Effective autosave interval from Studio Settings (or `RUSTUDIO_AUTOSAVE_INTERVAL_SECS` override).
 pub fn autosave_interval() -> Duration {
-    if let Ok(raw) = std::env::var("STUDIO 808_AUTOSAVE_INTERVAL_SECS") {
+    if let Ok(raw) = std::env::var("RUSTUDIO_AUTOSAVE_INTERVAL_SECS") {
         if let Ok(secs) = raw.trim().parse::<u64>() {
             if secs > 0 {
                 return Duration::from_secs(secs);
@@ -413,7 +413,7 @@ pub fn autosave_interval() -> Duration {
 /// Opens the AutoSaves folder in the system file manager.
 pub fn open_folder(dir: &Path) -> std::io::Result<()> {
     std::fs::create_dir_all(dir)?;
-    if std::env::var_os("STUDIO 808_NO_OPEN").is_none() {
+    if std::env::var_os("RUSTUDIO_NO_OPEN").is_none() {
         rustudio_core::platform::open_path(dir)?;
     }
     Ok(())

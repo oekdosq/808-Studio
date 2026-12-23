@@ -1540,7 +1540,7 @@ impl Editor {
             Some(v) => Some(v.as_u64().ok_or("expected_price must be a non-negative integer")?),
         };
         let resolve_image_id = flag(a, "resolve_image_id", true);
-        let (session, user_id) = if std::env::var_os("STUDIO 808_NO_SESSION").is_some() {
+        let (session, user_id) = if std::env::var_os("RUSTUDIO_NO_SESSION").is_some() {
             None
         } else {
             self.game
@@ -1599,7 +1599,7 @@ impl Editor {
             None | Some(J::Null) => None,
             Some(_) => Some(path_arg(a, "manifest_path")?),
         };
-        let (session, user_id) = if std::env::var_os("STUDIO 808_NO_SESSION").is_some() {
+        let (session, user_id) = if std::env::var_os("RUSTUDIO_NO_SESSION").is_some() {
             None
         } else {
             self.game

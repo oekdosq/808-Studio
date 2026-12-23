@@ -223,7 +223,7 @@ print("NDONE")
         )
     });
     // Native code needs codegen support on this CPU (and no RUSTUDIO_NO_NATIVE).
-    if std::env::var_os("STUDIO 808_NO_NATIVE").is_none() {
+    if std::env::var_os("RUSTUDIO_NO_NATIVE").is_none() {
         assert!(f.native, "{f:?}");
     }
 }

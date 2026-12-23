@@ -206,7 +206,7 @@ struct StderrLog;
 impl log::Log for StderrLog {
     fn enabled(&self, m: &log::Metadata) -> bool {
         m.target().starts_with("rustudio_net")
-            && (m.level() <= log::Level::Info || std::env::var("STUDIO 808_STRESS_DEBUG").is_ok())
+            && (m.level() <= log::Level::Info || std::env::var("RUSTUDIO_STRESS_DEBUG").is_ok())
     }
     fn log(&self, r: &log::Record) {
         if self.enabled(r.metadata()) {

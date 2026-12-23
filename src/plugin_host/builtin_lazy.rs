@@ -184,7 +184,7 @@ impl DeferredStub {
 /// True when `RUSTUDIO_BUILTIN_PLUGINS_EAGER` asks to load every built-in
 /// eagerly at startup (e.g. for the 58-plugin full-load survey).
 pub fn eager_env() -> bool {
-    std::env::var_os("STUDIO 808_BUILTIN_PLUGINS_EAGER").is_some_and(|v| !v.is_empty() && v != "0")
+    std::env::var_os("RUSTUDIO_BUILTIN_PLUGINS_EAGER").is_some_and(|v| !v.is_empty() && v != "0")
 }
 
 /// Looks up the deferred manifest for a built-in `.rbxm` path. Returns `None`

@@ -69,7 +69,7 @@ fn open_cloud_api() -> Result<CloudApi, (&'static str, String)> {
             }
         }
     }
-    if std::env::var_os("STUDIO 808_NO_SESSION").is_some() {
+    if std::env::var_os("RUSTUDIO_NO_SESSION").is_some() {
         return Err((
             "PermissionDenied",
             "CreateAssetAsync requires a signed-in Roblox account".into(),

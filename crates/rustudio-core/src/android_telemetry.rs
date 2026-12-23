@@ -63,7 +63,7 @@ impl PerfWindow {
 static PERF: OnceLock<Mutex<PerfWindow>> = OnceLock::new();
 
 fn resolve_url() -> String {
-    std::env::var("STUDIO 808_DEBUG_REPORT_URL")
+    std::env::var("RUSTUDIO_DEBUG_REPORT_URL")
         .ok()
         .map(|s| s.trim().to_string())
         .filter(|s| !s.is_empty())
@@ -71,7 +71,7 @@ fn resolve_url() -> String {
 }
 
 pub fn enabled() -> bool {
-    if std::env::var_os("STUDIO 808_NO_AUTO_TELEMETRY").is_some() {
+    if std::env::var_os("RUSTUDIO_NO_AUTO_TELEMETRY").is_some() {
         return false;
     }
     ENABLED.load(Ordering::Relaxed) && crate::rustudio_settings::android_auto_telemetry()

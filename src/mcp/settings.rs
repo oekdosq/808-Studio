@@ -163,7 +163,7 @@ const WEB_STORAGE_KEY: &str = "rustudio.mcp.settings.v1";
 pub fn path() -> Option<PathBuf> {
     #[cfg(not(target_arch = "wasm32"))]
     {
-        if let Some(p) = std::env::var_os("STUDIO 808_MCP_SETTINGS") {
+        if let Some(p) = std::env::var_os("RUSTUDIO_MCP_SETTINGS") {
             return Some(PathBuf::from(p));
         }
         Some(rustudio_core::paths::config().join("rustudio").join("mcp.json"))

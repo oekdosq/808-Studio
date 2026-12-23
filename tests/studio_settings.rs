@@ -14,9 +14,9 @@ fn studio_settings_persist_across_restart_and_take_effect() {
         let status = std::process::Command::new(env!("CARGO_BIN_EXE_rustudio"))
             .arg("--self-test")
             .arg(&out)
-            .env("STUDIO 808_STUDIO_SETTINGS", &file)
-            .env("STUDIO 808_STUDIO_SETTINGS_REGRESSION", phase)
-            .env("STUDIO 808_NO_AUDIO", "1")
+            .env("RUSTUDIO_STUDIO_SETTINGS", &file)
+            .env("RUSTUDIO_STUDIO_SETTINGS_REGRESSION", phase)
+            .env("RUSTUDIO_NO_AUDIO", "1")
             .status()
             .expect("run rustudio");
         let json = std::fs::read_to_string(&out).unwrap_or_default();

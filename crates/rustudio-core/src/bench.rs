@@ -40,7 +40,7 @@ pub fn scope(name: &'static str) -> Scope {
 /// a loaded machine doesn't move (comparing builds while other jobs run).
 fn instr_on() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_BENCH_INSTR").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_BENCH_INSTR").is_some())
 }
 
 /// This thread's user-space instructions retired so far (perf_event_open
@@ -180,7 +180,7 @@ pub fn call_probes_on() -> bool {
 /// printed (top 15) to stderr every 5 s — where a slow script's time goes.
 fn totals_on() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_API_TOTALS").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_API_TOTALS").is_some())
 }
 
 thread_local! {
@@ -223,7 +223,7 @@ thread_local! {
 /// hitches (round 20). Read once.
 pub fn hitch_on() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_HITCH").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_HITCH").is_some())
 }
 
 /// RUSTUDIO_HITCH: the engine calls gathered since last time, slowest first.
@@ -295,7 +295,7 @@ thread_local! {
 /// (walks the Lua stack on every call): for finding who calls what, not timing.
 pub fn sites_on() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_API_SITES").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_API_SITES").is_some())
 }
 
 /// Counts one engine call at `key` (built by `lua_bridge::site` from the Lua
@@ -307,7 +307,7 @@ pub fn record_site(key: String) {
 /// Writes this thread's RUSTUDIO_API_SITES counts (the Play worker's at the
 /// bench's end, as the display thread's are).
 pub fn write_sites(frames: usize) {
-    let Some(base) = std::env::var_os("STUDIO 808_API_SITES") else { return };
+    let Some(base) = std::env::var_os("RUSTUDIO_API_SITES") else { return };
     static N: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
     let mut v: Vec<(String, u64)> = SITES.with(|m| std::mem::take(&mut *m.borrow_mut())).into_iter().collect();
     if v.is_empty() {
@@ -516,7 +516,7 @@ impl Bench {
             label: label.to_string(),
             play,
             seconds,
-            warmup: std::env::var("STUDIO 808_BENCH_WARMUP")
+            warmup: std::env::var("RUSTUDIO_BENCH_WARMUP")
                 .ok()
                 .and_then(|v| v.parse().ok())
                 .unwrap_or(crate::mech::BENCH_WARMUP_S),
@@ -565,10 +565,10 @@ impl Bench {
             // RUSTUDIO_BENCH_LUA=0: no per-call Lua API timing (two clock
             // reads and a map update on every Lua→engine call) while
             // measuring, so Lua-heavy benches cost what a session does.
-            LUA_ON.with(|c| c.set(std::env::var_os("STUDIO 808_BENCH_LUA").is_none_or(|v| v != "0")));
+            LUA_ON.with(|c| c.set(std::env::var_os("RUSTUDIO_BENCH_LUA").is_none_or(|v| v != "0")));
             self.cpu0 = thread_cpu_ms();
             if let Some(note) = instr_note() {
-                eprintln!("STUDIO 808_BENCH_INSTR: sections are in {note}");
+                eprintln!("RUSTUDIO_BENCH_INSTR: sections are in {note}");
             }
             self.measuring = Some(clock);
             self.last = Some(now);
@@ -621,14 +621,14 @@ impl Bench {
             // take slow frames apart)
             static KEEP: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
             keep.truncate(*KEEP.get_or_init(|| {
-                std::env::var("STUDIO 808_BENCH_FRAME_SECTIONS").ok().and_then(|v| v.parse().ok()).unwrap_or(8)
+                std::env::var("RUSTUDIO_BENCH_FRAME_SECTIONS").ok().and_then(|v| v.parse().ok()).unwrap_or(8)
             }));
             self.per_frame.push((mi, ms, keep));
             // (RUSTUDIO_BENCH_SLOW=MS prints each frame over MS with the
             // CLOCK_MONOTONIC time it ended, to line `perf record -k
             // CLOCK_MONOTONIC` samples up with the slow frames)
             static SLOW: std::sync::LazyLock<Option<f32>> =
-                std::sync::LazyLock::new(|| std::env::var("STUDIO 808_BENCH_SLOW").ok().and_then(|v| v.parse().ok()));
+                std::sync::LazyLock::new(|| std::env::var("RUSTUDIO_BENCH_SLOW").ok().and_then(|v| v.parse().ok()));
             if SLOW.is_some_and(|slow| ms >= slow) {
                 eprintln!("BENCH_SLOW {:.6} {ms:.1} {work_ms:.1}", monotonic_s());
             }
@@ -676,7 +676,7 @@ impl Bench {
 
     pub fn report(&self) -> serde_json::Value {
         let mut report = self.report_base();
-        if let Some(p) = std::env::var_os("STUDIO 808_BENCH_TIMELINE") {
+        if let Some(p) = std::env::var_os("RUSTUDIO_BENCH_TIMELINE") {
             let _ = std::fs::write(p, serde_json::to_string(&self.timeline).unwrap_or_default());
         }
         // Frame interval and work quantiles (ms), and RUSTUDIO_GPU_TIMING's

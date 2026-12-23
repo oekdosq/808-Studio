@@ -989,12 +989,12 @@ impl WorkerProc {
         if want_diff {
             cmd.arg("--diff");
         }
-        cmd.env("STUDIO 808_LOCAL_ASSETS", assets_dir)
-            .env("STUDIO 808_OFFLINE", "1")
-            .env("STUDIO 808_CORE_SCRIPTS", "0")
-            .env("STUDIO 808_LOCAL_DATASTORE", "1")
-            .env("STUDIO 808_NO_HOST_GAMEPADS", "1")
-            .env("STUDIO 808_DETERMINISTIC", "1")
+        cmd.env("RUSTUDIO_LOCAL_ASSETS", assets_dir)
+            .env("RUSTUDIO_OFFLINE", "1")
+            .env("RUSTUDIO_CORE_SCRIPTS", "0")
+            .env("RUSTUDIO_LOCAL_DATASTORE", "1")
+            .env("RUSTUDIO_NO_HOST_GAMEPADS", "1")
+            .env("RUSTUDIO_DETERMINISTIC", "1")
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(Stdio::null());

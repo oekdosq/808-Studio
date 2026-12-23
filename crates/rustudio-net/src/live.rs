@@ -96,7 +96,7 @@ impl BandwidthPacer {
 
     pub(crate) fn studio_default(now: Instant) -> Self {
         #[cfg(not(target_arch = "wasm32"))]
-        let rate_bps = std::env::var("STUDIO 808_TC_MAX_BPS")
+        let rate_bps = std::env::var("RUSTUDIO_TC_MAX_BPS")
             .ok()
             .and_then(|v| v.parse::<usize>().ok())
             .map(|v| v.clamp(10_000, 10_000_000))
@@ -135,7 +135,7 @@ impl BandwidthPacer {
 
 pub(crate) fn maybe_compress_outgoing(packet: Vec<u8>) -> Vec<u8> {
     #[cfg(not(target_arch = "wasm32"))]
-    if std::env::var_os("STUDIO 808_TC_NO_COMPRESS").is_some_and(|v| v == "1") {
+    if std::env::var_os("RUSTUDIO_TC_NO_COMPRESS").is_some_and(|v| v == "1") {
         return packet;
     }
     crate::writer::compress_packet(&packet).unwrap_or(packet)
@@ -1229,7 +1229,7 @@ async fn receive_lane(
     let mut schema_frame = Vec::new();
     let mut warned_terrain = false;
     let mut capture = if primary {
-        std::env::var("STUDIO 808_TC_STREAM_OUT")
+        std::env::var("RUSTUDIO_TC_STREAM_OUT")
             .ok()
             .and_then(|path| {
                 use std::io::Write;
@@ -1252,7 +1252,7 @@ async fn receive_lane(
     let mut lane_capture = if primary {
         None
     } else {
-        std::env::var("STUDIO 808_TC_LANES_OUT").ok().and_then(|dir| {
+        std::env::var("RUSTUDIO_TC_LANES_OUT").ok().and_then(|dir| {
             use std::io::Write;
             let name = format!("ch{channel}-{}.stream", tag.iter().map(|b| format!("{b:02x}")).collect::<String>());
             let mut options = std::fs::OpenOptions::new();
@@ -1535,7 +1535,7 @@ async fn receive_lane(
                     frame.len()
                 );
             }
-            if let Ok(path) = std::env::var("STUDIO 808_TC_BAD_FRAME") {
+            if let Ok(path) = std::env::var("RUSTUDIO_TC_BAD_FRAME") {
                 use std::io::Write;
                 let mut options = std::fs::OpenOptions::new();
                 options.write(true).create(true).truncate(true);
@@ -1803,7 +1803,7 @@ async fn run(
     // The last edits written, logged if the server ends the session, so a
     // reset ("Error while receiving data") can be traced to an item.
     let mut recent: std::collections::VecDeque<(Instant, String)> = Default::default();
-    let mut dgram_capture = std::env::var("STUDIO 808_TC_LANES_OUT").ok().and_then(|dir| {
+    let mut dgram_capture = std::env::var("RUSTUDIO_TC_LANES_OUT").ok().and_then(|dir| {
         std::fs::File::create(std::path::Path::new(&dir).join("datagrams.bin")).ok()
     });
     let (reply_tx, mut reply_rx) =
@@ -2908,7 +2908,7 @@ mod tests {
 #[cfg(not(target_arch = "wasm32"))]
 fn save_unknown_frame(schema: &[u8], frame: &[u8], kinds: &str) -> Option<std::path::PathBuf> {
     use std::io::Write;
-    let dir = std::env::var("STUDIO 808_CACHE_DIR")
+    let dir = std::env::var("RUSTUDIO_CACHE_DIR")
         .ok()
         .filter(|s| !s.is_empty())
         .map(std::path::PathBuf::from)

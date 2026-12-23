@@ -22,7 +22,7 @@ pub struct StartPagePrefs {
 }
 
 pub fn prefs_file() -> PathBuf {
-    match std::env::var_os("STUDIO 808_START_PAGE_PREFS") {
+    match std::env::var_os("RUSTUDIO_START_PAGE_PREFS") {
         Some(p) => PathBuf::from(p),
         None => rustudio_core::paths::config().join("rustudio").join("start_page.json"),
     }
@@ -56,8 +56,8 @@ impl StartPagePrefs {
         }
         #[cfg(not(target_arch = "wasm32"))]
         {
-            if std::env::var_os("STUDIO 808_NO_RECENT").is_some()
-                && std::env::var_os("STUDIO 808_START_PAGE_PREFS").is_none()
+            if std::env::var_os("RUSTUDIO_NO_RECENT").is_some()
+                && std::env::var_os("RUSTUDIO_START_PAGE_PREFS").is_none()
             {
                 return Ok(());
             }

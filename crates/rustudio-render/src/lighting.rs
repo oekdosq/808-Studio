@@ -17,7 +17,7 @@ use crate::scene::{enum_u32, f32_of, vec3_of, xform_of};
 /// (`light@80,local@85,sun@90`: each from that many seconds after start).
 fn shade_debug() -> Option<String> {
     static START: std::sync::OnceLock<rustudio_core::time::Instant> = std::sync::OnceLock::new();
-    let v = std::env::var("STUDIO 808_SHADE_DEBUG").ok()?;
+    let v = std::env::var("RUSTUDIO_SHADE_DEBUG").ok()?;
     if !v.contains('@') {
         return Some(v);
     }
@@ -38,7 +38,7 @@ fn shade_debug() -> Option<String> {
 fn light_overrides() -> &'static Vec<(String, String)> {
     static O: std::sync::OnceLock<Vec<(String, String)>> = std::sync::OnceLock::new();
     O.get_or_init(|| {
-        std::env::var("STUDIO 808_LIGHT_OVERRIDE")
+        std::env::var("RUSTUDIO_LIGHT_OVERRIDE")
             .unwrap_or_default()
             .split(';')
             .filter(|t| !t.is_empty())
@@ -750,13 +750,13 @@ pub fn globals(
                 "medium" => 1.0,
                 _ => 2.0,
             },
-            if std::env::var_os("STUDIO 808_PROBE_FLAT").is_some() || std::env::var_os("STUDIO 808_PROBE_FLAT_PARTS").is_some() { 1.0 } else { 0.0 },
-            if std::env::var_os("STUDIO 808_PROBE_FLAT_TERRAIN").is_some() { 1.0 } else { 0.0 },
+            if std::env::var_os("RUSTUDIO_PROBE_FLAT").is_some() || std::env::var_os("RUSTUDIO_PROBE_FLAT_PARTS").is_some() { 1.0 } else { 0.0 },
+            if std::env::var_os("RUSTUDIO_PROBE_FLAT_TERRAIN").is_some() { 1.0 } else { 0.0 },
             0.0,
         ],
 
     };
-    if std::env::var_os("STUDIO 808_GLOBALS_DEBUG").is_some() {
+    if std::env::var_os("RUSTUDIO_GLOBALS_DEBUG").is_some() {
         static LAST: std::sync::Mutex<Vec<(u32, rustudio_core::time::Instant)>> = std::sync::Mutex::new(Vec::new());
         let mut last = LAST.lock().unwrap();
         let key = (clock * 100.0) as u32 ^ (tech << 24);
@@ -1103,7 +1103,7 @@ impl LightCache {
                 out[idx].1.extra[3] = self.shadow_slots[&out[idx].2] as f32;
             }
         }
-        if std::env::var_os("STUDIO 808_LIGHT_DEBUG").is_some() {
+        if std::env::var_os("RUSTUDIO_LIGHT_DEBUG").is_some() {
             for (dist, l, _) in out.iter().take(8) {
                 eprintln!("light d={dist:.1} {:?}", l);
             }

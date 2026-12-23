@@ -772,7 +772,7 @@ impl Renderer {
         impl Drop for Slow {
             fn drop(&mut self) {
                 let ms = self.0.elapsed().as_secs_f64() * 1000.0;
-                if ms > 2.0 && std::env::var_os("STUDIO 808_ATLAS_TRACE").is_some() {
+                if ms > 2.0 && std::env::var_os("RUSTUDIO_ATLAS_TRACE").is_some() {
                     eprintln!("[egui-tex] {:?} whole {} grown {} took {ms:.1} ms", self.1, self.2, self.3, );
                 }
             }

@@ -426,7 +426,7 @@ pub fn clamp_dialog_origin(ctx: &egui::Context, pos: Pos2) -> Pos2 {
 /// Studio / Qt `Select Color` dialog by default.
 pub fn color_dialog_ui(ctx: &egui::Context, d: &mut ColorDialog, custom: &mut [Option<[u8; 3]>; 16], frame: u64) -> DialogOut {
     if crate::addons::modern_color_picker_enabled()
-        || std::env::var("STUDIO 808_MODERN_COLOR_PICKER").as_deref() == Ok("1")
+        || std::env::var("RUSTUDIO_MODERN_COLOR_PICKER").as_deref() == Ok("1")
     {
         modern_color_dialog_ui(ctx, d, custom, frame)
     } else {

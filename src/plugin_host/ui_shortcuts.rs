@@ -37,7 +37,7 @@ pub struct Shortcuts {
 }
 
 pub fn file() -> PathBuf {
-    if let Some(p) = std::env::var_os("STUDIO 808_PLUGIN_SHORTCUTS") {
+    if let Some(p) = std::env::var_os("RUSTUDIO_PLUGIN_SHORTCUTS") {
         return PathBuf::from(p);
     }
     rustudio_core::paths::config().join("rustudio").join("plugin-shortcuts.json")

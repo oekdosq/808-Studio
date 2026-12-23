@@ -875,7 +875,7 @@ impl CloudUi {
             live_banner_dismissed: false,
             open_hint: None,
             tc_confirm: None,
-            tc_risk_accepted: std::env::var_os("STUDIO 808_TC_SKIP_WARNING").is_some()
+            tc_risk_accepted: std::env::var_os("RUSTUDIO_TC_SKIP_WARNING").is_some()
                 || tc_warning_persisted(),
             tc_dont_show_again: false,
             toasts: crate::publish_toast::PublishToasts::default(),
@@ -2269,7 +2269,7 @@ impl Editor {
     /// Returns `(peer_name, peer_color_rgb)` if an active remote collaborator
     /// currently has `reference` selected (used by Explorer row highlights).
     pub fn live_peer_selecting(&self, reference: rbx_types::Ref) -> Option<(String, [f32; 3])> {
-        if let Ok(spec) = std::env::var("STUDIO 808_DEBUG_COLLABORATORS") {
+        if let Ok(spec) = std::env::var("RUSTUDIO_DEBUG_COLLABORATORS") {
             if !spec.trim().is_empty() {
                 if let Some(inst) = self.game.doc.dom.get_by_ref(reference) {
                     for raw in spec.split(';') {
@@ -2328,7 +2328,7 @@ impl Editor {
         &self,
         reference: rbx_types::Ref,
     ) -> Vec<(String, [f32; 3], Vec<rustudio_net::jupiter::CursorSpan>)> {
-        if let Ok(spec) = std::env::var("STUDIO 808_DEBUG_REMOTE_CURSORS") {
+        if let Ok(spec) = std::env::var("RUSTUDIO_DEBUG_REMOTE_CURSORS") {
             if !spec.trim().is_empty() {
                 let mut debug_out = Vec::new();
                 for raw in spec.split(';') {
@@ -5207,7 +5207,7 @@ impl Editor {
     /// Format (semicolon-separated entries):
     /// `name,x,y,z,yaw_deg,pitch_deg,r,g,b[,idle[,select_part_name]]`
     fn collect_debug_collaborators(&mut self) {
-        let Ok(spec) = std::env::var("STUDIO 808_DEBUG_COLLABORATORS") else { return; };
+        let Ok(spec) = std::env::var("RUSTUDIO_DEBUG_COLLABORATORS") else { return; };
         if spec.trim().is_empty() {
             return;
         }

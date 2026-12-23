@@ -22,7 +22,7 @@ pub fn web_perf() -> bool {
 
 pub fn on() -> bool {
     static ON: OnceLock<bool> = OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_LOAD_TRACE").is_some_and(|v| v != "0"))
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_LOAD_TRACE").is_some_and(|v| v != "0"))
 }
 
 fn epoch() -> f64 {
@@ -33,7 +33,7 @@ fn epoch() -> f64 {
 fn t0() -> f64 {
     static T0: OnceLock<f64> = OnceLock::new();
     *T0.get_or_init(|| {
-        std::env::var("STUDIO 808_LOAD_T0").ok().and_then(|s| s.parse().ok()).unwrap_or_else(epoch)
+        std::env::var("RUSTUDIO_LOAD_T0").ok().and_then(|s| s.parse().ok()).unwrap_or_else(epoch)
     })
 }
 
@@ -44,8 +44,8 @@ pub fn init() {
     }
     let t = t0();
     // SAFETY: set before any other thread starts (first thing in main).
-    std::env::set_var("STUDIO 808_LOAD_T0", format!("{t:.6}"));
-    let who = if std::env::var_os("STUDIO 808_HEADLESS_CHILD").is_some() { "child" } else { "main" };
+    std::env::set_var("RUSTUDIO_LOAD_T0", format!("{t:.6}"));
+    let who = if std::env::var_os("RUSTUDIO_HEADLESS_CHILD").is_some() { "child" } else { "main" };
     mark(&format!("process start ({who}, pid {})", std::process::id()));
 }
 
@@ -63,7 +63,7 @@ pub fn mark(what: &str) {
 /// Play's start below) without the full trace.
 pub fn startup_trace() -> bool {
     static ON: OnceLock<bool> = OnceLock::new();
-    *ON.get_or_init(|| cfg!(any(target_os = "android", target_os = "ios")) || cfg!(target_arch = "wasm32") || std::env::var_os("STUDIO 808_STARTUP_TRACE").is_some())
+    *ON.get_or_init(|| cfg!(any(target_os = "android", target_os = "ios")) || cfg!(target_arch = "wasm32") || std::env::var_os("RUSTUDIO_STARTUP_TRACE").is_some())
 }
 
 /// Play's start under way: when it was asked, when the last step ended,

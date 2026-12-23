@@ -46,7 +46,7 @@ fn main() {
     for e in dec.errors.iter().take(20) {
         println!("  error: {e}");
     }
-    if let Ok(class) = std::env::var("STUDIO 808_SCHEMA_CLASS") {
+    if let Ok(class) = std::env::var("RUSTUDIO_SCHEMA_CLASS") {
         if let Some(schema) = &dec.schema {
             for (global, &(ci, pi)) in schema.global_props.iter().enumerate() {
                 let cls = &schema.classes[ci as usize];
@@ -57,7 +57,7 @@ fn main() {
             }
         }
     }
-    if let Ok(class) = std::env::var("STUDIO 808_SCHEMA_CLASS") {
+    if let Ok(class) = std::env::var("RUSTUDIO_SCHEMA_CLASS") {
         if let Some(schema) = &dec.schema {
             for (global, &(ci,ei)) in schema.global_events.iter().enumerate() {
                 let cls=&schema.classes[ci as usize];let event=&cls.events[ei as usize];
@@ -68,12 +68,12 @@ fn main() {
             println!("service {} id {:?}",inst.name,model.server_id(inst.referent()));
         }
     }
-    if let Ok(query) = std::env::var("STUDIO 808_FIND_INSTANCE") {
+    if let Ok(query) = std::env::var("RUSTUDIO_FIND_INSTANCE") {
         for inst in model.dom().descendants().filter(|i| i.name.to_lowercase().contains(&query.to_lowercase())) {
             println!("instance {} {:?} id {:?}",inst.class,inst.name,model.server_id(inst.referent()));
         }
     }
-    if std::env::var("STUDIO 808_EMITTERS").is_ok() {
+    if std::env::var("RUSTUDIO_EMITTERS").is_ok() {
         let mut on = 0;
         let mut off = 0;
         let mut missing = 0;
@@ -89,7 +89,7 @@ fn main() {
                 }
             }
         }
-        if let Ok(name) = std::env::var("STUDIO 808_EMITTERS") {
+        if let Ok(name) = std::env::var("RUSTUDIO_EMITTERS") {
             for inst in model.dom().descendants().filter(|i| i.class.as_str() == "ParticleEmitter" && i.name == name).take(2) {
                 let mut path = vec![inst.name.clone()];
                 let mut p = inst.parent();
@@ -103,14 +103,14 @@ fn main() {
         }
         println!("ParticleEmitter Enabled: true {on}, false {off}, missing/other {missing}");
     }
-    if std::env::var("STUDIO 808_LIGHTING").is_ok() {
+    if std::env::var("RUSTUDIO_LIGHTING").is_ok() {
         for inst in model.dom().descendants().filter(|i| i.class.as_str() == "Lighting") {
             let mut props: Vec<_> = inst.properties.iter().collect();
             props.sort_by_key(|(k, _)| k.as_str().to_string());
             for (k, v) in props { println!("Lighting.{} = {:?}", k.as_str(), v); }
         }
     }
-    if std::env::var("STUDIO 808_UNIONS").is_ok() {
+    if std::env::var("RUSTUDIO_UNIONS").is_ok() {
         let mut c = std::collections::BTreeMap::new();
         for inst in model.dom().descendants().filter(|i| i.class.as_str() == "UnionOperation") {
             let k = format!("holder={} md2={}",
@@ -119,7 +119,7 @@ fn main() {
             *c.entry(k).or_insert(0) += 1;
         }
         for (k, v) in c { println!("{v} {k}"); }
-        if let Ok(path) = std::env::var("STUDIO 808_DUMP_HOLDER") {
+        if let Ok(path) = std::env::var("RUSTUDIO_DUMP_HOLDER") {
             if let Some(rbx_types::Variant::NetAssetRef(h)) = model.dom().descendants()
                 .filter(|i| i.class.as_str() == "UnionOperation")
                 .find_map(|i| i.properties.get(&rbx_dom_weak::ustr("SolidMeshHolder")).cloned().filter(|v| matches!(v, rbx_types::Variant::NetAssetRef(_))))
@@ -135,7 +135,7 @@ fn main() {
         }
     }
     let dom = model.dom();
-    if let Ok(path) = std::env::var("STUDIO 808_SNAPSHOT_OUT") {
+    if let Ok(path) = std::env::var("RUSTUDIO_SNAPSHOT_OUT") {
         let out = std::io::BufWriter::new(std::fs::File::create(&path).expect("create snapshot"));
         rbx_binary::to_writer(out, dom, dom.root().children()).expect("write snapshot");
         println!("wrote snapshot {path}");

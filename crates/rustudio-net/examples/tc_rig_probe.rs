@@ -12,7 +12,7 @@ use rustudio_net::replicator::PropValue as P;
 use std::time::{Duration, Instant};
 
 fn folder_name() -> String {
-    std::env::var("STUDIO 808_PROBE_FOLDER").unwrap_or_else(|_| "rustudio_tc_probe".into())
+    std::env::var("RUSTUDIO_PROBE_FOLDER").unwrap_or_else(|_| "rustudio_tc_probe".into())
 }
 const FOLDER: &str = "rustudio_tc_probe";
 
@@ -341,7 +341,7 @@ fn main() {
             Err(e) => println!("CASE {name}: SESSION ENDED: {e}"),
         }
     }
-    if std::env::var("STUDIO 808_PROBE_NO_CLEAN").is_ok() { return; }
+    if std::env::var("RUSTUDIO_PROBE_NO_CLEAN").is_ok() { return; }
     // Clean up: delete every ServerStorage.rustudio_tc_probe*, then check.
     for pass in ["delete", "check"] {
         match join(universe, place) {

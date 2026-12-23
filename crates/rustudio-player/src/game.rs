@@ -893,7 +893,7 @@ impl Game {
         #[allow(unused_mut)]
         let mut step = self.fixed_dt.unwrap_or_else(|| crate::run_harness::frame_grid(dt));
         #[cfg(not(target_arch = "wasm32"))]
-        if let Some(fixed) = self.fixed_dt.filter(|_| std::env::var_os("STUDIO 808_GAME_CLOCK").is_some()) {
+        if let Some(fixed) = self.fixed_dt.filter(|_| std::env::var_os("RUSTUDIO_GAME_CLOCK").is_some()) {
             step += rustudio_engine::runtime::take_game_clock_spent(1.0 / fixed);
         }
         step

@@ -833,8 +833,8 @@ impl RustudioApp {
     ) -> Self {
         // Exercise either touch layout with the native screenshot harness.
         if harness.run.screenshot.is_some() {
-            let mobile = std::env::var_os("STUDIO 808_TOUCH_MOBILE").is_some();
-            if mobile || std::env::var_os("STUDIO 808_TOUCH_DESKTOP").is_some() {
+            let mobile = std::env::var_os("RUSTUDIO_TOUCH_MOBILE").is_some();
+            if mobile || std::env::var_os("RUSTUDIO_TOUCH_DESKTOP").is_some() {
                 rustudio_core::rustudio_settings::set_touch_device(true);
                 rustudio_core::rustudio_settings::set_mobile_ui_session(mobile);
             }
@@ -986,7 +986,7 @@ impl RustudioApp {
         });
         ed.init_native_plugin_suite();
         ed.info(format!(
-            "rustudio {} ready. Reflection database has {} classes.",
+            "STUDIO 808 {} ready. Reflection database has {} classes.",
             env!("CARGO_PKG_VERSION"),
             doc::db().classes.len()
         ));
@@ -1065,7 +1065,7 @@ impl RustudioApp {
         // RUSTUDIO_FIXED_DT=HZ (tests only): Play steps 1/HZ s a frame however
         // long frames take (with RUSTUDIO_GAME_CLOCK, probes timed by os.clock
         // see an unloaded machine).
-        if let Some(hz) = std::env::var("STUDIO 808_FIXED_DT").ok().and_then(|v| v.parse::<f32>().ok()).filter(|h| *h > 0.0) {
+        if let Some(hz) = std::env::var("RUSTUDIO_FIXED_DT").ok().and_then(|v| v.parse::<f32>().ok()).filter(|h| *h > 0.0) {
             ed.game.fixed_dt = Some(1.0 / hz);
         }
         // --fixed-dt (crates/rustudio-core/src/sim_clock.rs): the same fixed step, every clock on it.
@@ -1073,8 +1073,8 @@ impl RustudioApp {
             ed.game.fixed_dt = Some(dt);
         }
         if ((ed.harness.selftest.is_none() && ed.harness.run.bench.is_none())
-            || std::env::var_os("STUDIO 808_SESSION").is_some())
-            && std::env::var_os("STUDIO 808_NO_SESSION").is_none()
+            || std::env::var_os("RUSTUDIO_SESSION").is_some())
+            && std::env::var_os("RUSTUDIO_NO_SESSION").is_none()
         {
             // The session (login keyring) is checked in the background, for
             // real playthroughs too (--screenshot): asset downloads and the
@@ -1102,7 +1102,7 @@ impl RustudioApp {
         ed.cloud.picker_when_ready = ed.harness.roblox_picker;
         ed.cloud.settings_open = ed.harness.roblox_settings;
         #[cfg(unix)]
-        if let Ok(path) = std::env::var("STUDIO 808_CONTROL") {
+        if let Ok(path) = std::env::var("RUSTUDIO_CONTROL") {
             match crate::control::Control::listen(&path) {
                 Ok(c) => {
                     ed.control = Some(c);
@@ -1127,10 +1127,10 @@ impl RustudioApp {
         // runs (and RUSTUDIO_NO_START_PAGE=1) go straight to the editor.
         let plain = ed.harness.plain();
         // RUSTUDIO_START_PAGE=1 forces it (screenshots of the page itself).
-        let forced = std::env::var_os("STUDIO 808_START_PAGE").is_some();
-        if !ed.harness.run.no_ui && (forced || (!open_local && !demo && plain && std::env::var_os("STUDIO 808_NO_START_PAGE").is_none())) {
+        let forced = std::env::var_os("RUSTUDIO_START_PAGE").is_some();
+        if !ed.harness.run.no_ui && (forced || (!open_local && !demo && plain && std::env::var_os("RUSTUDIO_NO_START_PAGE").is_none())) {
             ed.show_start_page();
-            let page = std::env::var("STUDIO 808_START_PAGE").unwrap_or_default();
+            let page = std::env::var("RUSTUDIO_START_PAGE").unwrap_or_default();
             ed.start.open_page(&page);
             #[cfg(any(target_os = "android", target_os = "ios"))]
             if !forced && !rustudio_core::rustudio_settings::setup_done() {
@@ -1613,7 +1613,7 @@ impl Editor {
         // Keep Roblox-Place-Id in sync with the active document so opening a
         // template or new place does not retain a stale cloud place ID.
         #[cfg(not(target_arch = "wasm32"))]
-        if std::env::var_os("STUDIO 808_PLACE_CONTEXT").is_none() {
+        if std::env::var_os("RUSTUDIO_PLACE_CONTEXT").is_none() {
             let place_id = self
                 .game
                 .doc
@@ -1741,7 +1741,7 @@ impl Editor {
         // assets are asked for in that place's context, as when opened from
         // Roblox. RUSTUDIO_PLACE_CONTEXT (harness) wins.
         #[cfg(not(target_arch = "wasm32"))]
-        if std::env::var_os("STUDIO 808_PLACE_CONTEXT").is_none() {
+        if std::env::var_os("RUSTUDIO_PLACE_CONTEXT").is_none() {
             let origin = path.parent().map(|d| d.join("origin.json"));
             let place = origin
                 .and_then(|o| std::fs::read_to_string(o).ok())
@@ -5973,7 +5973,7 @@ impl eframe::App for RustudioApp {
         // pointer is dropped before the script's own input goes in.
         if cfg!(windows)
             && (self.ed.harness.selftest.is_some() || self.ed.harness.run.screenshot.is_some() || self.ed.harness.ui_shots.is_some())
-            && std::env::var_os("STUDIO 808_VISIBLE_TESTS").is_none()
+            && std::env::var_os("RUSTUDIO_VISIBLE_TESTS").is_none()
         {
             raw.events.retain(|e| {
                 !matches!(
@@ -6467,7 +6467,7 @@ impl RustudioApp {
         let _frame_scope = rustudio_core::bench::scope("frame");
         rustudio_core::sim_clock::advance();
         #[cfg(not(target_arch = "wasm32"))]
-        if std::env::var_os("STUDIO 808_GAME_CLOCK").is_none() {
+        if std::env::var_os("RUSTUDIO_GAME_CLOCK").is_none() {
             if let Some(sim_dt) = rustudio_core::sim_clock::dt_f64() {
                 rustudio_engine::runtime::advance_sim_clock_frame(sim_dt);
             }
@@ -7278,7 +7278,7 @@ impl RustudioApp {
                         if let Some(w) = self.dock.get_window_state_mut(surface) {
                             w.set_position(at).set_size(size);
                         }
-                    } else if tab == Tab::Profiler && std::env::var_os("STUDIO 808_PROFILER_DOCKED").is_some() {
+                    } else if tab == Tab::Profiler && std::env::var_os("RUSTUDIO_PROFILER_DOCKED").is_some() {
                         // (checks: docked under the 3D view so a window shot shows both)
                         crate::panels::place(&mut self.dock, tab, &self.panels.homes);
                     } else if tab == Tab::Profiler {

@@ -195,7 +195,7 @@ const SAMPLE_CANDIDATES: usize = 4;
 
 fn share_props_disabled() -> bool {
     static OFF: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *OFF.get_or_init(|| std::env::var_os("STUDIO 808_NO_SHARE_PROPS").is_some())
+    *OFF.get_or_init(|| std::env::var_os("RUSTUDIO_NO_SHARE_PROPS").is_some())
 }
 
 fn pick_sample_mode(buf: &[(usize, Variant)], min_count: usize) -> Option<Variant> {

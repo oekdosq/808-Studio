@@ -181,7 +181,7 @@ pub fn default_root() -> PathBuf {
         return PathBuf::from("/web-plugins");
     }
     #[cfg(not(target_arch = "wasm32"))]
-    std::env::var_os("STUDIO 808_PLUGIN_ROOT")
+    std::env::var_os("RUSTUDIO_PLUGIN_ROOT")
         .map(PathBuf::from)
         .unwrap_or_else(|| rustudio_core::paths::data().join("rustudio"))
 }
@@ -195,7 +195,7 @@ pub fn default_plugins_dir() -> PathBuf {
     }
     #[cfg(not(target_arch = "wasm32"))]
     {
-        if let Some(r) = std::env::var_os("STUDIO 808_PLUGIN_ROOT") {
+        if let Some(r) = std::env::var_os("RUSTUDIO_PLUGIN_ROOT") {
             return PathBuf::from(r).join("Plugins");
         }
         match crate::studio_settings::get("Studio", "PluginsDir") {
@@ -217,7 +217,7 @@ pub fn default_plugins_dir() -> PathBuf {
 /// `RUSTUDIO_PLUGIN_USER` overrides.
 pub fn current_user_id() -> u64 {
     #[cfg(not(target_arch = "wasm32"))]
-    if let Some(u) = std::env::var("STUDIO 808_PLUGIN_USER").ok().and_then(|v| v.parse().ok()) {
+    if let Some(u) = std::env::var("RUSTUDIO_PLUGIN_USER").ok().and_then(|v| v.parse().ok()) {
         return u;
     }
     rustudio_account::Client::cached_profile().map(|c| c.profile.id).unwrap_or(0)

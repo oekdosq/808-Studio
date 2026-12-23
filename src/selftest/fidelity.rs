@@ -173,9 +173,9 @@ impl SelfTest {
             .arg(dir.join("output.log"))
             // As a person runs it: the real caches and content; silent
             // (the person can hear test runs; sounds still keep their time).
-            .env_remove("STUDIO 808_CACHE_DIR")
-            .env_remove("STUDIO 808_CONTENT_DIR")
-            .env("STUDIO 808_NO_AUDIO", "1")
+            .env_remove("RUSTUDIO_CACHE_DIR")
+            .env_remove("RUSTUDIO_CONTENT_DIR")
+            .env("RUSTUDIO_NO_AUDIO", "1")
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::null())

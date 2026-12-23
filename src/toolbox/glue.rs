@@ -27,7 +27,7 @@ impl Editor {
             if let Some(c) = self.game.account.shared_client() {
                 let got = c.try_lock().ok().map(|g| g.as_ref().map(|c| (c.session.downloader(), c.user_id())));
                 if let Some(s) = got {
-                    self.toolbox.set_session(s.filter(|_| std::env::var_os("STUDIO 808_NO_SESSION").is_none()));
+                    self.toolbox.set_session(s.filter(|_| std::env::var_os("RUSTUDIO_NO_SESSION").is_none()));
                 }
             } else {
                 self.toolbox.set_session(None);
@@ -125,7 +125,7 @@ impl Editor {
         // Questions first (Studio's dialogs), then the insert.
         if let Prepared::Model { scripts, .. } = &ready.prepared {
             let mine = ready.asset.creator.id != 0 && ready.asset.creator.id == self.toolbox.user_id && ready.asset.creator.kind != 2;
-            if *scripts > 0 && !mine && std::env::var_os("STUDIO 808_TOOLBOX_NO_SCRIPT_PROMPT").is_none() {
+            if *scripts > 0 && !mine && std::env::var_os("RUSTUDIO_TOOLBOX_NO_SCRIPT_PROMPT").is_none() {
                 let count = *scripts;
                 if let Some(Ask::Scripts { ready: prev, .. } | Ask::ToolHome { ready: prev }) =
                     self.toolbox.ask.replace(Ask::Scripts { ready, count })

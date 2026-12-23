@@ -387,7 +387,7 @@ fn status_phrase(status: u16) -> &'static str {
 
 #[cfg(not(target_arch = "wasm32"))]
 fn run_internal(req: Request) -> Result<Response, String> {
-    let dbg = std::env::var_os("STUDIO 808_HTTP_DEBUG").is_some();
+    let dbg = std::env::var_os("RUSTUDIO_HTTP_DEBUG").is_some();
     let method = req.method.clone();
     let url = req.url.clone();
     let res = if is_roblox_domain(&req.url) {

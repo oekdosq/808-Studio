@@ -118,7 +118,7 @@ fn main() {
     eframe::WebLogger::init(log::LevelFilter::Info).ok();
     rustudio_core::log::record_boot(
         env!("CARGO_PKG_VERSION"),
-        option_env!("STUDIO 808_GIT_SHA").or(option_env!("STUDIO 808_GIT")),
+        option_env!("RUSTUDIO_GIT_SHA").or(option_env!("RUSTUDIO_GIT")),
         "web",
         std::env::consts::ARCH,
     );

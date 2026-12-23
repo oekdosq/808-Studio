@@ -171,7 +171,7 @@ fn content(doc: &Document, r: Ref, keys: &[&str]) -> Option<String> {
 /// What a body MeshPart (`part`, mesh `mesh_id`) is drawn with under its
 /// character's layered clothing.
 pub fn body_mesh(doc: &Document, part: Ref, mesh_id: &str) -> Look {
-    if std::env::var_os("STUDIO 808_NO_HSR").is_some() {
+    if std::env::var_os("RUSTUDIO_NO_HSR").is_some() {
         return Look::None;
     }
     let Some(wt) = child_of_class(doc, part, "WrapTarget") else { return Look::None };
@@ -221,7 +221,7 @@ pub fn body_mesh(doc: &Document, part: Ref, mesh_id: &str) -> Look {
             let out = match hidden_mesh(&mesh_id, body_hsr, &cage, &garments) {
                 Ok(v) => v,
                 Err(e) => {
-                    if std::env::var_os("STUDIO 808_HSR_TRACE").is_some() {
+                    if std::env::var_os("RUSTUDIO_HSR_TRACE").is_some() {
                         eprintln!("hsr: {e}");
                     }
                     None

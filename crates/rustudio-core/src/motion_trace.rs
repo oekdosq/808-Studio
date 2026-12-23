@@ -26,7 +26,7 @@ struct Trace {
 }
 
 static TRACE: LazyLock<Option<Mutex<Trace>>> = LazyLock::new(|| {
-    let path = std::env::var_os("STUDIO 808_MOTION_TRACE")?;
+    let path = std::env::var_os("RUSTUDIO_MOTION_TRACE")?;
     let file = std::fs::File::create(path).ok()?;
     Some(Mutex::new(Trace { file, start: Instant::now() }))
 });

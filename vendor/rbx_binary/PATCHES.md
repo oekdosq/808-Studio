@@ -13,7 +13,7 @@ Changes, all in `src/deserializer/state.rs` (plus removing unused `benches/`):
   overrides before attaching the template in `finish()`.
 - Tracks `written_keys` / `templated_keys` so property migrations and duplicate
   chunks preserve last-writer-wins semantics.
-- Respects `STUDIO 808_NO_SHARE_PROPS` to disable streaming template sharing for
+- Respects `RUSTUDIO_NO_SHARE_PROPS` to disable streaming template sharing for
   diagnostics.
 
 Why: Decoding 1M+ instance `.rbxl` places allocated ~4–5 GiB of duplicate

@@ -23,7 +23,7 @@ impl CliCapture {
     /// `instr`: scopes also count the thread's instructions (`--instr`, or
     /// RUSTUDIO_BENCH_INSTR / RUSTUDIO_PROFILE_INSTR set).
     pub fn new(out: PathBuf, seconds: f32, play: bool, instr: bool) -> CliCapture {
-        let warmup = std::env::var("STUDIO 808_BENCH_WARMUP")
+        let warmup = std::env::var("RUSTUDIO_BENCH_WARMUP")
             .ok()
             .and_then(|v| v.parse().ok())
             .unwrap_or(crate::mech::BENCH_WARMUP_S);
@@ -31,12 +31,12 @@ impl CliCapture {
         // keep the whole window, whatever the ring's usual length
         cfg.history_secs = cfg.history_secs.max(seconds + warmup + 2.0);
         // (RUSTUDIO_PROFILE_NO_GPU: no timestamp queries, to tell their cost apart)
-        if std::env::var_os("STUDIO 808_PROFILE_NO_GPU").is_some() {
+        if std::env::var_os("RUSTUDIO_PROFILE_NO_GPU").is_some() {
             cfg.gpu_timing = false;
         }
         cfg.instr_mode = instr
-            || std::env::var_os("STUDIO 808_PROFILE_INSTR").is_some()
-            || std::env::var_os("STUDIO 808_BENCH_INSTR").is_some();
+            || std::env::var_os("RUSTUDIO_PROFILE_INSTR").is_some()
+            || std::env::var_os("RUSTUDIO_BENCH_INSTR").is_some();
         super::set_config(cfg);
         // (recording through the warm-up too: Play's first frames are worth having
         // if the run is short, and it shows the profiler's own cost in --bench runs)

@@ -4463,7 +4463,7 @@ pub fn install(lua: &Lua) -> mlua::Result<()> {
     let poll = crate::cmeta::wrap(lua, lua.create_function(http_poll)?, false)?;
     rs.set("http_internal_start", internal_start.clone())?;
     rs.set("http_poll", poll.clone())?;
-    rs.set("http_debug", std::env::var_os("STUDIO 808_HTTP_DEBUG").is_some())?;
+    rs.set("http_debug", std::env::var_os("RUSTUDIO_HTTP_DEBUG").is_some())?;
     let m: Table = lua
         .load(include_str!("services.luau"))
         .set_name("=rustudio.services")
@@ -4802,13 +4802,13 @@ fn ugs_settings_path() -> Option<std::path::PathBuf> {
     if cfg!(test) || rustudio_core::deterministic() {
         return None;
     }
-    if let Ok(p) = std::env::var("STUDIO 808_GAME_SETTINGS_FILE") {
+    if let Ok(p) = std::env::var("RUSTUDIO_GAME_SETTINGS_FILE") {
         if !p.is_empty() {
             return Some(std::path::PathBuf::from(p));
         }
     }
     if !KEEP_UGS_PERSIST.load(std::sync::atomic::Ordering::Relaxed)
-        || std::env::var_os("STUDIO 808_NO_SETTINGS_SAVE").is_some()
+        || std::env::var_os("RUSTUDIO_NO_SETTINGS_SAVE").is_some()
     {
         return None;
     }

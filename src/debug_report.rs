@@ -42,7 +42,7 @@ const OUTPUT_TAIL_LINES_VERBOSE: usize = 80;
 
 /// Resolves the Desktop debug report endpoint (`RUSTUDIO_DEBUG_REPORT_URL` or default).
 pub fn debug_report_url() -> String {
-    resolve_debug_report_url(std::env::var("STUDIO 808_DEBUG_REPORT_URL").ok().as_deref())
+    resolve_debug_report_url(std::env::var("RUSTUDIO_DEBUG_REPORT_URL").ok().as_deref())
 }
 
 pub fn resolve_debug_report_url(env_override: Option<&str>) -> String {

@@ -2106,7 +2106,7 @@ impl Scene {
             || !self.changes.removed.is_empty()
             || !self.changes.reposed.is_empty();
         let moved_any = !self.changes.moved.is_empty();
-        if std::env::var_os("STUDIO 808_ITEMS_DIAG").is_some() {
+        if std::env::var_os("RUSTUDIO_ITEMS_DIAG").is_some() {
             eprintln!(
                 "REKEY old={} new={} surviving={} changed={} moved={} reposed={}",
                 old_part_count,

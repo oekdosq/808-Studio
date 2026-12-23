@@ -67,7 +67,7 @@ pub fn set_test_args(lua: &Lua, args: &str) -> mlua::Result<()> {
 /// run driven by an agent), writes {"value": EndTest's value, "output":
 /// [[level, text]…]} there and exits.
 pub fn report_test_run(value: &str, log: &[rustudio_core::log::LogLine]) {
-    let Some(path) = std::env::var_os("STUDIO 808_TEST_RESULT") else {
+    let Some(path) = std::env::var_os("RUSTUDIO_TEST_RESULT") else {
         return;
     };
     let value: serde_json::Value =
@@ -531,7 +531,7 @@ fn studio_test_service(lua: &Lua, name: &str, this: Ref, args: &MultiValue) -> O
     let side = world(lua).map(|w| w.side).unwrap_or(Side::Server);
     let r = match name {
         // A test run's arguments (ExecutePlayModeAsync / ExecuteRunModeAsync
-        // in Studio; STUDIO 808_TEST_ARGS, JSON, for a headless rustudio run);
+        // in Studio; RUSTUDIO_TEST_ARGS, JSON, for a headless rustudio run);
         // nil in a plain Play, as Studio's.
         "GetTestArgs" => (|| {
             let args = lua.named_registry_value::<Option<String>>("rs_test_args")?

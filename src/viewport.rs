@@ -2279,7 +2279,7 @@ impl Editor {
         let full = ui.available_rect_before_wrap();
         if self.game.renderer.as_ref().is_some_and(|r| r.texture_id.is_none())
             && (self.harness.plain()
-                || (self.harness.run.screenshot.is_some() && std::env::var_os("STUDIO 808_PREVIEW_WARMUP").is_some()))
+                || (self.harness.run.screenshot.is_some() && std::env::var_os("RUSTUDIO_PREVIEW_WARMUP").is_some()))
             && self.game.preparing_editor_viewport()
         {
             let painter = ui.painter_at(full);
@@ -2801,7 +2801,7 @@ impl Editor {
         if self.show_grid
             && !driving
             && self.game.doc.kind == rustudio_core::doc::DocKind::Place
-            && std::env::var_os("STUDIO 808_NO_GRID").is_none()
+            && std::env::var_os("RUSTUDIO_NO_GRID").is_none()
             && !self.clean_view
             && !immersive
         {
@@ -7065,7 +7065,7 @@ const OUTLINE_THREADS: usize = 4;
 fn outline_threads() -> usize {
     static N: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
     *N.get_or_init(|| {
-        std::env::var("STUDIO 808_OUTLINE_THREADS").ok().and_then(|v| v.parse().ok()).map_or(OUTLINE_THREADS, |n: usize| n.clamp(1, 16))
+        std::env::var("RUSTUDIO_OUTLINE_THREADS").ok().and_then(|v| v.parse().ok()).map_or(OUTLINE_THREADS, |n: usize| n.clamp(1, 16))
     })
 }
 
@@ -7945,12 +7945,12 @@ pub(crate) mod gizmo_tests {
     #[test]
     fn custom_transform_gizmos_follow_settings() {
         // Isolate global settings from other viewport tests running in parallel.
-        const CHILD: &str = "STUDIO 808_TEST_CUSTOM_GIZMOS";
+        const CHILD: &str = "RUSTUDIO_TEST_CUSTOM_GIZMOS";
         if std::env::var_os(CHILD).is_none() {
             let status = std::process::Command::new(std::env::current_exe().unwrap())
                 .arg("custom_transform_gizmos_follow_settings")
                 .env(CHILD, "1")
-                .env_remove("STUDIO 808_STUDIO_SETTINGS")
+                .env_remove("RUSTUDIO_STUDIO_SETTINGS")
                 .status().unwrap();
             assert!(status.success());
             return;

@@ -511,7 +511,7 @@ impl Default for Repl {
 /// (`RUSTUDIO_REPL_DELAY`, default 0 = the owner's frame-start state every frame).
 pub(super) fn repl_mode() -> &'static str {
     static M: std::sync::OnceLock<String> = std::sync::OnceLock::new();
-    M.get_or_init(|| std::env::var("STUDIO 808_REPL").unwrap_or_else(|_| "interp".into()))
+    M.get_or_init(|| std::env::var("RUSTUDIO_REPL").unwrap_or_else(|_| "interp".into()))
 }
 
 /// The network in front of the interpolator: (send period, transit) in seconds, for the
@@ -525,7 +525,7 @@ pub(super) fn repl_mode() -> &'static str {
 fn repl_net(to_server: bool) -> (f64, f64) {
     static N: std::sync::OnceLock<(f64, f64, f64)> = std::sync::OnceLock::new();
     let n = *N.get_or_init(|| {
-        std::env::var("STUDIO 808_REPL_NET")
+        std::env::var("RUSTUDIO_REPL_NET")
             .ok()
             .and_then(|v| {
                 let mut it = v.split(',').map(|x| x.trim().parse::<f64>().ok());
@@ -706,7 +706,7 @@ pub struct Handover {
 fn handover_net() -> (f64, f64) {
     static N: std::sync::OnceLock<(f64, f64)> = std::sync::OnceLock::new();
     *N.get_or_init(|| {
-        std::env::var("STUDIO 808_REPL_NET_HANDOVER")
+        std::env::var("RUSTUDIO_REPL_NET_HANDOVER")
             .ok()
             .and_then(|v| {
                 let mut it = v.split(',').map(|x| x.trim().parse::<f64>().ok());
@@ -732,7 +732,7 @@ impl Handover {
 fn repl_delay(role: OwnRole) -> f32 {
     static D: std::sync::OnceLock<(f32, f32)> = std::sync::OnceLock::new();
     let d = *D.get_or_init(|| {
-        std::env::var("STUDIO 808_REPL_DELAY")
+        std::env::var("RUSTUDIO_REPL_DELAY")
             .ok()
             .and_then(|v| {
                 let mut it = v.split(',').map(|x| x.trim().parse::<f32>().ok());
@@ -1257,7 +1257,7 @@ impl Physics {
                 let to_server = self.hums.ghosts.get(&orig).map(|g| g.role) == Some(OwnRole::GhostOfClient);
                 let r = self.hums.repl.entry(orig).or_default();
                 let res = r.frame(now, to_server, (p, v, w), shown);
-                if std::env::var_os("STUDIO 808_REPL_DEBUG").is_some() {
+                if std::env::var_os("RUSTUDIO_REPL_DEBUG").is_some() {
                     eprintln!(
                         "REPL t={now:.4} owner z={:.3} vz={:.2} copy {:?} n={} iv={:.4} off={:.4} tgt={:.4} dbg {:?} n {}",
                         p.translation.z,
@@ -3165,7 +3165,7 @@ impl Physics {
     /// stand-in there; the rapier path keeps it (`=ladder` empties it there too).
     pub fn humanoid_touching_moving(&self, model: Ref) -> bool {
         static EMPTY: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-        if *EMPTY.get_or_init(|| match std::env::var("STUDIO 808_HUM_LIST").as_deref() {
+        if *EMPTY.get_or_init(|| match std::env::var("RUSTUDIO_HUM_LIST").as_deref() {
             Ok("ladder") => true,
             Ok("moving") => false,
             _ => crate::solver::kind() != crate::solver::SolverKind::Rapier,
@@ -3414,7 +3414,7 @@ impl Physics {
                 // walk at level 2 throughout, also pressed against a moving block where the
                 // Play-mode arbiter (touching something that moves) asks for 1. L holds it.
                 static LAB: std::sync::OnceLock<Option<u8>> = std::sync::OnceLock::new();
-                let lab = *LAB.get_or_init(|| std::env::var("STUDIO 808_SOLVER_LAB_SLOT3").ok().and_then(|v| v.parse().ok()));
+                let lab = *LAB.get_or_init(|| std::env::var("RUSTUDIO_SOLVER_LAB_SLOT3").ok().and_then(|v| v.parse().ok()));
                 let req = match (lab, hb.ctl.as_ref()) {
                     (_, None) => 0,
                     (Some(l), Some(_)) => l,

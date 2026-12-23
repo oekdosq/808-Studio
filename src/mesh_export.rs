@@ -76,9 +76,9 @@ fn export_asset_bytes(doc:&Document,id:&str)->Result<Arc<Vec<u8>>,String>{
     progress::phase("Assets", id);
     if !assets::place_content_ok(id){return Err(format!("asset access denied: {id}"));}
     if let Some(bytes)=assets::cached_bytes(id,doc.path.as_deref().and_then(Path::parent)){return Ok(Arc::new(bytes));}
-    let allow_fetch = progress::active() || std::env::var_os("STUDIO 808_EXPORT_FETCH").as_deref()==Some(std::ffi::OsStr::new("1"));
+    let allow_fetch = progress::active() || std::env::var_os("RUSTUDIO_EXPORT_FETCH").as_deref()==Some(std::ffi::OsStr::new("1"));
     if assets::offline() || !allow_fetch {
-        return Err(format!("asset not cached: {id} (enable STUDIO 808_EXPORT_FETCH=1 to queue downloads)"));
+        return Err(format!("asset not cached: {id} (enable RUSTUDIO_EXPORT_FETCH=1 to queue downloads)"));
     }
     let a=assets::asset_ref(id).ok_or_else(||format!("missing local asset: {id}"))?;
     if a.version.is_some(){return Err(format!("requested asset version is not cached: {id}"));}
@@ -636,7 +636,7 @@ fn terrain_maps(doc:&Document,pack:u64,cache:&mut ExportImageCache,notes:&mut Ve
         notes.push(format!("Terrain pack {pack}: asset access denied"));return TerrainMaps::default();
     }
     #[cfg(not(target_arch = "wasm32"))]
-    if !texture_pack::is_variant_pack(pack) && !std::env::var("STUDIO 808_TERRAIN_ACR").is_ok_and(|v|v=="0") {
+    if !texture_pack::is_variant_pack(pack) && !std::env::var("RUSTUDIO_TERRAIN_ACR").is_ok_and(|v|v=="0") {
         if let (Ok(base),Ok(normal),Ok(spec))=(terrain_cached_acr(pack,"0240"),terrain_cached_acr(pack,"2240"),terrain_cached_acr(pack,"4240")) {
             return TerrainMaps{base:Some(base),normal:Some(normal),spec:Some(spec),acr:true,ycocg:rustudio_core::terrain_mat::pre2022_pack(pack),..Default::default()};
         }
@@ -865,7 +865,7 @@ fn build_with_images(doc: &Document, roots: &[Ref], scale: f32, mtl_name: &str, 
             for k in voxels.chunk_keys(){keys.push(k);for a in 0..3{let mut n=k;n[a]-=1;keys.push(n);}}
             keys.sort_unstable();keys.dedup();
             #[cfg(not(target_arch = "wasm32"))]
-            let tile=std::env::var("STUDIO 808_TERRAIN_EXPORT_TILE").ok().and_then(|s|s.parse::<u32>().ok()).unwrap_or(32).clamp(16,64);
+            let tile=std::env::var("RUSTUDIO_TERRAIN_EXPORT_TILE").ok().and_then(|s|s.parse::<u32>().ok()).unwrap_or(32).clamp(16,64);
             #[cfg(target_arch = "wasm32")]
             let tile=32u32;
             let mut faces=HashMap::new();let mut packs=HashMap::new();let mut page=0usize;
@@ -2065,7 +2065,7 @@ mod export_integration_tests {
             .with_property("MeshId","rbxtemp://rustudio/export-fixture/missing".to_owned())
             .with_property("Size",Vector3::new(2.0,2.0,2.0))
             .with_property("CFrame",CFrame::identity()));
-        let fixture_dir = std::env::var_os("STUDIO 808_EXPORT_TEST_DIR").map(PathBuf::from);
+        let fixture_dir = std::env::var_os("RUSTUDIO_EXPORT_TEST_DIR").map(PathBuf::from);
         let dir = fixture_dir.clone().unwrap_or_else(||std::env::temp_dir().join(format!("rustudio_export_test_{}",unique_suffix())));
         fs::create_dir_all(&dir).unwrap();
         let obj = ObjExporter{meters_per_stud:0.28}.export(&doc,&selection,&dir.join("Modelo de teste.obj")).unwrap();
@@ -2225,7 +2225,7 @@ mod export_integration_tests {
         assert!((hi - lo).abs_diff_eq(size, 1e-5));
         assert!(((hi + lo) * 0.5).abs_diff_eq(center, 1e-5));
         #[cfg(not(target_arch = "wasm32"))]
-        if let Some(dir) = std::env::var_os("STUDIO 808_EXPORT_TEST_DIR") {
+        if let Some(dir) = std::env::var_os("RUSTUDIO_EXPORT_TEST_DIR") {
             let dir = PathBuf::from(dir);
             fs::create_dir_all(&dir).unwrap();
             ObjExporter { meters_per_stud: 1.0 }.export(&doc, &[part], &dir.join("orientation.obj")).unwrap();
@@ -2348,7 +2348,7 @@ mod export_integration_tests {
         let (_,_,count,skipped) = build(&doc,&[model],unit,"fixture.mtl",None).unwrap();
         assert_eq!((count,skipped),(2,0));
         #[cfg(not(target_arch = "wasm32"))]
-        if let Some(dir) = std::env::var_os("STUDIO 808_EXPORT_TEST_DIR") {
+        if let Some(dir) = std::env::var_os("RUSTUDIO_EXPORT_TEST_DIR") {
             let dir = PathBuf::from(dir); fs::create_dir_all(&dir).unwrap();
             let exporter = GltfExporter { meters_per_stud:unit };
             exporter.export(&doc,&[model],&dir.join("motor6d.glb")).unwrap();
@@ -2409,7 +2409,7 @@ mod export_integration_tests {
             assert_eq!(scene.writer.skins[0]["joints"].as_array().unwrap().len(),topology.len());
             assert_eq!(scene.writer.nodes.iter().filter(|n|n.get("mesh").is_some() && n["skin"]==json!(0)).count(),topology.len());
             #[cfg(not(target_arch = "wasm32"))]
-            if let Some(dir)=std::env::var_os("STUDIO 808_EXPORT_TEST_DIR") {
+            if let Some(dir)=std::env::var_os("RUSTUDIO_EXPORT_TEST_DIR") {
                 let dir=PathBuf::from(dir);fs::create_dir_all(&dir).unwrap();
                 GltfExporter{meters_per_stud:0.28}.export(&doc,&[model],&dir.join(format!("motor6d_{label}.glb"))).unwrap();
             }

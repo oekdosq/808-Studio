@@ -2935,7 +2935,7 @@ mod cull_tests {
             let ctrl = render_adorn(&mut r, quality, &control_adorn);
 
             if quality.is_none() {
-                if let Ok(path) = std::env::var("STUDIO 808_SAVE_ADORN_TEST_PNG") {
+                if let Ok(path) = std::env::var("RUSTUDIO_SAVE_ADORN_TEST_PNG") {
                     if let Some(parent) = std::path::Path::new(&path).parent() {
                         let _ = std::fs::create_dir_all(parent);
                     }
@@ -3876,11 +3876,11 @@ struct CullOff {
 impl CullOff {
     fn now() -> Self {
         static ENV: std::sync::LazyLock<(String, Option<std::path::PathBuf>)> = std::sync::LazyLock::new(|| {
-            let mut list = std::env::var("STUDIO 808_CULL_OFF").unwrap_or_default();
-            if std::env::var_os("STUDIO 808_NO_OCCLUSION").is_some() {
+            let mut list = std::env::var("RUSTUDIO_CULL_OFF").unwrap_or_default();
+            if std::env::var_os("RUSTUDIO_NO_OCCLUSION").is_some() {
                 list.push_str(",occlusion");
             }
-            (list, std::env::var_os("STUDIO 808_CULL_OFF_FILE").map(Into::into))
+            (list, std::env::var_os("RUSTUDIO_CULL_OFF_FILE").map(Into::into))
         });
         let (list, file) = &*ENV;
         let mut off = Self::default();
@@ -4059,43 +4059,43 @@ const HIDDEN: InstanceRaw = InstanceRaw {
 
 fn env_cull_export() -> Option<&'static std::path::Path> {
     static PATH: std::sync::OnceLock<Option<std::path::PathBuf>> = std::sync::OnceLock::new();
-    PATH.get_or_init(|| std::env::var_os("STUDIO 808_CULL_EXPORT").map(std::path::PathBuf::from))
+    PATH.get_or_init(|| std::env::var_os("RUSTUDIO_CULL_EXPORT").map(std::path::PathBuf::from))
         .as_deref()
 }
 
 fn env_render_diagnostics() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_RENDER_DIAGNOSTICS").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_RENDER_DIAGNOSTICS").is_some())
 }
 
 fn env_terrain_capture_id() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_TERRAIN_CAPTURE_ID").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_TERRAIN_CAPTURE_ID").is_some())
 }
 
 fn env_terrain_capture_no_ao() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_TERRAIN_CAPTURE_NO_AO").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_TERRAIN_CAPTURE_NO_AO").is_some())
 }
 
 fn env_material_time() -> Option<f32> {
     static TIME: std::sync::OnceLock<Option<f32>> = std::sync::OnceLock::new();
-    *TIME.get_or_init(|| std::env::var("STUDIO 808_MATERIAL_TIME").ok().and_then(|t| t.parse().ok()))
+    *TIME.get_or_init(|| std::env::var("RUSTUDIO_MATERIAL_TIME").ok().and_then(|t| t.parse().ok()))
 }
 
 fn env_diagnostic_back() -> bool {
     static BACK: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     static SWITCH: std::sync::OnceLock<Option<std::path::PathBuf>> = std::sync::OnceLock::new();
-    *BACK.get_or_init(|| std::env::var_os("STUDIO 808_CULL_BACK").is_some())
+    *BACK.get_or_init(|| std::env::var_os("RUSTUDIO_CULL_BACK").is_some())
         || SWITCH
-            .get_or_init(|| std::env::var_os("STUDIO 808_CULL_SWITCH").map(std::path::PathBuf::from))
+            .get_or_init(|| std::env::var_os("RUSTUDIO_CULL_SWITCH").map(std::path::PathBuf::from))
             .as_deref()
             .is_some_and(|p| p.exists())
 }
 
 fn env_items_diag() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_ITEMS_DIAG").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_ITEMS_DIAG").is_some())
 }
 
 /// Compact GPU vertex for solid terrain (28 B vs 44 B `TerrainVertex`, drops unused `wind_local`).
@@ -6459,7 +6459,7 @@ impl ViewportPipelines {
         // green rounded a step lower, deterministically); with them every
         // pixel is the generic program's. (RUSTUDIO_SPEC_KEEP=t,k keeps
         // those paths too: a diagnostic.)
-        let keep = std::env::var("STUDIO 808_SPEC_KEEP").unwrap_or_default();
+        let keep = std::env::var("RUSTUDIO_SPEC_KEEP").unwrap_or_default();
         let flag = |c: char| if keep.contains(c) { 1.0 } else { 0.0 };
         let plain = [("SPEC_TEXTURED", flag('t')), ("SPEC_SPECIAL_KINDS", flag('k')), ("SPEC_DEBUG_VIEWS", 1.0)];
         // Eager opaque_plain when RUSTUDIO_SPEC_PIPELINE is explicitly set;
@@ -7342,7 +7342,7 @@ impl ViewportPipelines {
 /// adapters where they are skipped by default.
 fn spec_pipelines_forced() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_SPEC_PIPELINE").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_SPEC_PIPELINE").is_some())
 }
 
 /// Whether plain opaque runs should use specialised fs_part pipelines
@@ -7351,7 +7351,7 @@ fn spec_pipelines_forced() -> bool {
 /// RUSTUDIO_NO_SPEC_PIPELINE disables; RUSTUDIO_SPEC_PIPELINE forces on.
 fn spec_pipelines_for(device: &wgpu::Device) -> bool {
     static OFF: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    if *OFF.get_or_init(|| std::env::var_os("STUDIO 808_NO_SPEC_PIPELINE").is_some()) {
+    if *OFF.get_or_init(|| std::env::var_os("RUSTUDIO_NO_SPEC_PIPELINE").is_some()) {
         return false;
     }
     if spec_pipelines_forced() {
@@ -7471,7 +7471,7 @@ impl ViewportPipelines {
                 return None;
             }
             static OFF: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-            if *OFF.get_or_init(|| std::env::var_os("STUDIO 808_NO_SPEC_PIPELINE").is_some()) {
+            if *OFF.get_or_init(|| std::env::var_os("RUSTUDIO_NO_SPEC_PIPELINE").is_some()) {
                 return None;
             }
             let mut map = self.plain_spec.lock().unwrap_or_else(|e| e.into_inner());
@@ -9085,7 +9085,7 @@ impl Renderer {
             && !r.tight
             && !crate::gpu_health::oom_seen()
             && start != 1
-            && std::env::var_os("STUDIO 808_NO_PIPELINE_PREBUILD").is_none()
+            && std::env::var_os("RUSTUDIO_NO_PIPELINE_PREBUILD").is_none()
         {
             // Hand the base `Arc<ViewportPipelines>` sets to Main immediately
             // after `ViewportPipelines::new` (fast shader-module + layout init)
@@ -9348,7 +9348,7 @@ impl Renderer {
     pub fn read_hdr(&self, rs: &egui_wgpu::RenderState) -> Option<(u32, u32, Vec<u8>)> {
         let target = self.target.as_ref()?;
         {
-            if let Ok(path) = std::env::var("STUDIO 808_DUMP_HDR") {
+            if let Ok(path) = std::env::var("RUSTUDIO_DUMP_HDR") {
                 if let Some((bloom_tex, bright_cap, half)) = self.postfx.bloom_dump_textures() {
                     if let Some(texture) = bright_cap {
                         if let Some((w, h, data)) = self.read_hdr_texture(rs, texture, half) {
@@ -13139,7 +13139,7 @@ impl Renderer {
         if let Some(n) = crate::grass_temporal::index() {
             globals.cam_pos[3] = crate::grass_temporal::time(n);
             use std::io::Write;
-            let dir=std::env::var("STUDIO 808_GRASS_TEMPORAL").unwrap();
+            let dir=std::env::var("RUSTUDIO_GRASS_TEMPORAL").unwrap();
             let mut f=std::fs::OpenOptions::new().create(true).append(true).open(format!("{dir}/frames.jsonl")).unwrap();
             writeln!(f,"{}",serde_json::json!({"frame":n,"shader_time":globals.cam_pos[3],"camera":globals.cam_pos,"spheres":globals.sun_sphere,"matrices":globals.sun_casc,"rects":globals.sun_rect,"viewport":size,"wall":self.material_epoch.elapsed().as_secs_f64()})).unwrap();
         }
@@ -13838,7 +13838,7 @@ impl Renderer {
         let diagnostic_back = env_diagnostic_back();
         let scene_gen = self.caster_gen.wrapping_add(if diagnostic_back { 1u64 << 63 } else { 0 });
         static GRASS_SHADOWS: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-        let grass_shadows = *GRASS_SHADOWS.get_or_init(|| std::env::var_os("STUDIO 808_NO_GRASS_SHADOW").is_none())
+        let grass_shadows = *GRASS_SHADOWS.get_or_init(|| std::env::var_os("RUSTUDIO_NO_GRASS_SHADOW").is_none())
             && self.caps.use_grass_shadows();
         let grass_radius_scale: f32 = if frame.quality.is_some_and(|p| p.grass() == 1) { 0.5 } else { 1.0 };
         let preserve_shadow_cache = std::mem::take(&mut self.preserve_shadow_cache);
@@ -15795,7 +15795,7 @@ impl Renderer {
                 && viewport.has_opaque_low())
                 .then(|| usize::from(frame.quality.map_or(frame.shadows, |profile| profile.shadow_tile_divisor() != 0)));
             static NO_PLAIN: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-            let no_debug_view = (viewport.plain_spec_enabled || viewport.opaque_plain.is_some()) && frame.globals.sky_rot[2] <= 0.5 && !*NO_PLAIN.get_or_init(|| std::env::var_os("STUDIO 808_NO_PLAIN_PIPELINE").is_some());
+            let no_debug_view = (viewport.plain_spec_enabled || viewport.opaque_plain.is_some()) && frame.globals.sky_rot[2] <= 0.5 && !*NO_PLAIN.get_or_init(|| std::env::var_os("RUSTUDIO_NO_PLAIN_PIPELINE").is_some());
             let plain_spec = if no_debug_view { viewport.plain_for(device, spec_mask(&globals)) } else { None };
             let opaque_pipe = |key: (usize, usize), instances: &[InstanceRaw]| {
                 let culls_back = self.culls_back(key.0);
@@ -15858,7 +15858,7 @@ impl Renderer {
             let mut bound = PipelineBinder::new();
             if low_opaque_shadowed.is_none()
                 && self.caps.use_depth_prepass()
-                && !*NO_DEPTH_PREPASS.get_or_init(|| std::env::var_os("STUDIO 808_NO_DEPTH_PREPASS").is_some())
+                && !*NO_DEPTH_PREPASS.get_or_init(|| std::env::var_os("RUSTUDIO_NO_DEPTH_PREPASS").is_some())
             {
                 let water = |inst: &[InstanceRaw]| inst.iter().any(|p| (p.extra[0] as u32 & 7) == 5);
                 unbind();
@@ -16368,7 +16368,7 @@ impl Renderer {
         let after = self.clouds[cloud_slot].as_mut().and_then(|c| c.after_submit());
         crate::gpu_timing::end_scene_encoder(&mut encoder);
         static HOLD_SUBMIT: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-        let hold = *HOLD_SUBMIT.get_or_init(|| std::env::var("STUDIO 808_HOLD_SCENE_SUBMIT").ok().as_deref() == Some("1"));
+        let hold = *HOLD_SUBMIT.get_or_init(|| std::env::var("RUSTUDIO_HOLD_SCENE_SUBMIT").ok().as_deref() == Some("1"));
         if !hold
             && !self.tight
             && !cfg!(any(target_os = "android", target_os = "ios"))
@@ -16568,7 +16568,7 @@ impl Drop for SunCacheWork {
 impl SunCache {
     fn on() -> bool {
         static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-        *ON.get_or_init(|| std::env::var("STUDIO 808_SHADOW_CACHE").ok().as_deref() != Some("0"))
+        *ON.get_or_init(|| std::env::var("RUSTUDIO_SHADOW_CACHE").ok().as_deref() != Some("0"))
     }
 
     fn enabled(&self) -> bool {
@@ -16771,7 +16771,7 @@ mod draw_top {
     }
     pub fn every() -> Option<u32> {
         static N: std::sync::OnceLock<Option<u32>> = std::sync::OnceLock::new();
-        *N.get_or_init(|| std::env::var("STUDIO 808_DRAW_TOP").ok().and_then(|v| v.parse().ok()))
+        *N.get_or_init(|| std::env::var("RUSTUDIO_DRAW_TOP").ok().and_then(|v| v.parse().ok()))
     }
     /// pass 0 scene, 1 + i sun cascade i; `tris` per instance.
     pub fn add(pass: u8, slot: usize, tris: u64, instances: u64) {

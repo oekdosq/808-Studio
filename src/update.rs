@@ -585,7 +585,7 @@ fn check() -> Result<Option<Release>, String> {
     }
     #[cfg(not(target_os = "android"))]
     {
-        let url = std::env::var("STUDIO 808_UPDATE_URL").unwrap_or_else(|_| FEED.into());
+        let url = std::env::var("RUSTUDIO_UPDATE_URL").unwrap_or_else(|_| FEED.into());
         let feed: serde_json::Value = serde_json::from_slice(&get(&url)?).map_err(|e| format!("{url}: {e}"))?;
         let tag = feed["tag_name"].as_str().ok_or("release without tag_name")?;
         let (Some(latest), Some(ours)) = (version_of(tag), version_of(env!("CARGO_PKG_VERSION"))) else {
@@ -621,7 +621,7 @@ fn check() -> Result<Option<Release>, String> {
 
 #[cfg(target_os = "android")]
 fn check_android() -> Result<Option<Release>, String> {
-    let url = std::env::var("STUDIO 808_UPDATE_URL").unwrap_or_else(|_| ANDROID_FEED.into());
+    let url = std::env::var("RUSTUDIO_UPDATE_URL").unwrap_or_else(|_| ANDROID_FEED.into());
     let feed: serde_json::Value = serde_json::from_slice(&get(&url)?).map_err(|e| format!("{url}: {e}"))?;
     let remote_ver_str = feed["version"].as_str().ok_or("manifest missing version")?;
     let remote_code = feed["version_code"].as_u64().unwrap_or(0);

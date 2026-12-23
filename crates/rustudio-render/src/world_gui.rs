@@ -813,7 +813,7 @@ fn fx_look(look: vec4<f32>, lit: vec3<f32>) -> vec3<f32> {
     return vec3<f32>(look.x) + lit * look.y;
 }
 
-// STUDIO 808_FX_LIGHT_CHECK: the CPU's light against the GPU's.
+// RUSTUDIO_FX_LIGHT_CHECK: the CPU's light against the GPU's.
 fn fx_checked(o: ptr<function, VOut>, gpu: vec3<f32>, cpu: vec3<f32>) {
     if (tone.cam.w > 0.5 && any(abs(gpu - cpu) > vec3<f32>(2e-3) + abs(cpu) * 2e-3)) {
         (*o).color = vec4<f32>(1.0, 0.0, 1.0, 1.0);
@@ -2673,7 +2673,7 @@ impl WorldGuiPass {
         }
         let levels = 32 - size.width.max(size.height).max(1).leading_zeros();
         let _scope = rustudio_core::bench::scope(if reuse.is_some() { "gui_mip_update" } else { "gui_mip_new" });
-        if reuse.is_none() && std::env::var_os("STUDIO 808_ATLAS_TRACE").is_some() {
+        if reuse.is_none() && std::env::var_os("RUSTUDIO_ATLAS_TRACE").is_some() {
             eprintln!("[mips] new {}x{} ({} levels) for {:?}", size.width, size.height, levels, revision);
         }
         let mipped = if let Some((copy, _)) = &reuse {

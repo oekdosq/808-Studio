@@ -32,7 +32,7 @@ pub fn tee_log(text: &str) {
     use std::io::Write;
     static TEE: OnceLock<Option<Mutex<std::io::BufWriter<std::fs::File>>>> = OnceLock::new();
     let tee = TEE.get_or_init(|| {
-        let path = std::env::var_os("STUDIO 808_LOG_TEE")?;
+        let path = std::env::var_os("RUSTUDIO_LOG_TEE")?;
         let f = std::fs::OpenOptions::new().create(true).append(true).open(path).ok()?;
         Some(Mutex::new(std::io::BufWriter::new(f)))
     });

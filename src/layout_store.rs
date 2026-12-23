@@ -231,18 +231,18 @@ impl Harness {
             && self.ui_shots.is_none()
             && self.run.input.actions.is_empty()
             && self.run.shots.is_empty()
-            && std::env::var_os("STUDIO 808_NO_LAYOUT").is_none()
+            && std::env::var_os("RUSTUDIO_NO_LAYOUT").is_none()
     }
 }
 
 /// Whether this run keeps its layout (see the module doc).
 pub fn enabled(h: &Harness) -> bool {
     // RUSTUDIO_LAYOUT=1 forces it (checking a saved layout with --screenshot).
-    if std::env::var_os("STUDIO 808_LAYOUT").is_some() {
+    if std::env::var_os("RUSTUDIO_LAYOUT").is_some() {
         return true;
     }
     let window_arg = std::env::args().any(|a| a == "--window");
-    h.plain() && !window_arg && std::env::var_os("STUDIO 808_NO_LAYOUT").is_none()
+    h.plain() && !window_arg && std::env::var_os("RUSTUDIO_NO_LAYOUT").is_none()
 }
 
 pub fn load() -> Option<Layout> {

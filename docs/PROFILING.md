@@ -12,19 +12,19 @@ rustudio PLACE.rbxl --play --no-ui --headless --profile-capture out.rsprof --sec
 rustudio-player PLACE.rbxl --headless --profile-capture out.rsprof --seconds 8
 ```
 
-- Recording starts after the `--bench` warm-up (3 s, `STUDIO 808_BENCH_WARMUP`),
+- Recording starts after the `--bench` warm-up (3 s, `RUSTUDIO_BENCH_WARMUP`),
   from Play's start with `--play`, and lasts `--seconds` (default 10).
   `--fixed-dt 1/60` makes the window cover the same simulated frames on any
   machine.
 - `.rsprof` is the native format (gzip JSON). Any other name writes Chrome
   trace JSON (Perfetto, chrome://tracing). Both read back everywhere.
-- `--instr` (or `STUDIO 808_BENCH_INSTR=1` / `STUDIO 808_PROFILE_INSTR=1`): every
+- `--instr` (or `RUSTUDIO_BENCH_INSTR=1` / `RUSTUDIO_PROFILE_INSTR=1`): every
   scope also counts the thread's retired instructions. On a loaded,
   shared machine instruction counts barely move while times swing by 15 %
   or more, so use them for before/after work. Linux counts instructions;
   Windows counts CPU cycles (`capture.instr_unit`): never compare
   the two.
-- `STUDIO 808_PROFILE_NO_GPU=1`: no GPU timestamp queries.
+- `RUSTUDIO_PROFILE_NO_GPU=1`: no GPU timestamp queries.
 
 ## Report
 
@@ -89,7 +89,7 @@ chain (`finish_frame`, after the world GUIs and effects) in one submit.
 egui's paint and the next frame's first upload join it first, so no frame
 of latency is added. Bench sections: `render_thread_perform` (the thread's
 time, a call a job) and `render_thread_wait` (the main thread waiting for
-it, category Wait). `STUDIO 808_RENDER_THREAD=0` performs on the main thread.
+it, category Wait). `RUSTUDIO_RENDER_THREAD=0` performs on the main thread.
 
 ## Categories
 

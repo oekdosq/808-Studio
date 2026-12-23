@@ -40,7 +40,7 @@ sections were dead).
   `roblox-cookie.imported` holds the one-way key of the value already
   imported). **Sign out** removes the keyring copy and stops the file from
   being imported again until **Try again**.
-- `STUDIO 808_COOKIE_FILE=<path>` names another cookie file for one run. That
+- `RUSTUDIO_COOKIE_FILE=<path>` names another cookie file for one run. That
   run signs in as the file's account and nothing else: the file is never
   imported into the keyring or marked imported, and a missing or empty file
   is an error rather than a fall-back to the keyring's account.

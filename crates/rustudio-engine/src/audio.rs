@@ -914,9 +914,9 @@ impl Default for Audio {
 impl Audio {
     /// Never blocks or panics: the device is opened on the first `play()`.
     pub fn new() -> Audio {
-        let off = std::env::var_os("STUDIO 808_NO_AUDIO").is_some_and(|v| !v.is_empty() && v != "0");
+        let off = std::env::var_os("RUSTUDIO_NO_AUDIO").is_some_and(|v| !v.is_empty() && v != "0");
         let mut a = Audio::silent();
-        if let Some(path) = std::env::var_os("STUDIO 808_AUDIO_CAPTURE") {
+        if let Some(path) = std::env::var_os("RUSTUDIO_AUDIO_CAPTURE") {
             let (m, source) = rodio::mixer::mixer(
                 ChannelCount::new(2).unwrap(),
                 SampleRate::new(dsp::RATE).unwrap(),
@@ -1326,7 +1326,7 @@ impl Audio {
     /// Configure buses root-first, then the sound; shared buses process the sum once.
     pub fn configure(&mut self, key: u64, groups: Vec<(u64, Settings)>, settings: Settings) {
         if !self.routes.contains_key(&key) {
-            if let Some(path) = std::env::var_os("STUDIO 808_AUDIO_RMS") {
+            if let Some(path) = std::env::var_os("RUSTUDIO_AUDIO_RMS") {
                 use std::io::Write;
                 if let Ok(mut f) = std::fs::OpenOptions::new()
                     .create(true)
@@ -1693,7 +1693,7 @@ pub(crate) mod tests {
 
     #[test]
     fn audio_env_disables_output() {
-        std::env::set_var("STUDIO 808_NO_AUDIO", "1");
+        std::env::set_var("RUSTUDIO_NO_AUDIO", "1");
         let a = Audio::new();
         assert!(!a.available());
         assert!(!Audio::silent().available());
@@ -2283,8 +2283,8 @@ const GRAPH_LATENCY_MAX: f64 = 0.25;
 fn graph_device() -> Option<&'static Arc<GraphDevice>> {
     static DEV: OnceLock<Option<Arc<GraphDevice>>> = OnceLock::new();
     DEV.get_or_init(|| {
-        let capture = std::env::var_os("STUDIO 808_GRAPH_CAPTURE").filter(|v| !v.is_empty());
-        let off = std::env::var_os("STUDIO 808_NO_AUDIO").is_some_and(|v| !v.is_empty() && v != "0");
+        let capture = std::env::var_os("RUSTUDIO_GRAPH_CAPTURE").filter(|v| !v.is_empty());
+        let off = std::env::var_os("RUSTUDIO_NO_AUDIO").is_some_and(|v| !v.is_empty() && v != "0");
         // Unit tests never open the speakers.
         if (off || cfg!(test)) && capture.is_none() {
             return None;
@@ -2347,7 +2347,7 @@ pub fn graph_demand() -> Option<(usize, usize)> {
     let queued = dev.q.lock().ok()?.len() / 2;
     let starved = dev.starved.swap(0, Ordering::Relaxed) as usize / 2;
     let fill = graph_fill(queued, starved, dev.fed.load(Ordering::Relaxed), frame, peak);
-    if fill.0 > 0 && std::env::var_os("STUDIO 808_GRAPH_CAPTURE").is_some() {
+    if fill.0 > 0 && std::env::var_os("RUSTUDIO_GRAPH_CAPTURE").is_some() {
         // Parity captures: say where a gap comes from (a game-thread stall).
         eprintln!(
             "graph audio: the game stalled {:.0} ms; {:.1} ms the device played as silence were dropped",

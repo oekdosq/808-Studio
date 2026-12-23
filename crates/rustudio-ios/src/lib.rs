@@ -15,11 +15,11 @@ static ALLOC: rustudio_core::profiler::alloc::CountingAlloc =
 #[no_mangle]
 pub extern "C" fn rustudio_ios_main() -> c_int {
     rustudio_core::profiler::alloc::CountingAlloc::mark_installed();
-    rustudio_core::profiler::set_build(option_env!("STUDIO 808_GIT_SHA").unwrap_or(""));
+    rustudio_core::profiler::set_build(option_env!("RUSTUDIO_GIT_SHA").unwrap_or(""));
     rustudio_core::diagnostics::init();
     rustudio_core::android_telemetry::init(
         env!("CARGO_PKG_VERSION"),
-        option_env!("STUDIO 808_GIT_SHA").or(option_env!("STUDIO 808_GIT")),
+        option_env!("RUSTUDIO_GIT_SHA").or(option_env!("RUSTUDIO_GIT")),
     );
     rustudio_core::thermal::init();
     log::info!(

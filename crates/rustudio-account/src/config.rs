@@ -42,7 +42,7 @@ pub struct AccountConfig {
 impl AccountConfig {
     #[cfg(not(target_arch = "wasm32"))]
     pub fn path() -> PathBuf {
-        if let Ok(p) = std::env::var("STUDIO 808_ACCOUNT_CONFIG") {
+        if let Ok(p) = std::env::var("RUSTUDIO_ACCOUNT_CONFIG") {
             return PathBuf::from(p);
         }
         dirs::config_dir()

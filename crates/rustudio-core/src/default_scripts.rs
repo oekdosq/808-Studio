@@ -73,7 +73,7 @@ pub fn studio_dirs() -> Vec<PathBuf> {
         return vec![PathBuf::from(VFS_STUDIO_ROOT)];
     }
     let has = |p: &Path| p.join("ExtraContent/scripts/PlayerScripts").is_dir();
-    if let Ok(p) = std::env::var("STUDIO 808_STUDIO_DIR") {
+    if let Ok(p) = std::env::var("RUSTUDIO_STUDIO_DIR") {
         let p = PathBuf::from(p);
         return has(&p).then_some(p).into_iter().collect();
     }

@@ -328,7 +328,7 @@ radius = 3
         #[cfg(target_os = "linux")]
         {
             assert_eq!(native_frame(), !crate::hypr::active());
-            if std::env::var_os("STUDIO 808_NATIVE_TITLEBAR").is_none() {
+            if std::env::var_os("RUSTUDIO_NATIVE_TITLEBAR").is_none() {
                 assert_eq!(crate::window_chrome::enabled(), crate::hypr::active());
             }
         }

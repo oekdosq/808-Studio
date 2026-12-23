@@ -36,7 +36,7 @@ pub(super) mod stall_trace {
     }
 
     static TRACE: LazyLock<Option<Mutex<Writer>>> = LazyLock::new(|| {
-        let path = std::env::var("STUDIO 808_STALL_TRACE").ok()?;
+        let path = std::env::var("RUSTUDIO_STALL_TRACE").ok()?;
         let path = path.trim();
         if path.is_empty() {
             return None;
@@ -2959,7 +2959,7 @@ impl Game {
     /// thread. A `--fixed-dt` replay steps directly unless it is set to 1:
     /// the worker's GUI boxes reach scripts a step later than direct ones.
     pub fn use_gameplay_worker(&self) -> bool {
-        match std::env::var("STUDIO 808_PLAY_WORKER").as_deref() {
+        match std::env::var("RUSTUDIO_PLAY_WORKER").as_deref() {
             Ok("0") => false,
             Ok("1") => true,
             // Enabled on Desktop and Android (COW PropMap sharing, stripped
@@ -3210,7 +3210,7 @@ impl Game {
             multi_clients,
             fixed_dt,
             cfg!(any(target_os = "ios", target_os = "android")),
-            std::env::var_os("STUDIO 808_PARALLEL_PLAY").as_deref(),
+            std::env::var_os("RUSTUDIO_PARALLEL_PLAY").as_deref(),
         );
         let local_showing = if multi_window {
             Side::Server

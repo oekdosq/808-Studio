@@ -233,7 +233,7 @@ async function main() {
     assert.equal(stopped.body.result.isError, false, JSON.stringify(stopped.body));
     console.log("[e2e] set_source + get_source + play + run_luau (server) + stop OK");
 
-    console.log("[e2e] ALL STUDIO 808 WEB MCP CHECKS PASSED!");
+    console.log("[e2e] ALL RUSTUDIO WEB MCP CHECKS PASSED!");
   } finally {
     cleanup();
   }

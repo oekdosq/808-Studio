@@ -1077,7 +1077,7 @@ impl PostFx {
             .iter()
             .map(|t| t.create_view(&Default::default()))
             .collect();
-        let bloom_bright_capture = std::env::var_os("STUDIO 808_DUMP_HDR").map(|_| {
+        let bloom_bright_capture = std::env::var_os("RUSTUDIO_DUMP_HDR").map(|_| {
             device.create_texture(&wgpu::TextureDescriptor {
                 label: Some("postfx bloom bright capture"),
                 size: wgpu::Extent3d {

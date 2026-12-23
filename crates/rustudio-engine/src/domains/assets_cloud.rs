@@ -580,7 +580,7 @@ local M = __rs_lua_methods
 -- Roblox's PreloadAsync yields until each asset was fetched or timed out
 -- (Enum.AssetFetchStatus.TimedOut; the callback gets that status). Here a
 -- call waits assets::preload_deadline seconds at most (20;
--- STUDIO 808_PRELOAD_DEADLINE): a place that preloads its 2000 animations
+-- RUSTUDIO_PRELOAD_DEADLINE): a place that preloads its 2000 animations
 -- and sounds from one server script, and starts its game after, would
 -- otherwise sit for minutes on a slow link. The downloads go on in the
 -- background (GetAssetFetchStatus moves to Success as each arrives, the
@@ -725,7 +725,7 @@ print('package-link-ok')
         let _one_at_a_time = PRELOADS.lock().unwrap_or_else(|e| e.into_inner());
         // (the deadline is read when the call starts; other tests' preloads
         // of generated content finish before any deadline)
-        std::env::set_var("STUDIO 808_PRELOAD_DEADLINE", "0.2");
+        std::env::set_var("RUSTUDIO_PRELOAD_DEADLINE", "0.2");
         let asset = AssetRef { id: 7_000_000_042, version: None };
         let hold = hold_download(asset);
         let mut d = Document::new_place();
@@ -756,7 +756,7 @@ print('preload-timed-out')
             rt.step(1. / 60.);
             std::thread::sleep(std::time::Duration::from_millis(5));
         }
-        std::env::remove_var("STUDIO 808_PRELOAD_DEADLINE");
+        std::env::remove_var("RUSTUDIO_PRELOAD_DEADLINE");
         // The link delivers: the status moves on.
         hold.release(Ok(vec![0; 16]));
         while !seen(&rt, "preload-arrived-later") && t0.elapsed() < std::time::Duration::from_secs(20) {

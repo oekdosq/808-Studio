@@ -58,7 +58,7 @@ const CONTENT_REVISION: &str = "legacy-textures-1";
 
 /// Where the downloaded content lives.
 pub fn install_dir() -> PathBuf {
-    if let Ok(p) = std::env::var("STUDIO 808_STUDIO_DOWNLOAD_DIR") {
+    if let Ok(p) = std::env::var("RUSTUDIO_STUDIO_DOWNLOAD_DIR") {
         if !p.is_empty() {
             return PathBuf::from(p);
         }
@@ -120,7 +120,7 @@ const BG_INSTALL_RETRY_COOLDOWN: std::time::Duration = std::time::Duration::from
 #[cfg(not(target_arch = "wasm32"))]
 pub fn spawn_background_install_if_missing() {
     fetch_classic_oof_once();
-    if std::env::var_os("STUDIO 808_NO_STUDIO_FETCH").is_some() {
+    if std::env::var_os("RUSTUDIO_NO_STUDIO_FETCH").is_some() {
         return;
     }
     if let Some(root) = crate::default_scripts::studio_dir() {

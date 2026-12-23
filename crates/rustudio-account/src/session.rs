@@ -96,7 +96,7 @@ impl Cookie {
 
 /// `~/.config/rustudio/roblox-cookie`.
 pub fn cookie_file() -> PathBuf {
-    if let Ok(p) = std::env::var("STUDIO 808_COOKIE_FILE") {
+    if let Ok(p) = std::env::var("RUSTUDIO_COOKIE_FILE") {
         return PathBuf::from(p);
     }
     #[cfg(target_os = "ios")]
@@ -125,7 +125,7 @@ pub enum CookieSource {
 }
 
 fn keyring_disabled() -> bool {
-    std::env::var_os("STUDIO 808_NO_KEYRING").is_some()
+    std::env::var_os("RUSTUDIO_NO_KEYRING").is_some()
 }
 
 /// Sessions older builds stored with `secret-tool` (attributes `service
@@ -290,7 +290,7 @@ fn secret_lookup(user: &str, legacy_attrs: &[&str]) -> Option<Cookie> {
 
 fn secret_store_with_source(user: &str, c: &Cookie) -> Result<CookieSource> {
     if keyring_disabled() {
-        return Err(Error::new("keyring disabled (STUDIO 808_NO_KEYRING)"));
+        return Err(Error::new("keyring disabled (RUSTUDIO_NO_KEYRING)"));
     }
     crate::store::save(user, c.0.as_bytes())
         .map(backend_source)
@@ -402,7 +402,7 @@ fn mark_seen(file: &Path, c: &Cookie) {
 /// Marks whatever the cookie file holds now as already imported (before a
 /// switch, so the file doesn't switch back).
 pub fn mark_file_seen() {
-    if std::env::var_os("STUDIO 808_COOKIE_FILE").is_some() {
+    if std::env::var_os("RUSTUDIO_COOKIE_FILE").is_some() {
         return;
     }
     if let Ok(Some(f)) = file_cookie() {
@@ -455,7 +455,7 @@ fn read_cookie_file(path: &Path) -> Result<Option<Cookie>> {
 /// with the same file lost to whatever the keyring held (the file was seen),
 /// and silently signed in as the keyring's account instead.
 pub fn load_cookie(allow_file: bool) -> Result<Option<(Cookie, CookieSource)>> {
-    if let Some(uid) = std::env::var("STUDIO 808_ACCOUNT_ID")
+    if let Some(uid) = std::env::var("RUSTUDIO_ACCOUNT_ID")
         .ok()
         .and_then(|s| s.trim().parse::<u64>().ok())
     {
@@ -463,7 +463,7 @@ pub fn load_cookie(allow_file: bool) -> Result<Option<(Cookie, CookieSource)>> {
             return Ok(Some(found));
         }
     }
-    load_cookie_from(allow_file, &cookie_file(), std::env::var_os("STUDIO 808_COOKIE_FILE").is_some())
+    load_cookie_from(allow_file, &cookie_file(), std::env::var_os("RUSTUDIO_COOKIE_FILE").is_some())
 }
 
 /// `load_cookie` with the cookie file at `file`, `explicit` when the run
@@ -539,10 +539,10 @@ pub(crate) fn unix_now_secs() -> u64 {
 }
 
 pub fn cache_path() -> PathBuf {
-    if let Ok(p) = std::env::var("STUDIO 808_SESSION_CACHE") {
+    if let Ok(p) = std::env::var("RUSTUDIO_SESSION_CACHE") {
         return PathBuf::from(p);
     }
-    let base = std::env::var("STUDIO 808_CACHE_DIR")
+    let base = std::env::var("RUSTUDIO_CACHE_DIR")
         .ok()
         .filter(|s| !s.is_empty())
         .map(PathBuf::from)
@@ -784,7 +784,7 @@ fn persist_rotation(new: &Cookie, old: &Cookie, user_id: u64) {
     if !saved_active {
         return;
     }
-    if std::env::var_os("STUDIO 808_COOKIE_FILE").is_none() {
+    if std::env::var_os("RUSTUDIO_COOKIE_FILE").is_none() {
         if let Ok(Some(f)) = file_cookie() {
             if f.0 == old.0 {
                 mark_seen(&cookie_file(), &f);
@@ -1923,7 +1923,7 @@ mod live_assets {
         };
         let s = Session::validate(c).expect("session");
         let _ = std::fs::create_dir_all("/tmp/rs-auth");
-        for id in std::env::var("STUDIO 808_FETCH")
+        for id in std::env::var("RUSTUDIO_FETCH")
             .unwrap_or_default()
             .split(',')
             .filter_map(|x| x.parse::<u64>().ok())

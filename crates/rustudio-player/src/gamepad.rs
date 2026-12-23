@@ -112,7 +112,7 @@ impl Gamepads {
     pub fn new() -> Self {
         // (unit tests read no host pads: each Gilrs starts a hotplug thread
         // that outlives it, one per test session — 374 seen in one run)
-        let host = if cfg!(test) || std::env::var_os("STUDIO 808_NO_HOST_GAMEPADS").is_some() {
+        let host = if cfg!(test) || std::env::var_os("RUSTUDIO_NO_HOST_GAMEPADS").is_some() {
             None
         } else {
             Gilrs::new().ok()

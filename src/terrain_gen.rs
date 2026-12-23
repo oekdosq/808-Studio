@@ -1231,7 +1231,7 @@ mod tests {
     #[test]
     #[ignore]
     fn dump_columns() {
-        let Ok(path) = std::env::var("STUDIO 808_TERRAIN_DUMP") else { return };
+        let Ok(path) = std::env::var("RUSTUDIO_TERRAIN_DUMP") else { return };
         let o = Options { biomes: Biome::ALL.to_vec(), ..opts() };
         let (lo, size) = ([-128, -32, -128], [256, 64, 256]);
         let t = rustudio_core::time::Instant::now();
@@ -1263,7 +1263,7 @@ mod tests {
     #[test]
     #[ignore]
     fn write_generated_place() {
-        let Ok(path) = std::env::var("STUDIO 808_TERRAIN_PLACE") else { return };
+        let Ok(path) = std::env::var("RUSTUDIO_TERRAIN_PLACE") else { return };
         let mut doc = rustudio_core::doc::Document::new_place();
         let ws = doc.workspace().expect("workspace");
         for name in ["Baseplate", "SpawnLocation"] {

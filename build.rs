@@ -180,7 +180,7 @@ fn engine_tables() {
     std::fs::write(out, code).unwrap();
 }
 
-/// STUDIO 808_GIT_SHA: the commit being built (profiler captures carry it so
+/// RUSTUDIO_GIT_SHA: the commit being built (profiler captures carry it so
 /// a capture says which build made it). Rebuilt when HEAD moves, not on
 /// every edit; no git (a source archive): unset.
 fn git_sha() {

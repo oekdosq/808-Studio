@@ -134,9 +134,9 @@ struct Harness {
 fn harness() -> &'static Harness {
     static H: std::sync::OnceLock<Harness> = std::sync::OnceLock::new();
     H.get_or_init(|| {
-        let mut skip: Vec<u64> = std::env::var("STUDIO 808_SOLVER_SKIP").unwrap_or_default().split(',').filter_map(|x| x.trim().parse().ok()).collect();
+        let mut skip: Vec<u64> = std::env::var("RUSTUDIO_SOLVER_SKIP").unwrap_or_default().split(',').filter_map(|x| x.trim().parse().ok()).collect();
         skip.sort_unstable();
-        let phase = std::env::var("STUDIO 808_SOLVER_PHASE").ok().and_then(|x| x.parse().ok()).unwrap_or(0);
+        let phase = std::env::var("RUSTUDIO_SOLVER_PHASE").ok().and_then(|x| x.parse().ok()).unwrap_or(0);
         Harness { skip, phase }
     })
 }
@@ -147,7 +147,7 @@ fn harness() -> &'static Harness {
 fn state_hash(s: &StudioSolver) {
     static H: std::sync::OnceLock<Option<(u64, u64)>> = std::sync::OnceLock::new();
     let Some((at, to)) = *H.get_or_init(|| {
-        std::env::var("STUDIO 808_SOLVER_HASH").ok().map(|v| match v.split_once('-') {
+        std::env::var("RUSTUDIO_SOLVER_HASH").ok().map(|v| match v.split_once('-') {
             Some((a, b)) => (a.parse().unwrap_or(u64::MAX), b.parse().unwrap_or(0)),
             None => {
                 let a = v.parse().unwrap_or(u64::MAX);
@@ -188,7 +188,7 @@ fn state_hash(s: &StudioSolver) {
 /// and external force / torque>` line: the tick's inputs, so a run-to-run split can be told
 /// from the inputs (a collider an Animator moved, a Humanoid's force) or from the step.
 fn input_hash(s: &StudioSolver, world: &rp::PhysicsWorld) {
-    if std::env::var_os("STUDIO 808_SOLVER_HASH").is_none() {
+    if std::env::var_os("RUSTUDIO_SOLVER_HASH").is_none() {
         return;
     }
     use std::hash::{Hash, Hasher};
@@ -196,7 +196,7 @@ fn input_hash(s: &StudioSolver, world: &rp::PhysicsWorld) {
     let mut n = 0usize;
     let list = {
         static R: std::sync::OnceLock<(u64, u64)> = std::sync::OnceLock::new();
-        let (a, b) = *R.get_or_init(|| match std::env::var("STUDIO 808_SOLVER_HASH").ok().as_deref().and_then(|v| v.split_once('-')) {
+        let (a, b) = *R.get_or_init(|| match std::env::var("RUSTUDIO_SOLVER_HASH").ok().as_deref().and_then(|v| v.split_once('-')) {
             Some((a, b)) => (a.parse().unwrap_or(u64::MAX), b.parse().unwrap_or(0)),
             None => (u64::MAX, 0),
         });
@@ -235,7 +235,7 @@ fn input_hash(s: &StudioSolver, world: &rp::PhysicsWorld) {
 /// to float noise without).
 fn recycle() -> bool {
     static R: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *R.get_or_init(|| std::env::var("STUDIO 808_SOLVER_RECYCLE").is_ok_and(|v| v == "1"))
+    *R.get_or_init(|| std::env::var("RUSTUDIO_SOLVER_RECYCLE").is_ok_and(|v| v == "1"))
 }
 
 /// rapier's hooks plus `external_contacts`: a pair of part shapes narrow.rs knows (blocks,
@@ -251,7 +251,7 @@ struct ExternalHooks<'a> {
 
 fn parry_manifolds() -> bool {
     static P: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *P.get_or_init(|| std::env::var("STUDIO 808_SOLVER_PARRY_MANIFOLDS").is_ok_and(|v| v == "1"))
+    *P.get_or_init(|| std::env::var("RUSTUDIO_SOLVER_PARRY_MANIFOLDS").is_ok_and(|v| v == "1"))
 }
 
 impl rp::PhysicsHooks for ExternalHooks<'_> {
@@ -325,18 +325,18 @@ impl StudioSolver {
         let ext_hooks = ExternalHooks { inner: hooks, class: &self.shape_class };
         input_hash(self, world);
         static COLLISION_STATS: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-        let collision_stats = *COLLISION_STATS.get_or_init(|| std::env::var_os("STUDIO 808_SOLVER_COLLISION_STATS").is_some());
+        let collision_stats = *COLLISION_STATS.get_or_init(|| std::env::var_os("RUSTUDIO_SOLVER_COLLISION_STATS").is_some());
         world.collision_pipeline.measure_stages = collision_stats;
         // A body between its solve ticks (level 2 / 4) is not moved (STEP §1.5), and a
         // pair of two unmoved colliders refreshes to the manifold it already holds:
         // keep it, and ContactStore reuses its rows. RUSTUDIO_SOLVER_REFRESH_ALL=1
         // recomputes every pair every tick.
         static REFRESH_ALL: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-        world.narrow_phase.skip_unmoved_pairs = !*REFRESH_ALL.get_or_init(|| std::env::var_os("STUDIO 808_SOLVER_REFRESH_ALL").is_some());
+        world.narrow_phase.skip_unmoved_pairs = !*REFRESH_ALL.get_or_init(|| std::env::var_os("RUSTUDIO_SOLVER_REFRESH_ALL").is_some());
         // RUSTUDIO_SOLVER_NO_CYLINDER_AXES=1: every contact-free cylinder pair goes to
         // Parry's manifold query, without the separating-axis test first.
         static CYLINDER_AXES: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-        world.narrow_phase.cylinder_separation_test = !*CYLINDER_AXES.get_or_init(|| std::env::var_os("STUDIO 808_SOLVER_NO_CYLINDER_AXES").is_some());
+        world.narrow_phase.cylinder_separation_test = !*CYLINDER_AXES.get_or_init(|| std::env::var_os("RUSTUDIO_SOLVER_NO_CYLINDER_AXES").is_some());
         let ((), c0) = rustudio_core::bench::measure(|| world.detect_collisions(&ext_hooks, events));
         if collision_stats {
             for (name, ms) in ["sv_broad_wall", "sv_narrow_wall", "sv_sensor_wall"].into_iter().zip(world.collision_pipeline.stage_times_ms()) {
@@ -433,7 +433,7 @@ impl StudioSolver {
 
     fn touch_events(&mut self, world: &rp::PhysicsWorld, events: &dyn rp::EventHandler) {
         static DBG: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-        let dbg = *DBG.get_or_init(|| std::env::var_os("STUDIO 808_SOLVER_TOUCH_DEBUG").is_some());
+        let dbg = *DBG.get_or_init(|| std::env::var_os("RUSTUDIO_SOLVER_TOUCH_DEBUG").is_some());
         for (c1, c2, started) in self.contacts.events.drain(..) {
             if dbg {
                 eprintln!("TOUCH call {} {:?} {:?} {}", self.calls, c1.into_raw_parts(), c2.into_raw_parts(), started);
@@ -852,7 +852,7 @@ impl StudioSolver {
             return 0;
         }
         static RATE_STATS: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-        if *RATE_STATS.get_or_init(|| std::env::var_os("STUDIO 808_SOLVER_RATE_STATS").is_some()) {
+        if *RATE_STATS.get_or_init(|| std::env::var_os("RUSTUDIO_SOLVER_RATE_STATS").is_some()) {
             let mut solved = [0; 4];
             for &i in &self.due {
                 let i = i as usize;
@@ -1141,18 +1141,18 @@ impl Worker {
 /// the solve's position lane after warm start, sweeps and the LDL correction (dual.rs).
 fn spin_debug() -> bool {
     static S: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *S.get_or_init(|| std::env::var_os("STUDIO 808_SOLVER_SPIN_DEBUG").is_some())
+    *S.get_or_init(|| std::env::var_os("RUSTUDIO_SOLVER_SPIN_DEBUG").is_some())
 }
 
 pub fn pose_trace() -> bool {
     static T: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *T.get_or_init(|| std::env::var_os("STUDIO 808_SOLVER_POSE_TRACE").is_some())
+    *T.get_or_init(|| std::env::var_os("RUSTUDIO_SOLVER_POSE_TRACE").is_some())
 }
 
 /// RUSTUDIO_SOLVER_ROW_TRACE=1 (diagnostic): every committed row of the batch (dual.rs).
 pub fn row_trace() -> bool {
     static T: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *T.get_or_init(|| std::env::var_os("STUDIO 808_SOLVER_ROW_TRACE").is_some())
+    *T.get_or_init(|| std::env::var_os("RUSTUDIO_SOLVER_ROW_TRACE").is_some())
 }
 
 /// Diagnostics (lane STACK): the harness call number of the running step.
@@ -1163,7 +1163,7 @@ pub static DIAG_CALL: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU6
 fn diag_cfg(cfg: &mut LevelCfg, h: f32, gravity: Vec3) {
     static D: std::sync::OnceLock<Option<(u64, String)>> = std::sync::OnceLock::new();
     let Some((t, what)) = D.get_or_init(|| {
-        let v = std::env::var("STUDIO 808_SOLVER_DIAG").ok()?;
+        let v = std::env::var("RUSTUDIO_SOLVER_DIAG").ok()?;
         let (t, w) = v.split_once(':')?;
         Some((t.parse().ok()?, w.to_string()))
     }) else {
@@ -1689,13 +1689,13 @@ fn arbiter(p: &mut super::body::Persist, slot0: u8, phase: u8, sc: &Config) -> O
 /// RUSTUDIO_SOLVER_ARB_DEBUG=1: every arbitration printed (ARB lines).
 fn arb_debug() -> bool {
     static D: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *D.get_or_init(|| std::env::var_os("STUDIO 808_SOLVER_ARB_DEBUG").is_some())
+    *D.get_or_init(|| std::env::var_os("RUSTUDIO_SOLVER_ARB_DEBUG").is_some())
 }
 
 /// Margin of the slot-0 box around the body's bounding box (RUSTUDIO_SOLVER_BOX_MARGIN).
 fn box_margin() -> f32 {
     static M: std::sync::OnceLock<f32> = std::sync::OnceLock::new();
-    *M.get_or_init(|| std::env::var("STUDIO 808_SOLVER_BOX_MARGIN").ok().and_then(|x| x.parse().ok()).unwrap_or(0.3))
+    *M.get_or_init(|| std::env::var("RUSTUDIO_SOLVER_BOX_MARGIN").ok().and_then(|x| x.parse().ok()).unwrap_or(0.3))
 }
 
 /// The slot-0 box of every body of a due island (STEP §3.4 [L3]: body..).

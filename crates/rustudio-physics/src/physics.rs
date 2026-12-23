@@ -863,7 +863,7 @@ fn rounded_cylinders() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *ON.get_or_init(|| {
         crate::solver::kind() != crate::solver::SolverKind::Rapier
-            && std::env::var("STUDIO 808_SOLVER_ROUND_CYLINDERS").as_deref() != Ok("0")
+            && std::env::var("RUSTUDIO_SOLVER_ROUND_CYLINDERS").as_deref() != Ok("0")
     })
 }
 
@@ -2150,21 +2150,21 @@ fn controller_assemblies<'a>(
 /// RUSTUDIO_PHYSICS_HURRY=0: a publication waits for the whole world's batch (A/B).
 pub fn hurry_enabled() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var("STUDIO 808_PHYSICS_HURRY").as_deref() != Ok("0"))
+    *ON.get_or_init(|| std::env::var("RUSTUDIO_PHYSICS_HURRY").as_deref() != Ok("0"))
 }
 
 /// RUSTUDIO_PHYSICS_CATCHUP=0: a hurried frame's environment ticks are lost, as a
 /// throttled frame's are, instead of owed (A/B).
 fn catch_up_enabled() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var("STUDIO 808_PHYSICS_CATCHUP").as_deref() != Ok("0"))
+    *ON.get_or_init(|| std::env::var("RUSTUDIO_PHYSICS_CATCHUP").as_deref() != Ok("0"))
 }
 
 /// RUSTUDIO_PHYSICS_HURRY_MIN_MS: the least saving a hurry must promise
 /// (`PhysicsJob::should_hurry`).
 fn hurry_min_ms() -> f32 {
     static M: std::sync::OnceLock<f32> = std::sync::OnceLock::new();
-    *M.get_or_init(|| std::env::var("STUDIO 808_PHYSICS_HURRY_MIN_MS").ok().and_then(|v| v.parse().ok()).unwrap_or(2.0))
+    *M.get_or_init(|| std::env::var("RUSTUDIO_PHYSICS_HURRY_MIN_MS").ok().and_then(|v| v.parse().ok()).unwrap_or(2.0))
 }
 
 fn ema(avg: &mut f32, ms: f32) {
@@ -2178,7 +2178,7 @@ fn find_path(doc: &Document, from: Ref, path: &str) -> Option<Ref> {
 
 fn tick_dump_on() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_TICK_DUMP").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_TICK_DUMP").is_some())
 }
 
 /// The world step: Studio's 1/240 s. (hz, iterations, max steps a frame)
@@ -2186,7 +2186,7 @@ fn tick_dump_on() -> bool {
 /// environment per character per step).
 pub fn hum_debug() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_HUM_DEBUG").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_HUM_DEBUG").is_some())
 }
 
 pub fn step_rate() -> (f32, usize, usize) {
@@ -2367,7 +2367,7 @@ impl Physics {
             hums: Default::default(),
             link: Default::default(),
             studio: (crate::solver::kind() != crate::solver::SolverKind::Rapier).then(|| Box::new(crate::solver::StudioSolver::new(crate::solver::kind()))),
-            census: std::env::var_os("STUDIO 808_SOLVER_STATS").is_some().then(Default::default),
+            census: std::env::var_os("RUSTUDIO_SOLVER_STATS").is_some().then(Default::default),
             throttle: Default::default(),
             realtime: false,
             fixed_step: false,
@@ -2731,7 +2731,7 @@ impl Physics {
             link: Default::default(),
             studio: (crate::solver::kind() != crate::solver::SolverKind::Rapier)
                 .then(|| Box::new(crate::solver::StudioSolver::new(crate::solver::kind()))),
-            census: std::env::var_os("STUDIO 808_SOLVER_STATS").is_some().then(Default::default),
+            census: std::env::var_os("RUSTUDIO_SOLVER_STATS").is_some().then(Default::default),
             throttle: Default::default(),
             realtime: false,
             fixed_step: false,
@@ -6395,13 +6395,13 @@ impl Physics {
             if doc.find_named(lab, "Tick0").is_none() {
                 return;
             }
-            let names: Vec<String> = std::env::var("STUDIO 808_TICK_TRACK").unwrap_or_default().split(',').filter(|n| !n.is_empty()).map(String::from).collect();
+            let names: Vec<String> = std::env::var("RUSTUDIO_TICK_TRACK").unwrap_or_default().split(',').filter(|n| !n.is_empty()).map(String::from).collect();
             let moving = names.iter().filter_map(|n| find_path(doc, lab, n)).any(|r| self.part_motion(r).is_some());
-            let Ok(f) = std::fs::File::create(std::env::var("STUDIO 808_TICK_DUMP").unwrap_or_default()) else { return };
+            let Ok(f) = std::fs::File::create(std::env::var("RUSTUDIO_TICK_DUMP").unwrap_or_default()) else { return };
             if !moving {
                 return;
             }
-            let o: Vec<f64> = std::env::var("STUDIO 808_TICK_ORIGIN").unwrap_or_else(|_| "3000,500,3000".into()).split(',').filter_map(|x| x.parse().ok()).collect();
+            let o: Vec<f64> = std::env::var("RUSTUDIO_TICK_ORIGIN").unwrap_or_else(|_| "3000,500,3000".into()).split(',').filter_map(|x| x.parse().ok()).collect();
             let mut out = std::io::BufWriter::new(f);
             writeln!(out, "# engine rustudio-play solver {} start step {}", crate::solver::kind().name(), self.steps).ok();
             *g = Some(Dump { out, owner: me, start: self.steps, names, origin: [o[0], o[1], o[2]] });
@@ -6794,7 +6794,7 @@ impl Physics {
         #[cfg(not(target_arch = "wasm32"))]
         {
         static PIPELINE: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-        let enabled = *PIPELINE.get_or_init(|| std::env::var("STUDIO 808_PHYSICS_PIPELINE").as_deref() != Ok("0"));
+        let enabled = *PIPELINE.get_or_init(|| std::env::var("RUSTUDIO_PHYSICS_PIPELINE").as_deref() != Ok("0"));
         if !enabled || self.studio.is_none() || !self.hums.foreign.is_empty() || tick_dump_on() {
             return Err(self);
         }
@@ -6879,7 +6879,7 @@ impl Physics {
         // Harness: RUSTUDIO_PHYSICS_ENV_THROTTLE=<enum value> overrides the property
         // (it is not scriptable; 2 = Always measures Humanoid-only ticks).
         static FORCE: std::sync::OnceLock<Option<u32>> = std::sync::OnceLock::new();
-        if let Some(v) = *FORCE.get_or_init(|| std::env::var("STUDIO 808_PHYSICS_ENV_THROTTLE").ok().and_then(|v| v.parse().ok())) {
+        if let Some(v) = *FORCE.get_or_init(|| std::env::var("RUSTUDIO_PHYSICS_ENV_THROTTLE").ok().and_then(|v| v.parse().ok())) {
             self.throttle.mode = crate::throttle::Mode::from_value(v);
         }
         let h = 1.0 / step_rate().0;
@@ -7378,7 +7378,7 @@ impl Physics {
     /// islands or contact pairs to keep more than one worker busy.
     fn step_pool(&self) -> Option<&'static rapier3d::rayon::ThreadPool> {
         static ALL_SERIAL: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-        if *ALL_SERIAL.get_or_init(|| std::env::var_os("STUDIO 808_SOLVER_SERIAL").is_some()) {
+        if *ALL_SERIAL.get_or_init(|| std::env::var_os("RUSTUDIO_SOLVER_SERIAL").is_some()) {
             return None;
         }
         let parallel = match &self.studio {
@@ -11445,7 +11445,7 @@ mod tests {
         let id = "rbxtemp://rustudio/test/physics-l.obj";
         rustudio_core::assets::register_generated(id, crate::collision::l_prism_obj().into_bytes());
         std::env::set_var(
-            "STUDIO 808_CACHE_DIR",
+            "RUSTUDIO_CACHE_DIR",
             std::env::temp_dir().join("rustudio-physics-mesh-test"),
         );
         let _ = crate::collision::wait_ready(
@@ -13478,7 +13478,7 @@ fn par_pool() -> Option<&'static rapier3d::rayon::ThreadPool> {
     static POOL: std::sync::OnceLock<Option<rapier3d::rayon::ThreadPool>> = std::sync::OnceLock::new();
     POOL.get_or_init(|| {
         let available = std::thread::available_parallelism().map_or(1, |n| n.get());
-        let threads = std::env::var("STUDIO 808_PHYSICS_THREADS").ok()
+        let threads = std::env::var("RUSTUDIO_PHYSICS_THREADS").ok()
             .and_then(|value| value.parse::<usize>().ok())
             .filter(|&count| count > 0)
             .unwrap_or(4)

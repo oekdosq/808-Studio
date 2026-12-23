@@ -429,7 +429,7 @@ impl Default for Toolbox {
             log: Vec::new(),
             ui: ui::UiState::default(),
             #[cfg(not(target_arch = "wasm32"))]
-            dry_run: std::env::var_os("STUDIO 808_TOOLBOX_DRY_RUN").is_some_and(|v| v != "0"),
+            dry_run: std::env::var_os("RUSTUDIO_TOOLBOX_DRY_RUN").is_some_and(|v| v != "0"),
             #[cfg(target_arch = "wasm32")]
             dry_run: false,
             sent: Vec::new(),
@@ -442,7 +442,7 @@ impl Default for Toolbox {
 
 #[cfg(not(target_arch = "wasm32"))]
 fn persist_path() -> std::path::PathBuf {
-    if let Some(p) = std::env::var_os("STUDIO 808_TOOLBOX_STATE") {
+    if let Some(p) = std::env::var_os("RUSTUDIO_TOOLBOX_STATE") {
         return p.into();
     }
     rustudio_core::paths::config().join("rustudio").join("toolbox.json")
@@ -482,7 +482,7 @@ impl Toolbox {
         }
         #[cfg(not(target_arch = "wasm32"))]
         let h: Arc<dyn Http> = match s {
-            Some((_, uid)) if std::env::var_os("STUDIO 808_TOOLBOX_OFFLINE").is_some() => Arc::new(api::OfflineHttp(uid)),
+            Some((_, uid)) if std::env::var_os("RUSTUDIO_TOOLBOX_OFFLINE").is_some() => Arc::new(api::OfflineHttp(uid)),
             Some((s, _)) => Arc::new(api::SessionHttp(s)),
             None => Arc::new(api::AnonHttp),
         };
@@ -1258,7 +1258,7 @@ mod tests {
 
     #[test]
     fn paging_and_cache() {
-        std::env::set_var("STUDIO 808_TOOLBOX_STATE", std::env::temp_dir().join("rustudio-toolbox-test.json"));
+        std::env::set_var("RUSTUDIO_TOOLBOX_STATE", std::env::temp_dir().join("rustudio-toolbox-test.json"));
         let mut tb = Toolbox::default();
         let m = Arc::new(Mock::default().route("/inventory/", "v1_inventory_model.json").raw("items/details", 200, "{\"data\":[]}"));
         tb.set_http(m.clone());
@@ -1336,7 +1336,7 @@ mod tests {
 
     #[test]
     fn suggestion_races() {
-        std::env::set_var("STUDIO 808_TOOLBOX_STATE", std::env::temp_dir().join("rustudio-toolbox-test-suggest.json"));
+        std::env::set_var("RUSTUDIO_TOOLBOX_STATE", std::env::temp_dir().join("rustudio-toolbox-test-suggest.json"));
         let mut tb = Toolbox::default();
         tb.st = Persist::default();
         tb.set_http(Arc::new(Mock::default()));
@@ -1370,7 +1370,7 @@ mod tests {
     /// signed in, so the rows aren't left at the typed text alone.
     #[test]
     fn suggestions_asked_again_when_signed_in() {
-        std::env::set_var("STUDIO 808_TOOLBOX_STATE", std::env::temp_dir().join("rustudio-toolbox-test-suggest-session.json"));
+        std::env::set_var("RUSTUDIO_TOOLBOX_STATE", std::env::temp_dir().join("rustudio-toolbox-test-suggest-session.json"));
         let mut tb = Toolbox::default();
         tb.st = Persist::default();
         tb.set_http(Arc::new(api::AnonHttp));
@@ -1400,7 +1400,7 @@ mod tests {
 
     #[test]
     fn choosing_a_suggestion() {
-        std::env::set_var("STUDIO 808_TOOLBOX_STATE", std::env::temp_dir().join("rustudio-toolbox-test-choose.json"));
+        std::env::set_var("RUSTUDIO_TOOLBOX_STATE", std::env::temp_dir().join("rustudio-toolbox-test-choose.json"));
         let mut tb = Toolbox::default();
         tb.st = Persist::default();
         let (model, plugin) = (autocomplete("autocomplete_tre.json"), autocomplete("autocomplete_tre_plugin.json"));

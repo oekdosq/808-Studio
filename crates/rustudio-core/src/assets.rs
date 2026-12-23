@@ -72,7 +72,7 @@ fn track_fetch(id: &str, result: &Fetch) {
 pub type SharedClient = Arc<Mutex<Option<rustudio_account::Client>>>;
 
 pub fn content_dir() -> PathBuf {
-    if let Ok(p) = std::env::var("STUDIO 808_CONTENT_DIR") {
+    if let Ok(p) = std::env::var("RUSTUDIO_CONTENT_DIR") {
         if !p.is_empty() {
             return PathBuf::from(p);
         }
@@ -90,7 +90,7 @@ pub fn content_dir() -> PathBuf {
 
 /// The asset cache folder: RUSTUDIO_CACHE_DIR, else ~/.cache/rustudio.
 pub fn cache_dir() -> PathBuf {
-    if let Ok(p) = std::env::var("STUDIO 808_CACHE_DIR") {
+    if let Ok(p) = std::env::var("RUSTUDIO_CACHE_DIR") {
         if !p.is_empty() {
             return PathBuf::from(p);
         }
@@ -103,11 +103,11 @@ pub fn cache_dir() -> PathBuf {
 /// session is waited for. Read on every call so a harness or a test can
 /// toggle it; the launcher sets it before the player starts.
 pub fn offline() -> bool {
-    std::env::var_os("STUDIO 808_OFFLINE").is_some_and(|v| v == "1")
+    std::env::var_os("RUSTUDIO_OFFLINE").is_some_and(|v| v == "1")
 }
 
 fn offline_unavailable(id: u64) -> String {
-    format!("offline (STUDIO 808_OFFLINE=1): asset {id} is not in the cache or the local asset store")
+    format!("offline (RUSTUDIO_OFFLINE=1): asset {id} is not in the cache or the local asset store")
 }
 
 /// An optional local asset store: a folder of `<id>` or `<id>.<ext>` files,
@@ -165,7 +165,7 @@ fn store_entry(dir: Option<&Path>, id: u64) -> Option<PathBuf> {
 
 /// Entry from rbxasset's upload ledger (`~/.local/share/rbxasset/ledger.json`).
 pub fn upload_ledger_path(id: u64) -> Option<PathBuf> {
-    let ledger = std::env::var("STUDIO 808_ASSET_LEDGER")
+    let ledger = std::env::var("RUSTUDIO_ASSET_LEDGER")
         .map(PathBuf::from)
         .unwrap_or_else(|_| crate::paths::data().join("rbxasset/ledger.json"));
     static LEDGER: PathMap = Mutex::new(None);
@@ -190,7 +190,7 @@ pub(crate) fn local_fallbacks() -> impl Fn(u64) -> Option<PathBuf> {
 
 type PathMap = Mutex<Option<(PathBuf, std::time::SystemTime, Arc<HashMap<u64, PathBuf>>)>>;
 fn source_map() -> Option<Arc<HashMap<u64, PathBuf>>> {
-    let sources = std::env::var("STUDIO 808_ASSET_SOURCES")
+    let sources = std::env::var("RUSTUDIO_ASSET_SOURCES")
         .map(PathBuf::from)
         .unwrap_or_else(|_| crate::paths::data().join("rustudio/asset-sources.json"));
     static SOURCES: PathMap = Mutex::new(None);
@@ -1325,7 +1325,7 @@ static SCHEDULER: LazyLock<Scheduler> = LazyLock::new(|| Scheduler {
 /// minutes on a slow link. What is still queued at the deadline is
 /// reported TimedOut and goes on downloading.
 pub fn preload_deadline() -> f64 {
-    std::env::var("STUDIO 808_PRELOAD_DEADLINE")
+    std::env::var("RUSTUDIO_PRELOAD_DEADLINE")
         .ok()
         .and_then(|v| v.trim().parse::<f64>().ok())
         .filter(|v| v.is_finite() && *v >= 0.0)
@@ -2813,7 +2813,7 @@ pub fn prescan_document_assets(_doc: &crate::doc::Document) {}
 
 #[cfg(not(target_arch = "wasm32"))]
 pub fn prescan_document_assets(doc: &crate::doc::Document) {
-    if offline() || std::env::var_os("STUDIO 808_NO_PRESCAN").is_some() {
+    if offline() || std::env::var_os("RUSTUDIO_NO_PRESCAN").is_some() {
         return;
     }
     let all = collect_document_asset_refs(doc);
@@ -3035,7 +3035,7 @@ pub fn scripts_running() -> bool {
 /// through audio analysis or captures, so only for your own places).
 pub fn local_content_opt_in() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var("STUDIO 808_ALLOW_LOCAL_CONTENT").is_ok_and(|v| v == "1"))
+    *ON.get_or_init(|| std::env::var("RUSTUDIO_ALLOW_LOCAL_CONTENT").is_ok_and(|v| v == "1"))
 }
 
 /// Whether `id` names a file on this computer (`file://`, an absolute or a
@@ -3098,7 +3098,7 @@ pub fn place_content_ok(id: &str) -> bool {
     place_content_allowed(id, scripts_running())
 }
 
-const LOCAL_IN_PLAY: &str = "local files aren't place content while scripts run (STUDIO 808_ALLOW_LOCAL_CONTENT=1 allows them)";
+const LOCAL_IN_PLAY: &str = "local files aren't place content while scripts run (RUSTUDIO_ALLOW_LOCAL_CONTENT=1 allows them)";
 
 /// [`content_blocking`] for a running script that gets back what it loads
 /// (EditableImage pixels, EditableMesh vertices, video frames): Roblox content
@@ -4856,7 +4856,7 @@ impl MeshCache {
     }
 }
 
-/// STUDIO 808_SYNC_DECODE=1 (and --fixed-dt) decodes in the requesting frame.
+/// RUSTUDIO_SYNC_DECODE=1 (and --fixed-dt) decodes in the requesting frame.
 /// Texture upload time per frame before further uploads wait a frame.
 const UPLOAD_BUDGET_MS: f32 = 6.0;
 
@@ -4864,7 +4864,7 @@ const UPLOAD_BUDGET_MS: f32 = 6.0;
 /// uploads wait a frame. With the mip chains made on the decode workers an
 /// upload is only a copy, so the time budget alone let a map load push
 /// hundreds of MB through the upload staging memory in a few frames.
-/// STUDIO 808_UPLOAD_BUDGET_MB overrides it (0: no byte budget).
+/// RUSTUDIO_UPLOAD_BUDGET_MB overrides it (0: no byte budget).
 const UPLOAD_BUDGET_BYTES: usize = 16 << 20;
 
 fn upload_budget_bytes() -> usize {
@@ -4883,7 +4883,7 @@ fn parse_upload_budget(v: Option<&str>) -> usize {
     }
 }
 
-/// STUDIO 808_SYNC_DECODE=1 (and --fixed-dt): texture decodes, mesh parses
+/// RUSTUDIO_SYNC_DECODE=1 (and --fixed-dt): texture decodes, mesh parses
 /// and composites are made in the frame that asks, not on the workers.
 pub fn sync_decode() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
@@ -5461,7 +5461,7 @@ impl TextureCache {
     /// A composite made from `inputs` (asset ids) by `build` on the asset
     /// workers, then uploaded within this frame's texture budget: Pending
     /// until then (the part is redone when it arrives, `poll_decoded`).
-    /// EditableImage composites (and STUDIO 808_SYNC_DECODE) are made here.
+    /// EditableImage composites (and RUSTUDIO_SYNC_DECODE) are made here.
     pub fn composite(
         &mut self,
         key: &str,
@@ -7741,9 +7741,9 @@ mod tests {
         let store = root.join("store");
         std::fs::create_dir_all(cache.join("assets")).unwrap();
         std::fs::create_dir_all(&store).unwrap();
-        std::env::set_var("STUDIO 808_CACHE_DIR", &cache);
-        std::env::set_var("STUDIO 808_LOCAL_ASSETS", &store);
-        std::env::set_var("STUDIO 808_OFFLINE", "1");
+        std::env::set_var("RUSTUDIO_CACHE_DIR", &cache);
+        std::env::set_var("RUSTUDIO_LOCAL_ASSETS", &store);
+        std::env::set_var("RUSTUDIO_OFFLINE", "1");
 
         let id = 987_654_321u64;
         let plain = AssetRef { id, version: None };
@@ -7772,9 +7772,9 @@ mod tests {
         assert!(start.elapsed() < std::time::Duration::from_secs(1));
         session_checking(false);
 
-        std::env::remove_var("STUDIO 808_OFFLINE");
-        std::env::remove_var("STUDIO 808_LOCAL_ASSETS");
-        std::env::remove_var("STUDIO 808_CACHE_DIR");
+        std::env::remove_var("RUSTUDIO_OFFLINE");
+        std::env::remove_var("RUSTUDIO_LOCAL_ASSETS");
+        std::env::remove_var("RUSTUDIO_CACHE_DIR");
         let _ = std::fs::remove_dir_all(&root);
     }
 

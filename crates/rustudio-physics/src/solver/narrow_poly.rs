@@ -452,7 +452,7 @@ fn manifold(a: &Shape, b: &Shape, fv: &FaceVertex, margin: f32, out: &mut Temps)
 
 fn k4_row_literal() -> bool {
     static L: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *L.get_or_init(|| std::env::var("STUDIO 808_SOLVER_K4_ROW").is_ok_and(|v| v == "literal"))
+    *L.get_or_init(|| std::env::var("RUSTUDIO_SOLVER_K4_ROW").is_ok_and(|v| v == "literal"))
 }
 
 /// Studio: the sides k of P's face f the segment

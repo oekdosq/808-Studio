@@ -197,7 +197,7 @@ impl EditSync {
                                 && !is_camera
                                 && !detached_ui.contains(&r)
                                 && !Self::session_only(d, r);
-                            if t && std::env::var_os("STUDIO 808_PLUGIN_DEBUG_MARKS").is_some() {
+                            if t && std::env::var_os("RUSTUDIO_PLUGIN_DEBUG_MARKS").is_some() {
                                 eprintln!("plugin touched tree {:?} {:?}", d.class_of(r), d.dom.get_by_ref(r).map(|i| i.name.clone()));
                             }
                             touched |= t;
@@ -212,7 +212,7 @@ impl EditSync {
                             && !is_camera_prop
                             && !detached_ui.contains(&r)
                             && !Self::session_only(d, r);
-                        if t && std::env::var_os("STUDIO 808_PLUGIN_DEBUG_MARKS").is_some() {
+                        if t && std::env::var_os("RUSTUDIO_PLUGIN_DEBUG_MARKS").is_some() {
                             eprintln!("plugin touched {:?}.{name}", d.class_of(r));
                         }
                         touched |= t

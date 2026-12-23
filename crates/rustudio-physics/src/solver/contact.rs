@@ -47,7 +47,7 @@ struct TempPt {
 /// the same numbers); the sort costs ~0.2 M instructions per world step on og.rbxl.
 fn visit_mode() -> u8 {
     static F: std::sync::OnceLock<u8> = std::sync::OnceLock::new();
-    *F.get_or_init(|| match std::env::var("STUDIO 808_SOLVER_VISIT").as_deref() {
+    *F.get_or_init(|| match std::env::var("RUSTUDIO_SOLVER_VISIT").as_deref() {
         Ok("born") => 1,
         Ok("newborn") => 2,
         _ => 0,
@@ -58,7 +58,7 @@ fn visit_mode() -> u8 {
 /// bowtie (2: Reduce's start, then [0, 2, 3, 1]), literal (0: slot 9's order).
 fn face_order() -> u8 {
     static F: std::sync::OnceLock<u8> = std::sync::OnceLock::new();
-    *F.get_or_init(|| match std::env::var("STUDIO 808_SOLVER_FACE_ORDER").as_deref() {
+    *F.get_or_init(|| match std::env::var("RUSTUDIO_SOLVER_FACE_ORDER").as_deref() {
         Ok("literal") => 0,
         Ok("bowtie") => 2,
         Ok("perm") => 3,
@@ -75,7 +75,7 @@ const REDUCE_SPREAD: f32 = 5e-5;
 
 fn reduce_keys(both_dynamic: bool, pts: &[TempPt]) -> bool {
     static OFF: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    if !both_dynamic || *OFF.get_or_init(|| std::env::var("STUDIO 808_SOLVER_REDUCE_ORDER").is_ok_and(|v| v == "off")) {
+    if !both_dynamic || *OFF.get_or_init(|| std::env::var("RUSTUDIO_SOLVER_REDUCE_ORDER").is_ok_and(|v| v == "off")) {
         return false;
     }
     let (lo, hi) = pts.iter().fold((f32::INFINITY, f32::NEG_INFINITY), |a, p| (a.0.min(p.sep), a.1.max(p.sep)));
@@ -86,7 +86,7 @@ fn reduce_keys(both_dynamic: bool, pts: &[TempPt]) -> bool {
 /// (the port before lane PASS-2; diagnostic). Default: slot 9's swap-with-last.
 fn delete_compact() -> bool {
     static F: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *F.get_or_init(|| std::env::var("STUDIO 808_SOLVER_DELETE").is_ok_and(|v| v == "compact"))
+    *F.get_or_init(|| std::env::var("RUSTUDIO_SOLVER_DELETE").is_ok_and(|v| v == "compact"))
 }
 
 /// RUSTUDIO_SOLVER_PASS_SORT=on: register contacts in the serial pass's (id A, id B) order
@@ -96,7 +96,7 @@ fn delete_compact() -> bool {
 /// velocity error grows 2.37 → 18.8. Recordings decide over the reading.
 fn pass_sort() -> bool {
     static F: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *F.get_or_init(|| std::env::var("STUDIO 808_SOLVER_PASS_SORT").is_ok_and(|v| v == "on"))
+    *F.get_or_init(|| std::env::var("RUSTUDIO_SOLVER_PASS_SORT").is_ok_and(|v| v == "on"))
 }
 
 fn fitted_face_order() -> bool {
@@ -106,14 +106,14 @@ fn fitted_face_order() -> bool {
 /// RUSTUDIO_SOLVER_CONTACT_TRACE=1: every placed point on stderr.
 fn trace() -> bool {
     static F: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *F.get_or_init(|| std::env::var_os("STUDIO 808_SOLVER_CONTACT_TRACE").is_some())
+    *F.get_or_init(|| std::env::var_os("RUSTUDIO_SOLVER_CONTACT_TRACE").is_some())
 }
 
 /// RUSTUDIO_SOLVER_KEY_FORWARD=1: register a manifold's new connectors first to last
 /// (diagnostic; slot 9 Studio walks them last to first).
 fn key_forward() -> bool {
     static F: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *F.get_or_init(|| std::env::var("STUDIO 808_SOLVER_KEY_FORWARD").is_ok_and(|v| v == "1"))
+    *F.get_or_init(|| std::env::var("RUSTUDIO_SOLVER_KEY_FORWARD").is_ok_and(|v| v == "1"))
 }
 
 /// Connectors per pair: FeaturePoly keeps up to 8 (CONTACT §2.1, §2.2 step 9).
@@ -1000,10 +1000,10 @@ impl ContactStore {
             }
             let n0 = pts[0].n;
             // RUSTUDIO_SOLVER_PERM_TICK=t limits the permutation to manifolds made at world tick t.
-            let perm_tick = || std::env::var("STUDIO 808_SOLVER_PERM_TICK").ok().and_then(|v| v.parse::<u64>().ok());
+            let perm_tick = || std::env::var("RUSTUDIO_SOLVER_PERM_TICK").ok().and_then(|v| v.parse::<u64>().ok());
             if m == 4 && face_order() == 3 && perm_tick().is_none_or(|t| t == self.tick) {
                 // Diagnostic: RUSTUDIO_SOLVER_PERM / _PERM_DYN = the temp indices in key order.
-                let v = if both_dynamic { "STUDIO 808_SOLVER_PERM_DYN" } else { "STUDIO 808_SOLVER_PERM" };
+                let v = if both_dynamic { "RUSTUDIO_SOLVER_PERM_DYN" } else { "RUSTUDIO_SOLVER_PERM" };
                 let p = std::env::var(v).unwrap_or_else(|_| "0123".into());
                 for (i, c) in p.bytes().take(4).enumerate() {
                     tl[i] = c.saturating_sub(b'0').min(3);
@@ -1291,7 +1291,7 @@ fn creation_order(temp: &[TempPt], n: Vec3, frame: glam::Quat, lower: (Vec3, Qua
             }
             r
         };
-        [table("STUDIO 808_SOLVER_ORDER_X", "1203"), table("STUDIO 808_SOLVER_ORDER_Y", "0312"), table("STUDIO 808_SOLVER_ORDER_Z", "0312"), table("STUDIO 808_SOLVER_ORDER_Y_DYN", "3021")]
+        [table("RUSTUDIO_SOLVER_ORDER_X", "1203"), table("RUSTUDIO_SOLVER_ORDER_Y", "0312"), table("RUSTUDIO_SOLVER_ORDER_Z", "0312"), table("RUSTUDIO_SOLVER_ORDER_Y_DYN", "3021")]
     });
     for (i, o) in out.iter_mut().enumerate() {
         *o = i as u8;

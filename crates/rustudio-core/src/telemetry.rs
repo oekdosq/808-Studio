@@ -63,7 +63,7 @@ static STATE: Mutex<Option<State>> = Mutex::new(None);
 fn with<R>(f: impl FnOnce(&mut State) -> R) -> Option<R> {
     let mut g = STATE.lock().ok()?;
     let s = g.get_or_insert_with(|| {
-        let path = std::env::var_os("STUDIO 808_GAPS").map(std::path::PathBuf::from);
+        let path = std::env::var_os("RUSTUDIO_GAPS").map(std::path::PathBuf::from);
         ON.store(path.is_some(), std::sync::atomic::Ordering::Relaxed);
         INIT.store(true, std::sync::atomic::Ordering::Relaxed);
         State {

@@ -83,7 +83,7 @@ impl SharedState {
 
 /// Computes the relay WebSocket URL, honoring `RUSTUDIO_MCP_RELAY_URL`.
 pub fn relay_ws_url() -> String {
-    std::env::var("STUDIO 808_MCP_RELAY_URL")
+    std::env::var("RUSTUDIO_MCP_RELAY_URL")
         .ok()
         .map(|s| s.trim().to_string())
         .filter(|s| !s.is_empty())
@@ -93,7 +93,7 @@ pub fn relay_ws_url() -> String {
 /// Computes the expected HTTPS MCP endpoint URL for `session_id` before the
 /// WebSocket finishes registering, honoring `RUSTUDIO_MCP_PUBLIC_ORIGIN`.
 pub fn fallback_mcp_url(session_id: &str) -> String {
-    let origin = std::env::var("STUDIO 808_MCP_PUBLIC_ORIGIN")
+    let origin = std::env::var("RUSTUDIO_MCP_PUBLIC_ORIGIN")
         .ok()
         .map(|s| s.trim().trim_end_matches('/').to_string())
         .filter(|s| !s.is_empty())

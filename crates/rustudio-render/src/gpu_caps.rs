@@ -393,7 +393,7 @@ pub struct GpuCaps {
 /// Query dedicated GPU memory in bytes for `adapter` (`RUSTUDIO_VRAM_MB`
 /// overrides for testing).
 pub fn adapter_vram_bytes(adapter: &wgpu::Adapter) -> Option<u64> {
-    if let Ok(v) = std::env::var("STUDIO 808_VRAM_MB") {
+    if let Ok(v) = std::env::var("RUSTUDIO_VRAM_MB") {
         if let Ok(mb) = v.trim().parse::<u64>() {
             return (mb > 0).then_some(mb.saturating_mul(1024 * 1024));
         }
@@ -645,7 +645,7 @@ impl GpuCaps {
     /// large places cannot exhaust VRAM and starve viewport targets / egui.
     /// `RUSTUDIO_TEXTURE_VRAM_MB=0` disables the cap.
     pub fn texture_vram_budget(&self) -> usize {
-        if let Ok(v) = std::env::var("STUDIO 808_TEXTURE_VRAM_MB") {
+        if let Ok(v) = std::env::var("RUSTUDIO_TEXTURE_VRAM_MB") {
             if let Ok(mb) = v.trim().parse::<u64>() {
                 return if mb == 0 { usize::MAX } else { (mb as usize).saturating_mul(1024 * 1024) };
             }
@@ -826,7 +826,7 @@ pub fn is_low_vram_global() -> bool {
 
 /// Process-wide GPU memory budget (bytes) for GUI & 3D effect textures.
 pub fn gui_vram_budget() -> usize {
-    if let Ok(v) = std::env::var("STUDIO 808_GUI_VRAM_MB") {
+    if let Ok(v) = std::env::var("RUSTUDIO_GUI_VRAM_MB") {
         if let Ok(mb) = v.trim().parse::<u64>() {
             return if mb == 0 { usize::MAX } else { (mb as usize).saturating_mul(1024 * 1024) };
         }
@@ -979,7 +979,7 @@ pub fn required_limits(adapter_limits: &wgpu::Limits) -> wgpu::Limits {
 
 /// RUSTUDIO_LOWEND=1 forces weak-GPU mode, =0 turns it off.
 pub fn lowend_override() -> Option<bool> {
-    match std::env::var("STUDIO 808_LOWEND").ok()?.trim() {
+    match std::env::var("RUSTUDIO_LOWEND").ok()?.trim() {
         "1" | "true" | "on" | "yes" => Some(true),
         "0" | "false" | "off" | "no" => Some(false),
         _ => None,
@@ -996,9 +996,9 @@ pub fn decide_lowend(caps: &GpuCaps) -> bool {
     let forced = lowend_override();
     let on = forced.unwrap_or(reason.is_some());
     let why = match (forced, &reason) {
-        (Some(true), _) => "STUDIO 808_LOWEND=1".to_string(),
-        (Some(false), Some(r)) => format!("STUDIO 808_LOWEND=0 (would be on: {r})"),
-        (Some(false), None) => "STUDIO 808_LOWEND=0".to_string(),
+        (Some(true), _) => "RUSTUDIO_LOWEND=1".to_string(),
+        (Some(false), Some(r)) => format!("RUSTUDIO_LOWEND=0 (would be on: {r})"),
+        (Some(false), None) => "RUSTUDIO_LOWEND=0".to_string(),
         (None, Some(r)) => r.clone(),
         (None, None) => "capable GPU".to_string(),
     };
@@ -1015,7 +1015,7 @@ pub fn decide_lowend(caps: &GpuCaps) -> bool {
     if on {
         log::info!(
             target: "rustudio::gpu",
-            "weak-GPU mode on ({why}): Automatic quality from level 1 (no HBAO, sun or light shadows, clouds, grass, depth of field, bloom or scene probe until frame times allow); STUDIO 808_LOWEND=0 turns it off"
+            "weak-GPU mode on ({why}): Automatic quality from level 1 (no HBAO, sun or light shadows, clouds, grass, depth of field, bloom or scene probe until frame times allow); RUSTUDIO_LOWEND=0 turns it off"
         );
     } else {
         log::info!(target: "rustudio::gpu", "weak-GPU mode off ({why})");

@@ -161,7 +161,7 @@ pub fn take(key: Key) -> Option<wgpu::Texture> {
     if !p.served.contains(&key) {
         p.served.push(key);
     }
-    if std::env::var_os("STUDIO 808_ATLAS_TRACE").is_some() {
+    if std::env::var_os("RUSTUDIO_ATLAS_TRACE").is_some() {
         eprintln!("[prewarm] took {}x{} ({} levels)", key.width, key.height, key.mip_levels);
     }
     Some(p.ready.swap_remove(i).1)

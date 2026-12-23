@@ -19,7 +19,7 @@ pub(crate) fn temp_data() {
     ONCE.call_once(|| {
         let dir = std::env::temp_dir().join(format!("rustudio-plugin-test-{}", std::process::id()));
         let _ = std::fs::remove_dir_all(&dir);
-        std::env::set_var("STUDIO 808_PLUGIN_DATA", &dir);
+        std::env::set_var("RUSTUDIO_PLUGIN_DATA", &dir);
     });
 }
 

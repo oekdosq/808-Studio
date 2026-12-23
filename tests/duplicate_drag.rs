@@ -11,7 +11,7 @@ fn duplicate_during_drag_moves_the_selection() {
     let status = std::process::Command::new(env!("CARGO_BIN_EXE_rustudio"))
         .arg("--self-test")
         .arg(&out)
-        .env("STUDIO 808_DUPLICATE_DRAG_REGRESSION", "1")
+        .env("RUSTUDIO_DUPLICATE_DRAG_REGRESSION", "1")
         .status()
         .expect("run rustudio");
     let json = std::fs::read_to_string(&out).unwrap_or_default();

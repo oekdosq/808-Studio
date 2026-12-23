@@ -713,9 +713,9 @@ assert(math.abs(z - 0.3) < 1e-4, z)
     // The template is shipped with Studio. Run this extra check against
     // a local installation, without copying it into the repository.
     #[test]
-    #[ignore = "set STUDIO 808_R15PLUS_TEST_RIG to CurveAnimTemplateRigR15Plus.rbxm"]
+    #[ignore = "set RUSTUDIO_R15PLUS_TEST_RIG to CurveAnimTemplateRigR15Plus.rbxm"]
     fn studio_template_r15plus() {
-        let data = std::fs::read(std::env::var_os("STUDIO 808_R15PLUS_TEST_RIG").unwrap()).unwrap();
+        let data = std::fs::read(std::env::var_os("RUSTUDIO_R15PLUS_TEST_RIG").unwrap()).unwrap();
         let d = model(&data);
         let find = |name: &str| d.dom.descendants().find(|i| i.name == name).unwrap().referent();
         let tgt = build_character_rig(&d, find("Roxie"), find("HumanoidRootPart"));

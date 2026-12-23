@@ -3153,7 +3153,7 @@ mod live {
         .expect("read rustudio-24.png");
 
         let total = 100usize;
-        let workers: usize = std::env::var("STUDIO 808_UPLOAD_CONCURRENCY")
+        let workers: usize = std::env::var("RUSTUDIO_UPLOAD_CONCURRENCY")
             .ok()
             .and_then(|v| v.parse().ok())
             .unwrap_or(16);

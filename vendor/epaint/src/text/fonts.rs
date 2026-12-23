@@ -1064,7 +1064,7 @@ impl FontsImpl {
         // (RUSTUDIO_ATLAS_START_ROWS: a test switch that starts it shorter,
         // so captures go through the atlas growing taller)
         #[cfg(not(target_arch = "wasm32"))]
-        let initial_height = std::env::var("STUDIO 808_ATLAS_START_ROWS")
+        let initial_height = std::env::var("RUSTUDIO_ATLAS_START_ROWS")
             .ok()
             .and_then(|v| v.parse::<usize>().ok())
             .filter(|h| h.is_power_of_two() && *h >= 32)

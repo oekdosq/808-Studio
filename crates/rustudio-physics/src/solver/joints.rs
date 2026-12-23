@@ -980,7 +980,7 @@ impl JointList {
     /// SLEEP §2.1 [L2]: edge dispatch of connector `c`'s Instance.
     pub fn conn_actuated(&self, c: usize) -> bool {
         static ALL: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-        if *ALL.get_or_init(|| std::env::var("STUDIO 808_SOLVER_ACTUATED").is_ok_and(|v| v == "all")) {
+        if *ALL.get_or_init(|| std::env::var("RUSTUDIO_SOLVER_ACTUATED").is_ok_and(|v| v == "all")) {
             return self.insts[self.conn[c].0 as usize].as_ref().unwrap().is_constraint_edge();
         }
         // SLEEP Open 4: which classes answer true is not settled; the motor / servo connectors.

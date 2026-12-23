@@ -677,23 +677,23 @@ fn raw_mouse_delta(ctx: &egui::Context) -> Option<Vec2> {
 
 fn env_cursor_log() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_CURSOR_LOG").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_CURSOR_LOG").is_some())
 }
 
 fn env_mesh_density_trace() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_MESH_DENSITY_TRACE").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_MESH_DENSITY_TRACE").is_some())
 }
 
 fn env_union_density_trace() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_UNION_DENSITY_TRACE").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_UNION_DENSITY_TRACE").is_some())
 }
 
 fn env_grass_job_length() -> Option<f32> {
     static VAL: std::sync::OnceLock<Option<f32>> = std::sync::OnceLock::new();
     *VAL.get_or_init(|| {
-        std::env::var("STUDIO 808_GRASS_JOB_LENGTH")
+        std::env::var("RUSTUDIO_GRASS_JOB_LENGTH")
             .ok()
             .and_then(|s| s.parse::<f32>().ok())
             .filter(|v| v.is_finite())
@@ -703,7 +703,7 @@ fn env_grass_job_length() -> Option<f32> {
 fn env_grass_job_density() -> f32 {
     static VAL: std::sync::OnceLock<f32> = std::sync::OnceLock::new();
     *VAL.get_or_init(|| {
-        std::env::var("STUDIO 808_GRASS_JOB_DENSITY")
+        std::env::var("RUSTUDIO_GRASS_JOB_DENSITY")
             .ok()
             .and_then(|s| s.parse::<f32>().ok())
             .filter(|v| v.is_finite())
@@ -714,23 +714,23 @@ fn env_grass_job_density() -> f32 {
 
 fn env_grass_sync() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_GRASS_SYNC").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_GRASS_SYNC").is_some())
 }
 
 fn env_no_env_probe() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_NO_ENV_PROBE").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_NO_ENV_PROBE").is_some())
 }
 
 fn env_no_fx() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_NO_FX").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_NO_FX").is_some())
 }
 
 fn env_capture_water_time() -> Option<f32> {
     static VAL: std::sync::OnceLock<Option<f32>> = std::sync::OnceLock::new();
     *VAL.get_or_init(|| {
-        std::env::var("STUDIO 808_CAPTURE_WATER_TIME")
+        std::env::var("RUSTUDIO_CAPTURE_WATER_TIME")
             .ok()
             .and_then(|s| s.parse::<f32>().ok())
     })
@@ -738,7 +738,7 @@ fn env_capture_water_time() -> Option<f32> {
 
 fn env_no_gui() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_NO_GUI").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_NO_GUI").is_some())
 }
 
 impl Game {
@@ -1941,7 +1941,7 @@ impl Game {
                     mesh_uvs = meshes.authored_uvs(mesh_id);
                     d.custom_mesh = Some(m.index);
                     d.placeholder = false;
-                    if { static TRACE: std::sync::OnceLock<bool> = std::sync::OnceLock::new(); *TRACE.get_or_init(|| std::env::var_os("STUDIO 808_MESH_DENSITY_TRACE").is_some()) } && self.doc.class_of(sp.r).is_some_and(|c| c == "MeshPart") {
+                    if { static TRACE: std::sync::OnceLock<bool> = std::sync::OnceLock::new(); *TRACE.get_or_init(|| std::env::var_os("RUSTUDIO_MESH_DENSITY_TRACE").is_some()) } && self.doc.class_of(sp.r).is_some_and(|c| c == "MeshPart") {
                         static SEEN: std::sync::OnceLock<std::sync::Mutex<std::collections::HashSet<String>>> = std::sync::OnceLock::new();
                         if SEEN.get_or_init(Default::default).lock().unwrap().insert(format!("{:?}", sp.r)) {
                             eprintln!("MESHPART_SOURCE {:?} Size={:?} MeshSize={:?} InitialSize={:?} bounds_extent={:?} uv={}", sp.r, d.size, self.doc.prop(sp.r,"MeshSize"), self.doc.prop(sp.r,"InitialSize"), m.extent, if sp.texture_id.is_some() { "authored" } else { "built-in stud projection" });
@@ -3939,7 +3939,7 @@ impl Game {
                 rustudio_core::terrain_mat::set_override_tint(&mut params, i, &self.doc, m, use2022, rgb);
             }
         }
-        if std::env::var_os("STUDIO 808_PALETTE_DEBUG").is_some() {
+        if std::env::var_os("RUSTUDIO_PALETTE_DEBUG").is_some() {
             eprintln!("GRASS_PALETTE| modern={use2022} rows={:?}", &params[24..28]);
         }
         renderer.set_terrain_params(&queue, &params);
@@ -5350,7 +5350,7 @@ impl Game {
                     let rustudio_render::lightgrid::GridBuild { grid, occ, locals, state, .. } = build;
                     st.lightgrid_occ = Some(occ);
                     st.lightgrid_state = Some(state);
-                    if let Ok(points) = std::env::var("STUDIO 808_LIGHTGRID_DEBUG") {
+                    if let Ok(points) = std::env::var("RUSTUDIO_LIGHTGRID_DEBUG") {
                         for point in points.split(';') {
                             let p: Vec<f32> = point.split(',').filter_map(|x| x.parse().ok()).collect();
                             if p.len() != 3 { continue; }
@@ -7640,7 +7640,7 @@ impl Game {
             let show_core_gui = *show_core_gui;
             let mut took = false;
             if let Some(win) = play.as_mut().and_then(|s| s.client_windows.get_mut(idx)) {
-                if std::env::var_os("STUDIO 808_NO_GUI").is_none() {
+                if std::env::var_os("RUSTUDIO_NO_GUI").is_none() {
                     let (image, at) = if lock_center_held {
                         (
                             rustudio_engine::mouse_lock::locked_icon(win.mouse_icon, win.cursor_image.as_deref()),
@@ -10155,7 +10155,7 @@ mod decal_tests {
             r.end_extra_viewport(7);
             read
         };
-        if let Ok(path) = std::env::var("STUDIO 808_SAVE_CLIENT_SELBOX_PNG") {
+        if let Ok(path) = std::env::var("RUSTUDIO_SAVE_CLIENT_SELBOX_PNG") {
             if let Some(parent) = std::path::Path::new(&path).parent() {
                 let _ = std::fs::create_dir_all(parent);
             }

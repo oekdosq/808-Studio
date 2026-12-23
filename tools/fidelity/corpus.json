@@ -152,7 +152,7 @@
       "52": "T10 partial voxels"
     },
     "rustudio_env": {
-      "STUDIO 808_MATPACKS": "0"
+      "RUSTUDIO_MATPACKS": "0"
     },
     "why_rustudio_env": "the offline Studio's Studio draws terrain without textures (it asks for each pack as a KTX2 transcode it can't get), so rustudio is compared without packs too"
   },
@@ -174,7 +174,7 @@
     ],
     "max_mae": 100.0,
     "rustudio_env": {
-      "STUDIO 808_MATPACKS": "0"
+      "RUSTUDIO_MATPACKS": "0"
     }
   },
   "lightgrid": {
@@ -245,7 +245,7 @@
       "138": "focus near, camera far"
     },
     "rustudio_env": {
-      "STUDIO 808_MATPACKS": "0"
+      "RUSTUDIO_MATPACKS": "0"
     }
   },
   "lightgrid2": {
@@ -310,7 +310,7 @@
       "123": "wall 48"
     },
     "rustudio_env": {
-      "STUDIO 808_MATPACKS": "0"
+      "RUSTUDIO_MATPACKS": "0"
     }
   },
   "skydown": {
@@ -354,7 +354,7 @@
       "23": "all"
     },
     "rustudio_env": {
-      "STUDIO 808_MATPACKS": "0"
+      "RUSTUDIO_MATPACKS": "0"
     }
   },
   "lightgrid-sun": {
@@ -393,7 +393,7 @@
     "physics": false,
     "max_mae": 40.0,
     "rustudio_env": {
-      "STUDIO 808_MATPACKS": "0"
+      "RUSTUDIO_MATPACKS": "0"
     }
   },
   "place-c-terrain": {
@@ -419,7 +419,7 @@
       ]
     ],
     "rustudio_env": {
-      "STUDIO 808_MATPACKS": "0"
+      "RUSTUDIO_MATPACKS": "0"
     },
     "max_mae": 40.0,
     "spots": {
@@ -463,7 +463,7 @@
       ]
     ],
     "rustudio_env": {
-      "STUDIO 808_MATPACKS": "0"
+      "RUSTUDIO_MATPACKS": "0"
     },
     "max_mae": 40.0,
     "spots": {
@@ -695,7 +695,7 @@
       ]
     ],
     "rustudio_env": {
-      "STUDIO 808_MATPACKS": "0"
+      "RUSTUDIO_MATPACKS": "0"
     },
     "why_rustudio_env": "as the terrain set: the offline Studio's Studio draws terrain without material textures",
     "max_mae": 40.0,
@@ -734,7 +734,7 @@
       ]
     ],
     "rustudio_env": {
-      "STUDIO 808_MATPACKS": "0"
+      "RUSTUDIO_MATPACKS": "0"
     },
     "why_rustudio_env": "as the terrain set: the offline Studio's Studio draws terrain without material textures",
     "max_mae": 48.0,
@@ -808,7 +808,7 @@
       ]
     ],
     "rustudio_env": {
-      "STUDIO 808_MATPACKS": "0"
+      "RUSTUDIO_MATPACKS": "0"
     },
     "max_mae": 60.0
   },
@@ -835,7 +835,7 @@
       ]
     ],
     "rustudio_env": {
-      "STUDIO 808_MATPACKS": "0"
+      "RUSTUDIO_MATPACKS": "0"
     },
     "max_mae": 60.0,
     "pixel_gate": false
@@ -907,7 +907,7 @@
       ]
     ],
     "rustudio_env": {
-      "STUDIO 808_MATPACKS": "0"
+      "RUSTUDIO_MATPACKS": "0"
     },
     "max_mae": 80.0
   },
@@ -996,7 +996,7 @@
       ]
     ],
     "rustudio_env": {
-      "STUDIO 808_MATPACKS": "0"
+      "RUSTUDIO_MATPACKS": "0"
     },
     "why_rustudio_env": "as the terrain set: the offline Studio's Studio draws terrain without material textures",
     "max_mae": 40.0,

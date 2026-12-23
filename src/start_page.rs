@@ -3521,7 +3521,7 @@ mod tests {
     #[test]
     #[ignore]
     fn generate_builtin_templates() {
-        let dir = std::path::PathBuf::from(std::env::var("STUDIO 808_GEN_BUILTIN").expect("STUDIO 808_GEN_BUILTIN"));
+        let dir = std::path::PathBuf::from(std::env::var("RUSTUDIO_GEN_BUILTIN").expect("RUSTUDIO_GEN_BUILTIN"));
         let load = |id: u64| Document::open(&dir.join(format!("studio-{id}.rbxlx"))).unwrap();
         let (base, classic, flat) = (load(95206881), load(6560363541), load(95206192));
         let src = super::studio_diff::generate(&base, &[("CLASSIC_BASEPLATE", &classic), ("FLAT_TERRAIN", &flat)]);
@@ -3533,7 +3533,7 @@ mod tests {
     #[test]
     #[ignore]
     fn write_builtin_templates() {
-        let dir = std::path::PathBuf::from(std::env::var("STUDIO 808_TEMPLATE_WRITE").expect("STUDIO 808_TEMPLATE_WRITE"));
+        let dir = std::path::PathBuf::from(std::env::var("RUSTUDIO_TEMPLATE_WRITE").expect("RUSTUDIO_TEMPLATE_WRITE"));
         for id in [templates::DEFAULT_PLACE_ID, templates::CLASSIC_BASEPLATE_PLACE_ID, templates::FLAT_TERRAIN_PLACE_ID] {
             std::fs::write(dir.join(format!("{id}.rbxl")), builtin(id).encode_all(false).unwrap()).unwrap();
         }
@@ -3545,12 +3545,12 @@ mod tests {
     #[test]
     #[ignore]
     fn studio_template_diff() {
-        let path = std::env::var("STUDIO 808_TEMPLATE_DUMP").expect("STUDIO 808_TEMPLATE_DUMP");
-        let name = std::env::var("STUDIO 808_TEMPLATE").unwrap_or_else(|_| "Baseplate".into());
+        let path = std::env::var("RUSTUDIO_TEMPLATE_DUMP").expect("RUSTUDIO_TEMPLATE_DUMP");
+        let name = std::env::var("RUSTUDIO_TEMPLATE").unwrap_or_else(|_| "Baseplate".into());
         let t = templates::measured().into_iter().find(|t| t.name == name).expect("template name");
         let studio = Document::open(std::path::Path::new(&path)).unwrap();
         // RUSTUDIO_TEMPLATE_OURS=<file>: how rustudio loads that file instead.
-        let ours = match std::env::var("STUDIO 808_TEMPLATE_OURS") {
+        let ours = match std::env::var("RUSTUDIO_TEMPLATE_OURS") {
             Ok(f) => Document::open(std::path::Path::new(&f)).unwrap(),
             Err(_) => templates::new_place(&t, None).unwrap(),
         };
@@ -3559,7 +3559,7 @@ mod tests {
             println!("DIFF {p} . {k}\n     studio {s}\n     ours   {o}");
         }
         println!("{} differences in {n} properties compared", d.len());
-        if std::env::var("STUDIO 808_TEMPLATE_VOXELS").is_ok() {
+        if std::env::var("RUSTUDIO_TEMPLATE_VOXELS").is_ok() {
             for (label, doc) in [("studio", &studio), ("ours", &ours)] {
                 let Some(t) = doc.workspace().and_then(|w| doc.find_child(w, "Terrain")) else { continue };
                 if let Some(rbx_dom_weak::types::Variant::BinaryString(b)) = doc.prop(t, "SmoothGrid") {

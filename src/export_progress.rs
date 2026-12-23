@@ -150,8 +150,8 @@ impl ExportJobs {
                 snapshot.path = doc_path; snapshot.kind = kind; snapshot.cloud = cloud;
                 let scale = |key| std::env::var(key).ok().map(|s| s.parse::<f32>().unwrap_or(f32::NAN)).unwrap_or(0.28);
                 let report = match format {
-                    Format::Obj => (ObjExporter { meters_per_stud: scale("STUDIO 808_OBJ_METERS_PER_STUD") }).export(&snapshot, &roots, &path),
-                    Format::Gltf => (GltfExporter { meters_per_stud: scale("STUDIO 808_GLTF_METERS_PER_STUD") }).export(&snapshot, &roots, &path),
+                    Format::Obj => (ObjExporter { meters_per_stud: scale("RUSTUDIO_OBJ_METERS_PER_STUD") }).export(&snapshot, &roots, &path),
+                    Format::Gltf => (GltfExporter { meters_per_stud: scale("RUSTUDIO_GLTF_METERS_PER_STUD") }).export(&snapshot, &roots, &path),
                     Format::Bundle => {
                         let bundle = crate::asset_bundle::build(&snapshot, &roots)?;
                         crate::mesh_export::write_atomic(&path, &bundle.bytes)?;

@@ -46,7 +46,7 @@ const NEAR_MARGIN: f32 = 4.0;
 
 fn debug() -> bool {
     static D: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *D.get_or_init(|| std::env::var_os("STUDIO 808_LINK_DEBUG").is_some())
+    *D.get_or_init(|| std::env::var_os("RUSTUDIO_LINK_DEBUG").is_some())
 }
 
 /// RUSTUDIO_NO_CLIENT_LINK=1 or the rustudio option: off (A/B and perf

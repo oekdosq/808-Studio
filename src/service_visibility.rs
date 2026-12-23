@@ -392,7 +392,7 @@ mod tests {
     #[test]
     #[ignore]
     fn place_files_match_studio_and_round_trip() {
-        let Ok(paths) = std::env::var("STUDIO 808_SVC_PLACES") else { return };
+        let Ok(paths) = std::env::var("RUSTUDIO_SVC_PLACES") else { return };
         for p in paths.split(':') {
             let doc = Document::open(std::path::Path::new(p)).expect("open");
             let names = |d: &Document, refs: Vec<Ref>| {

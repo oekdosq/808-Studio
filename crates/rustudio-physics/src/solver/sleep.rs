@@ -52,7 +52,7 @@ const R_FALLBACK: f32 = 1.0;
 /// RUSTUDIO_SOLVER_SLEEP_R: one r for every body (diagnostic; overrides Studio's).
 pub fn r_override() -> Option<f32> {
     static R: std::sync::OnceLock<Option<f32>> = std::sync::OnceLock::new();
-    *R.get_or_init(|| std::env::var("STUDIO 808_SOLVER_SLEEP_R").ok().and_then(|x| x.parse().ok()))
+    *R.get_or_init(|| std::env::var("RUSTUDIO_SOLVER_SLEEP_R").ok().and_then(|x| x.parse().ok()))
 }
 
 /// r of a body: the override, else its assembly's, else the fallback.
@@ -471,7 +471,7 @@ impl SleepStage {
             if s == NONE || b.handle[s as usize] != h || !dynamic(b, s) || st(b, s as usize).state == AWAKE {
                 continue;
             }
-            if std::env::var_os("STUDIO 808_SOLVER_SLEEP_TRACE").is_some() {
+            if std::env::var_os("RUSTUDIO_SOLVER_SLEEP_TRACE").is_some() {
                 eprintln!("support wake {s}");
             }
             self.wake_spread(b, w, s, WAKE_DEPTH - 1, phase, false);
@@ -511,7 +511,7 @@ impl SleepStage {
                 match st(b, o as usize).state {
                     AWAKE => st_mut(b, o as usize).touch(),
                     _ if d > 0 && !self.bfs.iter().any(|x| x.0 == o) => {
-                        if std::env::var_os("STUDIO 808_SOLVER_SLEEP_TRACE").is_some() {
+                        if std::env::var_os("RUSTUDIO_SOLVER_SLEEP_TRACE").is_some() {
                             eprintln!("spread {s} -> {o} via {:?}", m.key);
                         }
                         self.bfs.push((o, d - 1))
@@ -566,7 +566,7 @@ impl SleepStage {
         for i in 0..self.wake.len() {
             let s = self.wake[i] as usize;
             if st(b, s).state != AWAKE {
-                if std::env::var_os("STUDIO 808_SOLVER_SLEEP_TRACE").is_some() {
+                if std::env::var_os("RUSTUDIO_SOLVER_SLEEP_TRACE").is_some() {
                     eprintln!("contact wake");
                 }
                 wake(b, s, phase, false, &mut self.changed);
@@ -817,19 +817,19 @@ fn to_state(b: &mut BodySet, s: usize, new: u8, phase: u8, changed: &mut Vec<u32
 /// LinServo connectors always count as actuated), for comparison.
 fn old_actuated() -> bool {
     static F: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *F.get_or_init(|| std::env::var("STUDIO 808_SOLVER_ACTUATED").is_ok_and(|v| v == "connectors"))
+    *F.get_or_init(|| std::env::var("RUSTUDIO_SOLVER_ACTUATED").is_ok_and(|v| v == "connectors"))
 }
 
 /// RUSTUDIO_SOLVER_LAB_WAKE=1: StepPhysics' per-call wake of the listed parts (pre_contact).
 fn lab_wake() -> bool {
     static W: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *W.get_or_init(|| std::env::var("STUDIO 808_SOLVER_LAB_WAKE").is_ok_and(|v| v == "1"))
+    *W.get_or_init(|| std::env::var("RUSTUDIO_SOLVER_LAB_WAKE").is_ok_and(|v| v == "1"))
 }
 
 /// RUSTUDIO_SOLVER_SLEEP_TRACE=1: every transition on stderr.
 fn trace(b: &BodySet, s: usize, old: u8, new: u8) {
     static T: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    if *T.get_or_init(|| std::env::var_os("STUDIO 808_SOLVER_SLEEP_TRACE").is_some()) {
+    if *T.get_or_init(|| std::env::var_os("RUSTUDIO_SOLVER_SLEEP_TRACE").is_some()) {
         eprintln!("sleep slot {s} {old} -> {new} v {:?} m {:.3} pos {:?}", b.linvel[s], 1.0 / b.inv_mass[s], b.pos[s]);
     }
 }

@@ -7,12 +7,12 @@ mod tests {
     #[test]
     #[ignore]
     fn dump_model_file() {
-        let Ok(path) = std::env::var("STUDIO 808_DUMP") else {
+        let Ok(path) = std::env::var("RUSTUDIO_DUMP") else {
             return;
         };
         let bytes = std::fs::read(&path).expect("read");
         let doc = rustudio_core::doc::Document::decode(&bytes).expect("decode");
-        let keys: Vec<String> = std::env::var("STUDIO 808_DUMP_PROPS")
+        let keys: Vec<String> = std::env::var("RUSTUDIO_DUMP_PROPS")
             .unwrap_or_else(|_| {
                 "MeshId,MeshContent,TextureID,Size,C0,C1,CFrame,Part0,Part1,Value,AnimationId,Scale,\
                  CageMeshId,ReferenceMeshId,Puffiness,Order,MeshType,BindOffset,AnimationContent"
@@ -61,7 +61,7 @@ mod tests {
 
 #[cfg(test)]
 mod mesh_dump {
-    /// Prints a mesh file's bounds (STUDIO 808_MESH=path; development aid).
+    /// Prints a mesh file's bounds (RUSTUDIO_MESH=path; development aid).
     #[test]
     #[ignore]
     fn dump_mesh_bounds() {
@@ -86,7 +86,7 @@ mod mesh_dump {
 
 #[cfg(test)]
 mod client_copy {
-    /// Builds a place's first client copy (STUDIO 808_PLACE=path) and reports
+    /// Builds a place's first client copy (RUSTUDIO_PLACE=path) and reports
     /// what the client sees at its root (development aid).
     #[test]
     #[ignore]
@@ -111,7 +111,7 @@ mod light_dump {
     use rbx_dom_weak::types::Variant;
     use rbx_dom_weak::ustr;
 
-    /// Lists a place's lights and its Lighting style (STUDIO 808_PLACE=path;
+    /// Lists a place's lights and its Lighting style (RUSTUDIO_PLACE=path;
     /// development aid for the fidelity render diff).
     #[test]
     #[ignore]
@@ -152,8 +152,8 @@ mod light_dump {
 
 #[cfg(test)]
 mod project_diff {
-    /// Diffs a project folder's DataModel (STUDIO 808_PROJECT) against a place
-    /// file (STUDIO 808_PLACE): paths only in one, and class / Source
+    /// Diffs a project folder's DataModel (RUSTUDIO_PROJECT) against a place
+    /// file (RUSTUDIO_PLACE): paths only in one, and class / Source
     /// differences (development aid for the project reader).
     #[test]
     #[ignore]
@@ -245,8 +245,8 @@ mod project_diff {
 
 #[cfg(test)]
 mod attr_dump {
-    /// Prints the raw attribute variants of instances named STUDIO 808_NAME in
-    /// STUDIO 808_PLACE (development aid: which attribute types survive loading).
+    /// Prints the raw attribute variants of instances named RUSTUDIO_NAME in
+    /// RUSTUDIO_PLACE (development aid: which attribute types survive loading).
     #[test]
     #[ignore]
     fn dump_attributes() {

@@ -108,8 +108,8 @@ struct StoreFile {
 pub fn enabled(h: &Harness) -> bool {
     h.plain()
         && h.run.camera.is_none()
-        && std::env::var_os("STUDIO 808_NO_LAYOUT").is_none()
-        && std::env::var_os("STUDIO 808_NO_RECENT").is_none()
+        && std::env::var_os("RUSTUDIO_NO_LAYOUT").is_none()
+        && std::env::var_os("RUSTUDIO_NO_RECENT").is_none()
 }
 
 /// Stable persistence key for a place, or `None` for unsaved places / models.

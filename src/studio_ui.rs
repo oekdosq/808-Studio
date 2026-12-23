@@ -120,7 +120,7 @@ impl PlayClientOpenMode {
     }
 
     pub fn effective(self, embedded_backend: bool) -> Self {
-        if std::env::var_os("STUDIO 808_IN_APP_CLIENTS").is_some() {
+        if std::env::var_os("RUSTUDIO_IN_APP_CLIENTS").is_some() {
             return PlayClientOpenMode::Docked;
         }
         if self == PlayClientOpenMode::OsWindow
@@ -378,7 +378,7 @@ fn insert_recent(recent: &mut Vec<PathBuf>, p: PathBuf) -> Option<PathBuf> {
 /// Test runs (RUSTUDIO_NO_RECENT; the harness sets it) don't.
 /// Returns the displaced entry so its cached preview can be discarded.
 pub fn remember_recent(ui: &mut UiState, p: &std::path::Path) -> Option<PathBuf> {
-    if std::env::var_os("STUDIO 808_NO_RECENT").is_some() {
+    if std::env::var_os("RUSTUDIO_NO_RECENT").is_some() {
         return None;
     }
     let evicted = insert_recent(&mut ui.recent, p.to_path_buf());
@@ -388,7 +388,7 @@ pub fn remember_recent(ui: &mut UiState, p: &std::path::Path) -> Option<PathBuf>
 
 /// Writes File > Recent (the Start Page's Remove from Recent too).
 pub fn save_recent(ui: &UiState) {
-    if std::env::var_os("STUDIO 808_NO_RECENT").is_some() {
+    if std::env::var_os("RUSTUDIO_NO_RECENT").is_some() {
         return;
     }
     let f = recent_file();

@@ -76,7 +76,7 @@ pub fn kind() -> SolverKind {
 
 pub fn strict() -> bool {
     static S: OnceLock<bool> = OnceLock::new();
-    *S.get_or_init(|| std::env::var_os("STUDIO 808_SOLVER_STRICT").is_some())
+    *S.get_or_init(|| std::env::var_os("RUSTUDIO_SOLVER_STRICT").is_some())
 }
 
 /// A hook site reached: printed once per site (`SOLVER-TODO site spec`), a panic

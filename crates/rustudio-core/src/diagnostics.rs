@@ -40,7 +40,7 @@ pub fn path() -> Option<&'static Path> {
 pub fn open_folder() -> io::Result<()> {
     let dir = dir();
     fs::create_dir_all(&dir)?;
-    if std::env::var_os("STUDIO 808_NO_OPEN").is_none() {
+    if std::env::var_os("RUSTUDIO_NO_OPEN").is_none() {
         crate::platform::open_path(&dir)?;
     }
     Ok(())

@@ -133,7 +133,7 @@ impl Editor {
         if self.game.doc.kind == DocKind::Place
             && self.game.doc.path.as_deref() == Some(file)
             && self.harness.plain()
-            && std::env::var_os("STUDIO 808_NO_RECENT").is_none()
+            && std::env::var_os("RUSTUDIO_NO_RECENT").is_none()
             && self.ui.recent.iter().any(|p| p == file)
         {
             self.start.preview_capture =

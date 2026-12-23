@@ -325,7 +325,7 @@ pub fn initial_size(state: &str, fx: f64, fy: f64) -> [f32; 2] {
 }
 
 fn layout_path() -> Option<PathBuf> {
-    if let Some(p) = std::env::var_os("STUDIO 808_PLUGIN_LAYOUT") {
+    if let Some(p) = std::env::var_os("RUSTUDIO_PLUGIN_LAYOUT") {
         return Some(PathBuf::from(p));
     }
     None
@@ -993,7 +993,7 @@ impl Editor {
         let play_now = self.game.play.is_some();
         let ui_rev = self.plugins.ui_rev();
         static PLUGIN_DEBUG: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-        let debug_on = *PLUGIN_DEBUG.get_or_init(|| std::env::var_os("STUDIO 808_PLUGIN_DEBUG").is_some());
+        let debug_on = *PLUGIN_DEBUG.get_or_init(|| std::env::var_os("RUSTUDIO_PLUGIN_DEBUG").is_some());
         if !play_now
             && !self.plugin_ui.had_play
             && self.plugin_ui.slots.is_empty()
@@ -1250,7 +1250,7 @@ impl Editor {
             let c = float_client(rs.float[0], rs.float[1]);
             let want = egui::vec2(c[0], c[1]);
             let d = want - rect.size();
-            if std::env::var_os("STUDIO 808_PLUGIN_DEBUG").is_some() {
+            if std::env::var_os("RUSTUDIO_PLUGIN_DEBUG").is_some() {
                 eprintln!("[plugin-float] {} content {:?} want {want:?} win {:?} area {:?}", s.key, rect.size(), s.win, r.dock_area);
             }
             // (the last correction changed nothing: the window is held by the
@@ -1597,7 +1597,7 @@ impl Editor {
             ..
         } = self;
         plugin_ui.core.defer_screen_shapes = true;
-        if std::env::var_os("STUDIO 808_NO_GUI").is_none() {
+        if std::env::var_os("RUSTUDIO_NO_GUI").is_none() {
             plugin_ui.core.draw(
                 ctx,
                 painter,

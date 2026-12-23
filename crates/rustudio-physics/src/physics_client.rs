@@ -839,7 +839,7 @@ impl ClientSim {
         replicated_vels: &HashMap<Ref, Vec3>,
         dt: f32,
     ) -> StepResult {
-        if std::env::var_os("STUDIO 808_NO_CLIENT_PHYSICS").is_some() {
+        if std::env::var_os("RUSTUDIO_NO_CLIENT_PHYSICS").is_some() {
             return StepResult::default();
         }
         self.frame += 1;
@@ -1163,7 +1163,7 @@ impl ClientSim {
         dt: f32,
     ) -> StepResult {
         // A/B switch for perf checks.
-        if std::env::var_os("STUDIO 808_NO_CLIENT_PHYSICS").is_some() {
+        if std::env::var_os("RUSTUDIO_NO_CLIENT_PHYSICS").is_some() {
             return StepResult::default();
         }
         self.frame += 1;

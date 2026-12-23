@@ -32,7 +32,7 @@ use super::*;
 use crate::plugin_host::PluginId;
 
 pub fn call(lua: &Lua, class: &str, name: &str, this: Ref, args: &MultiValue) -> Option<mlua::Result<MultiValue>> {
-    let trace = std::env::var_os("STUDIO 808_PLUGIN_TRACE").is_some();
+    let trace = std::env::var_os("RUSTUDIO_PLUGIN_TRACE").is_some();
     if trace && matches!(name, "CreateToolbar" | "CreateButton" | "CreatePopupButton") {
         eprintln!("[plugin-trace] call {class}.{name} this={this:?}");
     }

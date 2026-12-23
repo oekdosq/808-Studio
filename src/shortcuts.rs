@@ -564,7 +564,7 @@ fn modifier_count(ks: KeyboardShortcut) -> u8 {
 
 #[cfg(not(target_arch = "wasm32"))]
 pub fn file() -> PathBuf {
-    if let Some(p) = std::env::var_os("STUDIO 808_SHORTCUTS") {
+    if let Some(p) = std::env::var_os("RUSTUDIO_SHORTCUTS") {
         return PathBuf::from(p);
     }
     rustudio_core::paths::config().join("rustudio").join("shortcuts.json")

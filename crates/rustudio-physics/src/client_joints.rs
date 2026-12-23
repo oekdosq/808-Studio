@@ -117,7 +117,7 @@ fn pose_pool(rigs: usize) -> Option<&'static rapier3d::rayon::ThreadPool> {
     }
     static POOL: std::sync::LazyLock<Option<rapier3d::rayon::ThreadPool>> = std::sync::LazyLock::new(|| {
         // (RUSTUDIO_POSE_THREADS=1 poses on the calling thread, for comparison.)
-        let want = std::env::var("STUDIO 808_POSE_THREADS").ok().and_then(|v| v.parse::<usize>().ok()).filter(|&n| n > 0);
+        let want = std::env::var("RUSTUDIO_POSE_THREADS").ok().and_then(|v| v.parse::<usize>().ok()).filter(|&n| n > 0);
         let threads = std::thread::available_parallelism()
             .map_or(1, |n| n.get().min(want.unwrap_or(rustudio_core::mech::POSE_THREADS)));
         if threads == 1 {
@@ -146,7 +146,7 @@ fn stagger(model: Ref) -> u64 {
 /// kept rigs' writes are still not applied.
 fn check_kept() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_CJ_CHECK").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_CJ_CHECK").is_some())
 }
 
 #[derive(Default)]

@@ -1371,7 +1371,7 @@ impl PlaySession {
             authority: Default::default(),
             fixed: None,
             sa_latency_frames: fixed_sim_loop::supported_latency(
-                std::env::var("STUDIO 808_SA_LATENCY_FRAMES").ok().and_then(|v| v.parse().ok()).unwrap_or(0),
+                std::env::var("RUSTUDIO_SA_LATENCY_FRAMES").ok().and_then(|v| v.parse().ok()).unwrap_or(0),
             ),
             sa_input_queue: std::collections::VecDeque::new(),
             sa_client_inputs: std::collections::VecDeque::new(),
@@ -11490,7 +11490,7 @@ impl Game {
 /// `RUSTUDIO_FEEL_TRACE` is set (the per-frame FEELR lines, with RUSTUDIO_LOG_TEE).
 fn feel_trace() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    *ON.get_or_init(|| std::env::var_os("STUDIO 808_FEEL_TRACE").is_some())
+    *ON.get_or_init(|| std::env::var_os("RUSTUDIO_FEEL_TRACE").is_some())
 }
 
 fn script_enabled(d: &Document, r: Ref) -> bool {

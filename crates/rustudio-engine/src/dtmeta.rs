@@ -977,7 +977,7 @@ static DT_FAST: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::n
 fn dt_fast() -> bool {
     static ENV: std::sync::Once = std::sync::Once::new();
     ENV.call_once(|| {
-        if std::env::var_os("STUDIO 808_NO_DT_FAST").is_some() {
+        if std::env::var_os("RUSTUDIO_NO_DT_FAST").is_some() {
             DT_FAST.store(false, std::sync::atomic::Ordering::Relaxed);
         }
     });

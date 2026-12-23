@@ -16,7 +16,7 @@ pub fn run(argv: &[String]) -> Option<i32> {
     }
     let r: Result<(), String> = (|| {
         let url = arg("--toolbox-get").ok_or("--toolbox-get URL")?;
-        let signed_out = std::env::var_os("STUDIO 808_NO_SESSION").is_some();
+        let signed_out = std::env::var_os("RUSTUDIO_NO_SESSION").is_some();
         let (st, body) = if signed_out {
             super::api::anon_get(&url).map_err(|e| e.to_string())?
         } else {

@@ -17,7 +17,7 @@ pub fn is_active() -> bool {
             return false;
         }
         #[cfg(not(target_arch = "wasm32"))]
-        if let Some(v) = std::env::var_os("STUDIO 808_CHRISTMAS") {
+        if let Some(v) = std::env::var_os("RUSTUDIO_CHRISTMAS") {
             return v != "0" && !v.is_empty();
         }
         use chrono::Datelike;

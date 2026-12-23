@@ -306,7 +306,7 @@ fn cell_count(lo: CellKey, hi: CellKey) -> i64 {
 /// place behaves worse with streaming on).
 pub fn enabled(d: &Document) -> bool {
     static OFF: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
-    if *OFF.get_or_init(|| std::env::var_os("STUDIO 808_NO_STREAMING").is_some_and(|v| v == "1")) {
+    if *OFF.get_or_init(|| std::env::var_os("RUSTUDIO_NO_STREAMING").is_some_and(|v| v == "1")) {
         return false;
     }
     // (StreamingEnabled, or AuthorityMode Server, which streams whatever

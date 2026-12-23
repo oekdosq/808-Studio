@@ -258,7 +258,7 @@ pub fn discovery_config_for_harness(
     interactive: bool,
 ) -> DiscoveryConfig {
     let deterministic = rustudio_core::deterministic();
-    let env_no_addons = env_disables_addons(std::env::var("STUDIO 808_NO_ADDONS").ok().as_deref());
+    let env_no_addons = env_disables_addons(std::env::var("RUSTUDIO_NO_ADDONS").ok().as_deref());
     DiscoveryConfig {
         interactive,
         deterministic,

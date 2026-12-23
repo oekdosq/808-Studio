@@ -466,7 +466,7 @@ fn mouse_input_object_for_event(
 pub fn fire_gui_events(rt: &Runtime, events: Vec<rustudio_engine::gui::GuiEvent>, gui_service: Option<Ref>) -> u64 {
     use rustudio_engine::gui::{GuiArg, GuiEvent};
     let lua = &rt.lua;
-    let debug = std::env::var_os("STUDIO 808_GUI_DEBUG").is_some();
+    let debug = std::env::var_os("RUSTUDIO_GUI_DEBUG").is_some();
     let mut max_tb_seq = 0u64;
     rustudio_engine::runtime::domains::gui_input::focus_now(lua);
     let is_visible_now = |r: Ref, require_core: bool| -> bool {
@@ -3970,7 +3970,7 @@ impl Game {
         *n += 1;
         let n = *n;
         let live = s.game.audio.as_ref().map_or(0, |a| a.playing_count());
-        if let Some(path) = std::env::var_os("STUDIO 808_AUDIO_LOG") {
+        if let Some(path) = std::env::var_os("RUSTUDIO_AUDIO_LOG") {
             use std::io::Write;
             if let Ok(mut f) = std::fs::OpenOptions::new().create(true).append(true).open(path) {
                 let _ = writeln!(f, "start key={key:016x} id={id} frame={frame} t={:.3} count={n} live={live}", s.time);
