@@ -106,7 +106,7 @@ jobs:
           game = Path("crates/rustudio-player/src/game.rs")
           if game.exists():
               source = game.read_text()
-              marker = "            rustudio_render::gpu_health::watch(&rs.adapter, &rs.device);\\n"
+              marker = "            rustudio_render::gpu_health::watch(&rs.adapter, &rs.device);\n"
               patch = marker + """            // PowerVR BXM/AXM Vulkan drivers can lose the device when
               // render-thread queue submissions race main-thread or worker
               // buffer allocations. Keep all wgpu work serialized on the
