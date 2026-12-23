@@ -47,6 +47,7 @@ jobs:
             --exclude='/mcp-relay/' \
             /tmp/studio808-upstream/ ./
           mkdir -p .github/workflows
+          git checkout -- .github/workflows
           git status --short
 
       - name: Apply STUDIO 808 application identity
@@ -66,7 +67,7 @@ jobs:
           for path in root.rglob("*"):
               if not path.is_file() or path.suffix.lower() not in text_ext:
                   continue
-              if ".git" in path.parts or "target" in path.parts:
+              if ".git" in path.parts or "target" in path.parts or ".github" in path.parts:
                   continue
               try:
                   data = path.read_text(encoding="utf-8")
