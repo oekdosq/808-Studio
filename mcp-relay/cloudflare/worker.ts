@@ -25,18 +25,14 @@ function validTunnel(value: unknown): value is string {
     const u = new URL(value);
     if (u.protocol !== "https:" || u.username || u.password) return false;
     const host = u.hostname.toLowerCase().replace(/\.$/, "");
-    if (!host.includes(".") || host === "localhost" || host.endsWith(".localhost") ||
-      host.endsWith(".local") || host.endsWith(".internal") || host.endsWith(".home.arpa")) return false;
-    if (/^(\d{1,3}\.){3}\d{1,3}$/.test(host)) {
-      const [a,b,c,d] = host.split(".").map(Number);
-      if ([a,b,c,d].some(n => n > 255) || a === 0 || a === 10 || a === 127 ||
-        (a === 100 && b >= 64 && b <= 127) || (a === 169 && b === 254) ||
-        (a === 172 && b >= 16 && b <= 31) || (a === 192 && b === 168) ||
-        (a === 198 && (b === 18 || b === 19)) || a >= 224) return false;
-    }
-    if (host.startsWith("[") && (host.includes("::1") || host.startsWith("[fc") ||
-      host.startsWith("[fd") || host.startsWith("[fe8") || host.startsWith("[fe9") ||
-      host.startsWith("[fea") || host.startsWith("[feb") || host.startsWith("[ff"))) return false;
+    // The Android tunnel client currently provisions endpoints from these
+    // public LocalTunnel services. An allowlist is safer than trying to
+    // enumerate every private/reserved IP spelling and DNS-rebinding case.
+    // Require a generated subdomain; never accept the service apex itself.
+    const allowedTunnelHost =
+      host.endsWith(".localtunnel.me") || host.endsWith(".loca.lt");
+    if (!allowedTunnelHost || host === "localtunnel.me" || host === "loca.lt") return false;
+    if (host.startsWith("[") || /^(\d{1,3}\.){3}\d{1,3}$/.test(host)) return false;
     return true;
   } catch { return false; }
 }
