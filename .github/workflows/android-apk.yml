@@ -93,8 +93,6 @@ jobs:
 
       - name: Build APK
         working-directory: upstream
-        env:
-          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
         run: |
           set -euo pipefail
           chmod +x tools/android/build-apk.sh
