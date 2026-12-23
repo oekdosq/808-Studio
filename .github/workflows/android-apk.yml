@@ -1,4 +1,5 @@
 name: STUDIO 808 Android APK
+# Builds only the committed STUDIO 808 source tree; no upstream checkout.
 
 on:
   push:
