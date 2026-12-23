@@ -1,0 +1,11 @@
+name = "808-studio-mcp-relay"
+main = "cloudflare/worker.ts"
+compatibility_date = "2026-12-21"
+workers_dev = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "808-studio-mcp"
+database_id = "22882ea2-09bf-4bba-865c-2b979ea1e065"
+migrations_dir = "cloudflare/migrations"
+
