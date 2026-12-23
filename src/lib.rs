@@ -1486,8 +1486,8 @@ pub fn run() -> eframe::Result<()> {
                 paced: !bench_mode || std::env::var_os("RUSTUDIO_HEADLESS_HZ").is_some(),
                 scale: device_scale.unwrap_or(1.0),
             },
-            move |ctx, rs| app::STUDIO 808App::new_in(ctx, rs, None, open, harness, demo),
-            app::STUDIO 808App::frame,
+            move |ctx, rs| app::RustudioApp::new_in(ctx, rs, None, open, harness, demo),
+            app::RustudioApp::frame,
         );
         rustudio_core::telemetry::flush();
         drain_render_thread();
@@ -1525,7 +1525,7 @@ pub fn run() -> eframe::Result<()> {
                 macos::install_menu();
                 macos::set_wake(&cc.egui_ctx);
             }
-            Ok(Box::new(app::STUDIO 808App::new(cc, open, harness, demo)))
+            Ok(Box::new(app::RustudioApp::new(cc, open, harness, demo)))
         }),
     );
     drain_render_thread();
