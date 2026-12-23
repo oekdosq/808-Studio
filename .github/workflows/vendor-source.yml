@@ -30,7 +30,7 @@ jobs:
 
       - name: Download pinned source snapshot
         env:
-          UPSTREAM_TAG: ${{ inputs.upstream_tag }}
+          UPSTREAM_TAG: ${{ inputs.upstream_tag || 'v0.11.4' }}
         run: |
           set -euo pipefail
           git clone --depth 1 --branch "$UPSTREAM_TAG" https://github.com/rustudio-org/rustudio.git /tmp/studio808-upstream
