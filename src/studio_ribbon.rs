@@ -2852,7 +2852,7 @@ mod tests {
 
         let ctx = egui::Context::default();
         rustudio_engine::theme::apply(&ctx);
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx,
             None,
             None,
@@ -2994,7 +2994,7 @@ mod tests {
 
         let ctx = egui::Context::default();
         rustudio_engine::theme::apply(&ctx);
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx,
             None,
             None,
@@ -3194,7 +3194,7 @@ mod tests {
     fn disabled_ribbon_tooltips_never_mislabel_implemented_actions() {
         let ctx = egui::Context::default();
         rustudio_engine::theme::apply(&ctx);
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx,
             None,
             None,
@@ -3265,7 +3265,7 @@ mod tests {
     fn ribbon_tab_strip_add_button_reserves_width_and_opens_studio_import() {
         let ctx = egui::Context::default();
         rustudio_engine::theme::apply(&ctx);
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx,
             None,
             None,
