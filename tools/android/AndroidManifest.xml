@@ -91,7 +91,7 @@
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Keeps the active Rustudio 3D editor session, unsaved place state, and Team Create connection alive while switching between apps." />
+                android:value="Keeps the active STUDIO 808 3D editor session, unsaved place state, and Team Create connection alive while switching between apps." />
         </service>
     </application>
 </manifest>
