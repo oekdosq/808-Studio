@@ -22,10 +22,10 @@ import android.util.Log;
  * Stop action, or closes the Activity cleanly.
  */
 public class KeepAliveService extends Service {
-    private static final String TAG = "RustudioKeepAlive";
+    private static final String TAG = "STUDIO 808KeepAlive";
     private static final String CHANNEL_ID = "rustudio_session_keepalive";
     private static final int NOTIF_ID = 41010;
-    public static final String ACTION_STOP = "io.github.rippelz.rustudio.ACTION_STOP_KEEPALIVE";
+    public static final String ACTION_STOP = "io.github.oekdosq.studio808.ACTION_STOP_KEEPALIVE";
 
     private static volatile boolean running = false;
 
@@ -115,7 +115,7 @@ public class KeepAliveService extends Service {
             "Active Editor Session",
             NotificationManager.IMPORTANCE_LOW
         );
-        ch.setDescription("Keeps Rustudio alive in the background while you switch apps.");
+        ch.setDescription("Keeps STUDIO 808 alive in the background while you switch apps.");
         ch.setShowBadge(false);
         ch.setSound(null, null);
         ch.enableVibration(false);
@@ -148,7 +148,7 @@ public class KeepAliveService extends Service {
         if (icon != 0) {
             b.setSmallIcon(icon);
         }
-        b.setContentTitle("Rustudio session active")
+        b.setContentTitle("STUDIO 808 session active")
             .setContentText("Keeping your project alive in the background. Tap to return.")
             .setContentIntent(resumePi)
             .setOngoing(true)

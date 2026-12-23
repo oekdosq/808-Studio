@@ -32,7 +32,7 @@
         android:allowBackup="true">
 
         <activity
-            android:name="io.github.oekdosq.studio808.STUDIO 808Activity"
+            android:name="io.github.rippelz.rustudio.RustudioActivity"
             android:label="STUDIO 808"
             android:exported="true"
             android:launchMode="singleTask"
@@ -74,7 +74,7 @@
         </activity>
 
         <provider
-            android:name="io.github.oekdosq.studio808.STUDIO 808DocumentsProvider"
+            android:name="io.github.rippelz.rustudio.RustudioDocumentsProvider"
             android:authorities="io.github.oekdosq.studio808.documents"
             android:exported="true"
             android:grantUriPermissions="true"
@@ -85,13 +85,13 @@
         </provider>
 
         <service
-            android:name="io.github.oekdosq.studio808.KeepAliveService"
+            android:name="io.github.rippelz.rustudio.KeepAliveService"
             android:exported="false"
             android:stopWithTask="true"
             android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Keeps the active STUDIO 808 3D editor session, unsaved place state, and Team Create connection alive while switching between apps." />
+                android:value="Keeps the active Rustudio 3D editor session, unsaved place state, and Team Create connection alive while switching between apps." />
         </service>
     </application>
 </manifest>
