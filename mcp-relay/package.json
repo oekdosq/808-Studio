@@ -1,0 +1,17 @@
+{
+  "name": "studio-808-cloudflare-relay",
+  "version": "1.0.0",
+  "private": true,
+  "description": "STUDIO 808 Cloudflare Workers MCP relay",
+  "scripts": {
+    "typecheck:worker": "tsc --noEmit -p tsconfig.worker.json",
+    "deploy": "wrangler deploy",
+    "d1:migrate:remote": "wrangler d1 migrations apply 808-studio-mcp --remote"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "typescript": "^5.4.5",
+    "wrangler": "^4.50.0"
+  },
+  "engines": { "node": ">=20.0.0" }
+}
