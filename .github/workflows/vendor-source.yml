@@ -1,0 +1,105 @@
+name: Vendor upstream source into STUDIO 808
+
+on:
+  workflow_dispatch:
+    inputs:
+      upstream_tag:
+        description: "Pinned upstream source tag to import"
+        required: true
+        default: "v0.11.4"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: studio808-vendor-source
+  cancel-in-progress: false
+
+jobs:
+  vendor:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout STUDIO 808 repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Download pinned source snapshot
+        env:
+          UPSTREAM_TAG: ${{ inputs.upstream_tag }}
+        run: |
+          set -euo pipefail
+          git clone --depth 1 --branch "$UPSTREAM_TAG" https://github.com/rustudio-org/rustudio.git /tmp/studio808-upstream
+          rm -rf /tmp/studio808-upstream/.git
+
+      - name: Import complete source tree
+        run: |
+          set -euo pipefail
+          rsync -a --delete \
+            --exclude='/.git/' \
+            --exclude='/.github/workflows/android-apk.yml' \
+            --exclude='/.github/workflows/cloudflare-mcp.yml' \
+            --exclude='/mcp-relay/' \
+            /tmp/studio808-upstream/ ./
+          mkdir -p .github/workflows
+          git status --short
+
+      - name: Apply STUDIO 808 application identity
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          root = Path(".")
+          text_ext = {".rs", ".toml", ".json", ".json5", ".yaml", ".yml", ".xml", ".html", ".css", ".js", ".mjs", ".ts", ".tsx", ".md", ".txt", ".sh", ".desktop", ".svg", ".properties"}
+          replacements = [
+              ("Rustudio", "STUDIO 808"),
+              ("RUSTUDIO", "STUDIO 808"),
+              ("io.github.rippelz.rustudio", "io.github.oekdosq.studio808"),
+          ]
+          for path in root.rglob("*"):
+              if not path.is_file() or path.suffix.lower() not in text_ext:
+                  continue
+              if ".git" in path.parts or "target" in path.parts:
+                  continue
+              try:
+                  data = path.read_text(encoding="utf-8")
+              except (UnicodeDecodeError, OSError):
+                  continue
+              updated = data
+              for old, new in replacements:
+                  updated = updated.replace(old, new)
+              if updated != data:
+                  path.write_text(updated, encoding="utf-8")
+
+          manifest = Path("tools/android/AndroidManifest.xml")
+          if manifest.exists():
+              s = manifest.read_text()
+              s = re.sub(r'package="[^"]+"', 'package="io.github.oekdosq.studio808"', s, count=1)
+              s = s.replace('android:authorities="io.github.rippelz.rustudio.documents"', 'android:authorities="io.github.oekdosq.studio808.documents"')
+              manifest.write_text(s)
+          PY
+
+      - name: Preserve upstream license and add project identity
+        run: |
+          cat > README.md <<'EOF'
+          # STUDIO 808
+
+          STUDIO 808 is an independently maintained application source tree based on the upstream Rustudio v0.11.4 codebase, imported as a complete source snapshot.
+
+          This repository is not a GitHub fork and Android builds are produced from the source committed here; build workflows must not clone upstream at build time.
+
+          Upstream attribution, copyright notices, and license terms are retained in the source tree. See LICENSE and CREDITS.md.
+
+          Android application ID: `io.github.oekdosq.studio808`.
+          EOF
+          git add -A
+          if git diff --cached --quiet; then
+            echo "No source changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Import complete STUDIO 808 source snapshot"
+          git push origin HEAD:main
