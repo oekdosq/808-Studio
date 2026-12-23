@@ -111,7 +111,7 @@ jobs:
           set -euo pipefail
           chmod +x tools/android/build-apk.sh
           tools/android/build-apk.sh --arm64
-          mkdir -p ../dist
+          mkdir -p dist
           cp target/android/rustudio-0.11.4-arm64-v8a.apk dist/STUDIO-808-v0.11.4-arm64-v8a.apk
 
       - name: Verify APK
