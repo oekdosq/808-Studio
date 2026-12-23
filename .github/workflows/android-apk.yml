@@ -1,0 +1,132 @@
+name: STUDIO 808 Android APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: studio808-android-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_INCREMENTAL: 0
+  CARGO_TERM_COLOR: always
+
+jobs:
+  build-android-arm64:
+    name: Build STUDIO 808 (Android ARM64)
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Checkout STUDIO 808 build config
+        uses: actions/checkout@v4
+
+      - name: Get pinned Rustudio source
+        run: |
+          git clone --depth 1 --branch v0.11.4 https://github.com/rustudio-org/rustudio.git upstream
+
+      - name: Brand Android app as STUDIO 808
+        run: |
+          set -euo pipefail
+          python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          from PIL import Image, ImageDraw, ImageFont
+          from pathlib import Path
+
+          root = Path("upstream/assets/icons")
+          root.mkdir(parents=True, exist_ok=True)
+          size = 512
+          im = Image.new("RGBA", (size, size), (19, 23, 29, 255))
+          d = ImageDraw.Draw(im)
+          d.rounded_rectangle((18, 18, 494, 494), radius=104, fill=(25, 31, 39, 255), outline=(232, 163, 61, 255), width=12)
+          d.rounded_rectangle((76, 86, 436, 306), radius=40, fill=(31, 39, 49, 255), outline=(75, 85, 98, 255), width=5)
+          # Audio waveform mark
+          bars = [44, 82, 126, 168, 118, 72, 112, 158, 92, 48]
+          x0, gap, bw, cy = 108, 31, 16, 194
+          for i, h in enumerate(bars):
+              x = x0 + i * gap
+              d.rounded_rectangle((x, cy-h//2, x+bw, cy+h//2), radius=8, fill=(232, 163, 61, 255))
+          font_path = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+          font = ImageFont.truetype(font_path, 112)
+          text = "808"
+          box = d.textbbox((0, 0), text, font=font)
+          tw, th = box[2]-box[0], box[3]-box[1]
+          d.text(((size-tw)//2, 330-box[1]), text, font=font, fill=(245, 242, 235, 255), stroke_width=1)
+          for n in (48, 64, 128, 256):
+              im.resize((n, n), Image.Resampling.LANCZOS).save(root / f"rustudio-{n}.png")
+          manifest = Path("upstream/tools/android/AndroidManifest.xml")
+          s = manifest.read_text()
+          s = s.replace('android:label="Rustudio"', 'android:label="STUDIO 808"')
+          manifest.write_text(s)
+          PY
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Android SDK and NDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platforms;android-35 build-tools;35.0.0 ndk;27.2.12479018'
+
+      - name: Set up Rust ARM64 target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+
+      - name: Cache Rust dependencies
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            upstream -> upstream/target
+
+      - name: Install native build dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends clang lld llvm pkg-config zstd
+
+      - name: Build APK
+        working-directory: upstream
+        env:
+          ANDROID_NDK_HOME: ${{ env.ANDROID_HOME }}/ndk/27.2.12479018
+        run: |
+          set -euo pipefail
+          chmod +x tools/android/build-apk.sh
+          tools/android/build-apk.sh --arm64
+          mkdir -p ../dist
+          cp target/android/rustudio-0.11.4-arm64-v8a.apk ../dist/STUDIO-808-v0.11.4-arm64-v8a.apk
+
+      - name: Verify APK
+        run: |
+          set -euo pipefail
+          APK=dist/STUDIO-808-v0.11.4-arm64-v8a.apk
+          test -s "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -F "application-label:'STUDIO 808'"
+          unzip -l "$APK" | grep -q 'lib/arm64-v8a/librustudio_android.so'
+          sha256sum "$APK" | tee dist/SHA256SUMS.txt
+
+      - name: Upload APK artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: STUDIO-808-Android-ARM64
+          path: dist/*
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish downloadable GitHub release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: studio808-v0.11.4-build-${{ github.run_number }}
+          name: STUDIO 808 v0.11.4 (build ${{ github.run_number }})
+          prerelease: true
+          generate_release_notes: false
+          files: |
+            dist/STUDIO-808-v0.11.4-arm64-v8a.apk
+            dist/SHA256SUMS.txt
