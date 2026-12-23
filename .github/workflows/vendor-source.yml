@@ -59,24 +59,34 @@ jobs:
           import re
 
           root = Path(".")
-          text_ext = {".rs", ".toml", ".json", ".json5", ".yaml", ".yml", ".xml", ".html", ".css", ".js", ".mjs", ".ts", ".tsx", ".md", ".txt", ".sh", ".desktop", ".svg", ".properties"}
           replacements = [
               ("Rustudio", "STUDIO 808"),
               ("RUSTUDIO", "STUDIO 808"),
               ("io.github.rippelz.rustudio", "io.github.oekdosq.studio808"),
           ]
+          string_literal = re.compile(r'"(?:\\.|[^"\\])*"')
+
+          def replace_text(value):
+              for old, new in replacements:
+                  value = value.replace(old, new)
+              return value
+
           for path in root.rglob("*"):
-              if not path.is_file() or path.suffix.lower() not in text_ext:
-                  continue
-              if ".git" in path.parts or "target" in path.parts or ".github" in path.parts:
+              if not path.is_file() or ".git" in path.parts or "target" in path.parts or ".github" in path.parts:
                   continue
               try:
                   data = path.read_text(encoding="utf-8")
               except (UnicodeDecodeError, OSError):
                   continue
-              updated = data
-              for old, new in replacements:
-                  updated = updated.replace(old, new)
+              suffix = path.suffix.lower()
+              if suffix == ".rs":
+                  updated = string_literal.sub(lambda m: replace_text(m.group(0)), data)
+              elif suffix in {".toml", ".properties"}:
+                  updated = string_literal.sub(lambda m: replace_text(m.group(0)), data)
+              elif suffix in {".md", ".txt", ".json", ".json5", ".xml", ".html", ".css", ".js", ".mjs", ".ts", ".tsx", ".svg", ".desktop"}:
+                  updated = replace_text(data)
+              else:
+                  continue
               if updated != data:
                   path.write_text(updated, encoding="utf-8")
 
