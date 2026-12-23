@@ -81,9 +81,12 @@ jobs:
               suffix = path.suffix.lower()
               if suffix == ".rs":
                   updated = string_literal.sub(lambda m: replace_text(m.group(0)), data)
-              elif suffix in {".toml", ".properties"}:
+              elif suffix in {".toml", ".properties", ".java"}:
                   updated = string_literal.sub(lambda m: replace_text(m.group(0)), data)
-              elif suffix in {".md", ".txt", ".json", ".json5", ".xml", ".html", ".css", ".js", ".mjs", ".ts", ".tsx", ".svg", ".desktop"}:
+              elif suffix == ".xml":
+                  updated = re.sub(r'android:label="Rustudio"', 'android:label="STUDIO 808"', data)
+                  updated = re.sub(r'<string name="app_name">Rustudio</string>', '<string name="app_name">STUDIO 808</string>', updated)
+              elif suffix in {".md", ".txt", ".json", ".json5", ".html", ".css", ".js", ".mjs", ".ts", ".tsx", ".svg", ".desktop"}:
                   updated = replace_text(data)
               else:
                   continue
