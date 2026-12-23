@@ -43,6 +43,7 @@ jobs:
             --exclude='/.git/' \
             --exclude='/.github/workflows/android-apk.yml' \
             --exclude='/.github/workflows/cloudflare-mcp.yml' \
+            --exclude='/.github/workflows/vendor-source.yml' \
             --exclude='/mcp-relay/' \
             /tmp/studio808-upstream/ ./
           mkdir -p .github/workflows
