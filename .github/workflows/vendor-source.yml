@@ -99,6 +99,33 @@ jobs:
               s = re.sub(r'package="[^"]+"', 'package="io.github.oekdosq.studio808"', s, count=1)
               s = s.replace('android:authorities="io.github.rippelz.rustudio.documents"', 'android:authorities="io.github.oekdosq.studio808.documents"')
               manifest.write_text(s)
+
+          # Keep PowerVR BXM/AXM Vulkan queue work on one thread. The
+          # upstream capability predicate already identifies this exact
+          # driver family; this wires it into the editor before rendering.
+          game = Path("crates/rustudio-player/src/game.rs")
+          if game.exists():
+              source = game.read_text()
+              marker = "            rustudio_render::gpu_health::watch(&rs.adapter, &rs.device);\\n"
+              patch = marker + """            // PowerVR BXM/AXM Vulkan drivers can lose the device when
+              // render-thread queue submissions race main-thread or worker
+              // buffer allocations. Keep all wgpu work serialized on the
+              // Android UI thread for these adapters. This also disables
+              // worker-side staging/mip paths via single_context_backend.
+              if rustudio_render::gpu_caps::single_context_backend(&rs.device) {
+                  rustudio_render::render_thread::set_inline(true);
+                  log::warn!(
+                      target: "rustudio::gpu",
+                      "STUDIO 808 compatibility mode: serializing all GPU work for {} ({:?})",
+                      rs.adapter.get_info().name,
+                      rs.adapter.get_info().backend
+                  );
+              }
+          """
+              if "set_inline(true)" not in source:
+                  if marker not in source:
+                      raise SystemExit("PowerVR patch insertion point missing in game.rs")
+                  game.write_text(source.replace(marker, patch, 1))
           PY
 
       - name: Preserve upstream license and add project identity
