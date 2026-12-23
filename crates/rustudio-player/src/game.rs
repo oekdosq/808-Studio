@@ -470,9 +470,8 @@ impl Game {
     // worker-side staging/mip paths via single_context_backend.
     if rustudio_render::gpu_caps::single_context_backend(&rs.device) {
         rustudio_render::render_thread::set_inline(true);
-        log::warn!(
-            target: "rustudio::gpu",
-            "STUDIO 808 compatibility mode: serializing all GPU work for {} ({:?})",
+        eprintln!(
+            "[STUDIO 808 GPU] serializing all GPU work for {} ({:?})",
             rs.adapter.get_info().name,
             rs.adapter.get_info().backend
         );
