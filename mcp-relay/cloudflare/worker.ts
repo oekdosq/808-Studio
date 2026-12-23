@@ -13,6 +13,7 @@ const cors = {
 function json(data: unknown, status = 200, headers: HeadersInit = {}) {
   const h = new Headers(cors);
   h.set("Content-Type", "application/json; charset=utf-8");
+  h.set("Cache-Control", "no-store");
   new Headers(headers).forEach((v, k) => h.set(k, v));
   return new Response(JSON.stringify(data), { status, headers: h });
 }
@@ -59,7 +60,7 @@ async function rpc(url: string, token: string | null, payload: unknown, session?
   const headers = new Headers({ "Content-Type": "application/json", Accept: "application/json, text/event-stream", "bypass-tunnel-reminder": "true" });
   if (token) headers.set("Authorization", "Bearer " + token);
   if (session) headers.set("Mcp-Session-Id", session);
-  const r = await fetch(url, { method: "POST", headers, body: JSON.stringify(payload), redirect: "follow", signal: AbortSignal.timeout(55000) });
+  const r = await fetch(url, { method: "POST", headers, body: JSON.stringify(payload), redirect: "manual", signal: AbortSignal.timeout(55000) });
   const text = await r.text();
   let parsed: any = null;
   if (text.trim()) {
