@@ -69,6 +69,16 @@ jobs:
               im.resize((n, n), Image.Resampling.LANCZOS).save(root / f"rustudio-{n}.png")
           manifest = Path("upstream/tools/android/AndroidManifest.xml")
           s = manifest.read_text()
+          # Give STUDIO 808 its own Android package ID so it can coexist
+          # with the upstream Rustudio install instead of colliding with it.
+          s = s.replace(
+              'package="io.github.rippelz.rustudio"',
+              'package="io.github.oekdosq.studio808"',
+          )
+          s = s.replace(
+              'android:authorities="io.github.rippelz.rustudio.documents"',
+              'android:authorities="io.github.oekdosq.studio808.documents"',
+          )
           s = s.replace('android:label="Rustudio"', 'android:label="STUDIO 808"')
           manifest.write_text(s)
           PY
@@ -115,6 +125,7 @@ jobs:
           APK=dist/STUDIO-808-v0.11.4-arm64-v8a.apk
           test -s "$APK"
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" verify "$APK"
+          "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -F "package: name='io.github.oekdosq.studio808'"
           "$ANDROID_HOME/build-tools/35.0.0/aapt" dump badging "$APK" | grep -F "application-label:'STUDIO 808'"
           unzip -l "$APK" | grep -q 'lib/arm64-v8a/librustudio_android.so'
           sha256sum "$APK" | tee dist/SHA256SUMS.txt
