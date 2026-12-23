@@ -28,7 +28,7 @@ pub use client_link::{ClientLinkSync, LinkShape, RemoteLinkCollider, RemoteLinkP
 pub use hum_body::{ClientMoverProp, ClientMoverSpec, extract_client_movers};
 
 // Fixed hasher (FxHash): iteration over these maps decides body creation, removal and
-// stepping order, and under STUDIO 808_DETERMINISTIC (counter refs) must be the same on every
+// stepping order, and under RUSTUDIO_DETERMINISTIC (counter refs) must be the same on every
 // run; std's RandomState differs per process.
 use rustc_hash::{FxHashMap as HashMap, FxHashSet as HashSet};
 use std::sync::Mutex;
@@ -834,7 +834,7 @@ fn mesh_shape_uncached(sig: &Sig, id: &str) -> Option<(rp::SharedShape, bool)> {
     }
     #[cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "android")))]
     {
-    // STUDIO 808_DETERMINISTIC=1 (test runs): wait for the decomposition, so the part has
+    // RUSTUDIO_DETERMINISTIC=1 (test runs): wait for the decomposition, so the part has
     // its final shape from its first tick on every run (the workers finish on wall time).
     let found = if rbx_dom_weak::deterministic() {
         col::wait_ready(id, sig.fidelity, std::time::Duration::from_secs(60))
@@ -1674,7 +1674,7 @@ impl PhysicsJob {
 
     /// Whether hurrying the unfinished job gets the frame its world sooner: always once
     /// its own ticks are done (it is catching up the environment); before that, when
-    /// the rest of its ticks would take more than STUDIO 808_PHYSICS_HURRY_MIN_MS (2) longer
+    /// the rest of its ticks would take more than RUSTUDIO_PHYSICS_HURRY_MIN_MS (2) longer
     /// in full than hurried. A world whose Humanoid-only ticks cost about what its full
     /// ones do (a test place: ~100 NPCs, little else awake) is waited for as before.
     pub fn should_hurry(&self) -> bool {
@@ -1808,7 +1808,7 @@ pub struct Physics {
     dyn_version: u64,
     /// Movement of loose assemblies only. Humanoid motion is tracked separately.
     loose_motion: u64,
-    /// STUDIO 808_SOLVER=studio: the connector descriptions of the last frame and what
+    /// RUSTUDIO_SOLVER=studio: the connector descriptions of the last frame and what
     /// each was read from (physics_joints.rs `studio_constraints`).
     pub(super) sj_cache: Option<joints::SjCache>,
     /// Constraints' own properties as the per-frame scans read them (physics_joints.rs).
@@ -1926,13 +1926,13 @@ pub struct Physics {
     pub char_group: String,
     /// Humanoid characters as dynamic assemblies (physics_humanoid.rs).
     pub hums: hum_body::Hums,
-    /// STUDIO 808_SOLVER=studio: the player's character and the client's own loose parts
+    /// RUSTUDIO_SOLVER=studio: the player's character and the client's own loose parts
     /// (physics_client_link.rs).
     pub(crate) link: client_link::Link,
-    /// STUDIO 808_SOLVER=studio: the Studio solver port steps the bodies and
+    /// RUSTUDIO_SOLVER=studio: the Studio solver port steps the bodies and
     /// rapier only finds the contacts (src/solver). None = rapier's pipeline.
     pub studio: Option<Box<crate::solver::StudioSolver>>,
-    /// STUDIO 808_SOLVER_STATS=1: bodies / contacts / islands counted after
+    /// RUSTUDIO_SOLVER_STATS=1: bodies / contacts / islands counted after
     /// every world step (either solver).
     census: Option<Box<crate::solver::Census>>,
     /// Workspace.PhysicsEnvironmentalThrottle and its adaptive level (throttle.rs).
@@ -2147,20 +2147,20 @@ fn controller_assemblies<'a>(
     })
 }
 
-/// STUDIO 808_PHYSICS_HURRY=0: a publication waits for the whole world's batch (A/B).
+/// RUSTUDIO_PHYSICS_HURRY=0: a publication waits for the whole world's batch (A/B).
 pub fn hurry_enabled() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *ON.get_or_init(|| std::env::var("STUDIO 808_PHYSICS_HURRY").as_deref() != Ok("0"))
 }
 
-/// STUDIO 808_PHYSICS_CATCHUP=0: a hurried frame's environment ticks are lost, as a
+/// RUSTUDIO_PHYSICS_CATCHUP=0: a hurried frame's environment ticks are lost, as a
 /// throttled frame's are, instead of owed (A/B).
 fn catch_up_enabled() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *ON.get_or_init(|| std::env::var("STUDIO 808_PHYSICS_CATCHUP").as_deref() != Ok("0"))
 }
 
-/// STUDIO 808_PHYSICS_HURRY_MIN_MS: the least saving a hurry must promise
+/// RUSTUDIO_PHYSICS_HURRY_MIN_MS: the least saving a hurry must promise
 /// (`PhysicsJob::should_hurry`).
 fn hurry_min_ms() -> f32 {
     static M: std::sync::OnceLock<f32> = std::sync::OnceLock::new();
@@ -2182,7 +2182,7 @@ fn tick_dump_on() -> bool {
 }
 
 /// The world step: Studio's 1/240 s. (hz, iterations, max steps a frame)
-/// STUDIO 808_HUM_DEBUG is set (read once: the Humanoid paths asked the
+/// RUSTUDIO_HUM_DEBUG is set (read once: the Humanoid paths asked the
 /// environment per character per step).
 pub fn hum_debug() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
@@ -3094,7 +3094,7 @@ impl Physics {
         // 1. Close over welds and old assemblies.
         let b1 = rustudio_core::bench::scope("pb_close");
         let mut all: HashSet<Ref> = HashSet::default();
-        // (Sets are walked in ref order: with STUDIO 808_DETERMINISTIC refs follow
+        // (Sets are walked in ref order: with RUSTUDIO_DETERMINISTIC refs follow
         // creation order, and rapier's arena indices — the solver's body and contact
         // order — come out the same on every run.)
         let mut stack: Vec<Ref> = seeds.iter().copied().collect();
@@ -3647,13 +3647,13 @@ impl Physics {
             all = true;
             changed.extend(c2s.keys().copied());
         }
-        // STUDIO 808_SOLVER=studio: replicated parts the client took out of its Workspace
+        // RUSTUDIO_SOLVER=studio: replicated parts the client took out of its Workspace
         // (physics_client_link.rs).
         if local_scenery && self.studio.is_some() && !client_link::off() && (all || !trees.is_empty()) {
             let _l = rustudio_core::bench::scope("ps_link_trees");
             self.link_note_trees(server, client, c2s, &trees, all);
         }
-        // STUDIO 808_SOLVER=studio: CanCollide the client changed on a replicated part
+        // RUSTUDIO_SOLVER=studio: CanCollide the client changed on a replicated part
         // (physics_client_link.rs `nocollide`).
         if local_scenery && self.studio.is_some() && !client_link::off() {
             if all {
@@ -5326,7 +5326,7 @@ impl Physics {
         let mut out: Vec<(rp::RigidBodyHandle, Vec3, Vec3)> = Vec::new();
         let mut states: HashMap<rp::RigidBodyHandle, BodyState> = HashMap::default();
         let mut lv_axes: HashMap<rp::RigidBodyHandle, Vec<Vec3>> = HashMap::default();
-        // STUDIO 808_SOLVER=studio: every mover class is the solver's (rows, a Solver::Force
+        // RUSTUDIO_SOLVER=studio: every mover class is the solver's (rows, a Solver::Force
         // item, or a JOINT Open hook): studio_constraints. Still accumulate Force/Torque
         // movers on Humanoid bodies into `hums.fext` so the Humanoid controller sees
         // server-created BodyForce/VectorForce (e.g. Gravity Coil) without double-applying
@@ -5884,7 +5884,7 @@ impl Physics {
         self.asms.get(&id).map(|a| a.body)
     }
 
-    /// Harness (--solver-ticks STUDIO 808_SOLVER_REPLAY).
+    /// Harness (--solver-ticks RUSTUDIO_SOLVER_REPLAY).
     pub fn harness_set_state(&mut self, r: Ref, xf: &Xform, v: Vec3, w: Vec3) {
         self.restore_part_state(r, xf, v, w);
     }
@@ -6363,11 +6363,11 @@ impl Physics {
         self.pending_explosion_impulses.push((r, linear, at, angular, 30));
     }
 
-    /// STUDIO 808_TICK_DUMP=FILE ( character
+    /// RUSTUDIO_TICK_DUMP=FILE ( character
     /// scenes in Play): once Workspace.StepLab holds a child named "Tick0", every
     /// world tick appends `tick name` + the 18 columns of --solver-ticks for the
-    /// parts named in STUDIO 808_TICK_TRACK (comma-separated, searched under
-    /// StepLab), positions relative to STUDIO 808_TICK_ORIGIN (default 3000,500,3000).
+    /// parts named in RUSTUDIO_TICK_TRACK (comma-separated, searched under
+    /// StepLab), positions relative to RUSTUDIO_TICK_ORIGIN (default 3000,500,3000).
     /// Only the world that first sees Tick0 with a moving tracked part dumps.
     fn dump_tick(&self, doc: &Document) {
         use std::io::Write;
@@ -6876,7 +6876,7 @@ impl Physics {
                 _ => None,
             })
             .unwrap_or_default();
-        // Harness: STUDIO 808_PHYSICS_ENV_THROTTLE=<enum value> overrides the property
+        // Harness: RUSTUDIO_PHYSICS_ENV_THROTTLE=<enum value> overrides the property
         // (it is not scriptable; 2 = Always measures Humanoid-only ticks).
         static FORCE: std::sync::OnceLock<Option<u32>> = std::sync::OnceLock::new();
         if let Some(v) = *FORCE.get_or_init(|| std::env::var("STUDIO 808_PHYSICS_ENV_THROTTLE").ok().and_then(|v| v.parse().ok())) {
@@ -6893,7 +6893,7 @@ impl Physics {
         if self.fixed_step {
             // A simulation frame is its whole ticks, no more and no fewer:
             // nothing carried in from the last frame, no partly covered
-            // tick run early (fixed simulation; STUDIO 808 keeps 240 Hz ticks,
+            // tick run early (fixed simulation; Rustudio keeps 240 Hz ticks,
             // so a 1/60 s frame is four).
             let ticks = (dt.max(0.0) / h).round() as usize;
             self.accum = ticks as f32 * h;
@@ -7396,7 +7396,7 @@ impl Physics {
         let owner_hooks = hum_body::OwnerHooks(&self.hums.roles, self.gravity, &self.hums.mid, &self.link, &self.by_collider);
         let hooks: &dyn rp::PhysicsHooks = if self.hums.by_model.is_empty() && self.link.is_empty() { &() } else { &owner_hooks };
         if let Some(sv) = self.studio.as_mut() {
-            // STUDIO 808_SOLVER=studio: rapier's collision detection, then
+            // RUSTUDIO_SOLVER=studio: rapier's collision detection, then
             // src/solver for islands, rows, the solve and integration.
             sv.joint_instances.clear();
             for (r, l) in &self.live_joints {

@@ -1,6 +1,6 @@
 //! Desktop UI on touch screens. Reserve the three edges before laying out
 //! the dock so neither the scene nor the panel contents sit under a button.
-use super::{native_tab_enabled, STUDIO 808App, Tab};
+use super::{native_tab_enabled, RustudioApp, Tab};
 use crate::panels::Spot;
 use egui::{pos2, vec2, Align2, FontId, Rect, Sense, Ui};
 use egui_dock::{Node, NodeIndex, Tree};
@@ -155,7 +155,7 @@ fn remember_edges(strips: &mut Vec<(Tab, Spot)>, tree: &Tree<Tab>, doc: NodeInde
     }
 }
 
-impl STUDIO 808App {
+impl RustudioApp {
     pub(super) fn reserve_dock_strips(&mut self, bounds: Rect) -> Rect {
         let Some((doc, _)) = self.dock.find_main_surface_tab(&Tab::Viewport) else {
             return bounds;
@@ -507,7 +507,7 @@ mod tests {
         let _mode =
             rustudio_core::rustudio_settings::override_ui_mode_for_thread(Some(false), Some(true));
         let ctx = egui::Context::default();
-        let mut app = STUDIO 808App::new_in(
+        let mut app = RustudioApp::new_in(
             &ctx,
             None,
             None,
@@ -575,7 +575,7 @@ mod tests {
         let _mode =
             rustudio_core::rustudio_settings::override_ui_mode_for_thread(Some(false), Some(true));
         let ctx = egui::Context::default();
-        let mut app = STUDIO 808App::new_in(
+        let mut app = RustudioApp::new_in(
             &ctx,
             None,
             None,
@@ -607,7 +607,7 @@ mod tests {
         let _mode =
             rustudio_core::rustudio_settings::override_ui_mode_for_thread(Some(false), Some(true));
         let ctx = egui::Context::default();
-        let mut app = STUDIO 808App::new_in(
+        let mut app = RustudioApp::new_in(
             &ctx,
             None,
             None,

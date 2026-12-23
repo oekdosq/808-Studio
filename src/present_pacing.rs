@@ -19,7 +19,7 @@ use rustudio_core::time::{Duration, Instant};
 
 use eframe::egui_wgpu::{self, winit::PresentStage};
 
-/// Watches the root window's paint (and traces it, `STUDIO 808_PRESENT_TRACE`).
+/// Watches the root window's paint (and traces it, `RUSTUDIO_PRESENT_TRACE`).
 pub fn install() {
     egui_wgpu::winit::set_present_observer(observe);
 }

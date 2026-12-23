@@ -200,7 +200,7 @@ usage: rustudio [FILE] [--demo] [--play] [--screenshot OUT.png] [--self-test OUT
   --play-host IP:PORT --play-invite FILE
                        host a private network Play session and create a new invite
   --play-connect IP:PORT --play-invite FILE
-                       join a trusted STUDIO 808 host with its private invite
+                       join a trusted Rustudio host with its private invite
   --play-only          --no-ui --play
   --overlays           with --no-ui in Edit state: keep the editor's overlays
   --headless           no window, no compositor, no display server (no gamescope
@@ -208,7 +208,7 @@ usage: rustudio [FILE] [--demo] [--play] [--screenshot OUT.png] [--self-test OUT
                        WxH and read back for shots; 60 frames a second (unpaced
                        with --bench). Silent unless --audio. Hides Play Core UI
                        (topbar, leaderboard, chat) by default unless --show-core-ui
-                       or STUDIO 808_SHOW_CORE_UI=1. With --no-ui or --play-only only
+                       or RUSTUDIO_SHOW_CORE_UI=1. With --no-ui or --play-only only
   --device-scale S     with --headless: draw at device pixel scale S (1.5, 2, ...)
                        as a Roblox client on a HiDPI display: --window WxH stays
                        the logical view the GUI lays out in (and --click / --ldrag
@@ -232,10 +232,10 @@ usage: rustudio [FILE] [--demo] [--play] [--screenshot OUT.png] [--self-test OUT
                        in a fixed order. Not deterministic: when downloaded
                        assets arrive, table/function addresses in tostring,
                        GUIDs. tick / os.time / os.date / DateTime.now start at
-                       2026-01-01 00:00 UTC (STUDIO 808_EPOCH=SECONDS to change)
+                       2026-01-01 00:00 UTC (RUSTUDIO_EPOCH=SECONDS to change)
   --rtt MS             simulate round-trip network latency in milliseconds
                        (one-way lag = MS/2 on replication and remotes; also
-                       STUDIO 808_RTT_MS)
+                       RUSTUDIO_RTT_MS)
   --screenshot FILE    draw ~120 frames, save the window as PNG, exit
   --self-test FILE     drive the editor with scripted input, write results, exit
   --shot-after S       with --screenshot: take it S seconds after start
@@ -247,10 +247,10 @@ usage: rustudio [FILE] [--demo] [--play] [--screenshot OUT.png] [--self-test OUT
                        is open, as a local plugin (user_<file name>); repeatable
   --plugins-dir DIR    load every plugin file in DIR, in Studio's order (.lua, .luau,
                        .rbxm, .rbxmx, each by name)
-  --no-plugins         no plugin loads at all (also STUDIO 808_NO_PLUGINS=1)
+  --no-plugins         no plugin loads at all (also RUSTUDIO_NO_PLUGINS=1)
   --addon DIR          load a RusTudio addon directory for this run (repeatable)
   --with-addons        load installed user addons even in harness/deterministic runs
-  --no-addons          disable user addons (safe mode; also STUDIO 808_NO_ADDONS=1)
+  --no-addons          disable user addons (safe mode; also RUSTUDIO_NO_ADDONS=1)
   --bench-vsync        keep the interactive presentation mode with --bench
   --installed-plugin ID:FILE  load FILE as the installed plugin ID (cloud_<ID>)
   --action plugin-button:TOOLBAR/BUTTON@S, --action plugin-action:ACTIONID@S,
@@ -259,13 +259,13 @@ usage: rustudio [FILE] [--demo] [--play] [--screenshot OUT.png] [--self-test OUT
                        fire a plugin toolbar button's Click / a PluginAction's
                        Triggered at S seconds (works with --no-ui)
   --api-coverage OUT [GAPS…]  measure API coverage against app/api-dump.json
-                       (STUDIO 808_GAPS files from real runs add call gaps)
+                       (RUSTUDIO_GAPS files from real runs add call gaps)
   --dump-scripts PLACE DIR  write every script's source under DIR
   --log FILE           with --screenshot: write the Output lines to FILE
   --key NAME@S[:HOLD]  press a key at S seconds (held HOLD seconds)
   --shift S:HOLD       hold Shift from S seconds for HOLD seconds
   --clients N          number of simulated clients in Play (1..=8, default 1;
-                       also STUDIO 808_CLIENTS). Target clients with
+                       also RUSTUDIO_CLIENTS). Target clients with
                        --luau client:2 FILE@S
   --play-multi N       start Server & Clients with N players (0..=8)
   --luau server|client[:N] FILE@S  run the Luau in FILE on that side of Play at S
@@ -349,7 +349,7 @@ physics (environment):
 
 /// Test runs (--screenshot / --self-test) re-launch themselves inside a headless
 /// gamescope so they never open a window on the user's screen.
-/// STUDIO 808_VISIBLE_TESTS=1 keeps them on screen.
+/// RUSTUDIO_VISIBLE_TESTS=1 keeps them on screen.
 #[cfg(target_os = "linux")]
 fn rerun_headless() -> Option<i32> {
     use std::os::unix::fs::OpenOptionsExt;
@@ -376,7 +376,7 @@ fn rerun_headless() -> Option<i32> {
         .unwrap_or(("1265".into(), h.into()));
     // gamescope's own lines (and its Xwayland's: swapchain notes, "failed to
     // read Wayland events" at exit) go to a file. gamescope closes inherited
-    // descriptors, so rustudio inside writes to two FIFOs (STUDIO 808_PARENT_OUT
+    // descriptors, so rustudio inside writes to two FIFOs (RUSTUDIO_PARENT_OUT
     // / _ERR, see restore_parent_fds) that this process copies to its own
     // stdout / stderr.
     let tmp = std::env::temp_dir().join(format!("rustudio-headless-{}", std::process::id()));
@@ -510,7 +510,7 @@ fn rerun_headless() -> Option<i32> {
 /// stderr (FIFOs it copies from, STUDIO 808_PARENT_OUT / _ERR), not gamescope's.
 #[cfg(target_os = "linux")]
 fn restore_parent_fds() {
-    for (var, to) in [("STUDIO 808_PARENT_OUT", 1), ("STUDIO 808_PARENT_ERR", 2)] {
+    for (var, to) in [("RUSTUDIO_PARENT_OUT", 1), ("RUSTUDIO_PARENT_ERR", 2)] {
         let Some(p) = std::env::var_os(var) else { continue };
         // (Our own children, e.g. a nested test run, don't inherit it.)
         std::env::remove_var(var);
@@ -597,8 +597,8 @@ pub fn run() -> eframe::Result<()> {
     {
         let argv: Vec<String> = std::env::args().collect();
         let headless = argv.iter().any(|a| a == "--headless" || a == "--no-render");
-        if headless && !argv.iter().any(|a| a == "--audio") && std::env::var_os("STUDIO 808_NO_AUDIO").is_none() {
-            std::env::set_var("STUDIO 808_NO_AUDIO", "1");
+        if headless && !argv.iter().any(|a| a == "--audio") && std::env::var_os("RUSTUDIO_NO_AUDIO").is_none() {
+            std::env::set_var("RUSTUDIO_NO_AUDIO", "1");
         }
         // (lsfg-vk's frame generation layer, when installed, only adds
         // errors about its own config to a run that presents nothing.)
@@ -608,23 +608,23 @@ pub fn run() -> eframe::Result<()> {
         // No update check (and so no "Update available" notice in the
         // corner) in headless and harness runs: their captures are compared
         // picture by picture.
-        if (headless || is_test_run(&argv)) && std::env::var_os("STUDIO 808_NO_UPDATE_CHECK").is_none() {
-            std::env::set_var("STUDIO 808_NO_UPDATE_CHECK", "1");
+        if (headless || is_test_run(&argv)) && std::env::var_os("RUSTUDIO_NO_UPDATE_CHECK").is_none() {
+            std::env::set_var("RUSTUDIO_NO_UPDATE_CHECK", "1");
         }
     }
     restore_parent_fds();
     rustudio_core::diagnostics::init();
     rustudio_core::log::record_boot(
         env!("CARGO_PKG_VERSION"),
-        option_env!("STUDIO 808_GIT_SHA").or(option_env!("STUDIO 808_GIT")),
+        option_env!("RUSTUDIO_GIT_SHA").or(option_env!("RUSTUDIO_GIT")),
         std::env::consts::OS,
         std::env::consts::ARCH,
     );
     log::info!(
-        "STUDIO 808 {} ({}) on {}/{}",
+        "Rustudio {} ({}) on {}/{}",
         env!("CARGO_PKG_VERSION"),
-        option_env!("STUDIO 808_GIT_SHA")
-            .or(option_env!("STUDIO 808_GIT"))
+        option_env!("RUSTUDIO_GIT_SHA")
+            .or(option_env!("RUSTUDIO_GIT"))
             .unwrap_or("unknown commit"),
         std::env::consts::OS,
         std::env::consts::ARCH
@@ -641,12 +641,12 @@ pub fn run() -> eframe::Result<()> {
         return player_app::run();
     }
     // STUDIO 808_CRASH_TEST=panic|segv|thread: check the reports themselves.
-    match std::env::var("STUDIO 808_CRASH_TEST").as_deref() {
-        Ok("panic") => panic!("STUDIO 808_CRASH_TEST panic"),
+    match std::env::var("RUSTUDIO_CRASH_TEST").as_deref() {
+        Ok("panic") => panic!("RUSTUDIO_CRASH_TEST panic"),
         Ok("thread") => {
             let _ = std::thread::Builder::new()
                 .name("crash-test".into())
-                .spawn(|| panic!("STUDIO 808_CRASH_TEST thread panic"))
+                .spawn(|| panic!("RUSTUDIO_CRASH_TEST thread panic"))
                 .map(|h| h.join());
         }
         // SAFETY: deliberately faults, to test the signal report.
@@ -660,7 +660,7 @@ pub fn run() -> eframe::Result<()> {
     rustudio_render::matpack::init_from_env();
     // STUDIO 808_PLACE_CONTEXT=ID: ask asset delivery in that Roblox place's
     // context for a local file (a copy of a Roblox place).
-    if let Some(p) = std::env::var("STUDIO 808_PLACE_CONTEXT").ok().and_then(|v| v.parse().ok()) {
+    if let Some(p) = std::env::var("RUSTUDIO_PLACE_CONTEXT").ok().and_then(|v| v.parse().ok()) {
         rustudio_account::session::set_place_context(p);
     }
     // Plugin store commands (src/plugin_store/cli.rs), no window.
@@ -1340,7 +1340,7 @@ pub fn run() -> eframe::Result<()> {
     }
     let (show_core_gui, show_core_gui_explicit) = run_harness::resolve_show_core_gui(
         show_core_ui,
-        std::env::var("STUDIO 808_SHOW_CORE_UI").ok().as_deref(),
+        std::env::var("RUSTUDIO_SHOW_CORE_UI").ok().as_deref(),
         headless,
     );
     let harness = app::Harness {
@@ -1469,7 +1469,7 @@ pub fn run() -> eframe::Result<()> {
     // Driven for comparison captures (src/control.rs): open without taking
     // focus and stay below other windows, so it never covers the person's
     // work (X11 keeps drawing covered windows, and shots read the frame back).
-    if std::env::var_os("STUDIO 808_CONTROL").is_some() {
+    if std::env::var_os("RUSTUDIO_CONTROL").is_some() {
         viewport = viewport.with_active(false).with_window_level(egui::WindowLevel::AlwaysOnBottom);
     }
     let mut wgpu_options = offscreen::wgpu_options(bench_mode && !(bench_vsync && harness.run.bench.is_some()));
@@ -1483,7 +1483,7 @@ pub fn run() -> eframe::Result<()> {
             offscreen::Options {
                 size: px,
                 render: !no_render,
-                paced: !bench_mode || std::env::var_os("STUDIO 808_HEADLESS_HZ").is_some(),
+                paced: !bench_mode || std::env::var_os("RUSTUDIO_HEADLESS_HZ").is_some(),
                 scale: device_scale.unwrap_or(1.0),
             },
             move |ctx, rs| app::STUDIO 808App::new_in(ctx, rs, None, open, harness, demo),

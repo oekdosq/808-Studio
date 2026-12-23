@@ -709,7 +709,7 @@ mod tests {
         assert_eq!(doc.avatar_type(), 1);
 
         let ctx = egui::Context::default();
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx,
             None,
             None,
@@ -744,7 +744,7 @@ mod tests {
     #[test]
     fn avatar_settings_action_toggles_floating_window_instead_of_docking() {
         let ctx = egui::Context::default();
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx,
             None,
             None,

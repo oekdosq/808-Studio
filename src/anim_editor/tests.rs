@@ -1,5 +1,5 @@
 //! Comprehensive end-to-end QA, headless UI, R15 rig lifecycle, and Curve Editor
-//! integration tests for STUDIO 808's native 1:1 Animation Editor port.
+//! integration tests for Rustudio's native 1:1 Animation Editor port.
 
 use std::path::PathBuf;
 
@@ -2001,7 +2001,7 @@ fn anim_editor_sync_selection_switches_rigs_and_loads_latest_clip() {
     );
 
     let ctx = egui::Context::default();
-    let mut app = crate::app::STUDIO 808App::new_in(
+    let mut app = crate::app::RustudioApp::new_in(
         &ctx,
         None,
         None,
@@ -2957,7 +2957,7 @@ fn bee_fragment_crossings_pass_context_and_reload_disarmed() {
 fn bee_fragment_executes_in_edit_vm_with_real_rig_and_undo() {
     use crate::anim_editor::event_preview::Invocation;
     let context=egui::Context::default();
-    let mut app=crate::app::STUDIO 808App::new_in(&context,None,None,None,crate::app::Harness::test_empty(),false);
+    let mut app=crate::app::RustudioApp::new_in(&context,None,None,None,crate::app::Harness::test_empty(),false);
     let ed=&mut app.ed;
     let ws=ed.game.doc.workspace().unwrap();
     let rig=ed.game.doc.insert(ws,InstanceBuilder::new("Model").with_name("Dancer"));
@@ -2989,7 +2989,7 @@ fn bee_mcp_r15_author_sample_history_and_save() {
     use crate::mcp::{tree,Step};
     use serde_json::{Value as J,json};
     let context=egui::Context::default();
-    let mut app=crate::app::STUDIO 808App::new_in(&context,None,None,None,crate::app::Harness::test_empty(),false);
+    let mut app=crate::app::RustudioApp::new_in(&context,None,None,None,crate::app::Harness::test_empty(),false);
     let ed=&mut app.ed;
     let (mut doc,r)=build_r15_rig_document();
     doc.insert(doc.dom.root_ref(),InstanceBuilder::new("ReplicatedStorage").with_name("ReplicatedStorage"));

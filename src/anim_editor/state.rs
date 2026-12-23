@@ -1095,7 +1095,7 @@ impl RigCache {
 // Top-Level EditorState
 // ============================================================================
 
-/// Complete runtime state for STUDIO 808's native `AnimationClipEditor`.
+/// Complete runtime state for Rustudio's native `AnimationClipEditor`.
 #[derive(Debug, Clone)]
 pub struct EditorState {
     // Lifecycle & editing status

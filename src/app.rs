@@ -366,7 +366,7 @@ pub struct Editor {
     /// Plugin dock widgets' panels, CoreGui over the edit viewport, and the
     /// edit-mode input plugins hear (src/plugin_host/widgets_ui.rs).
     pub plugin_ui: crate::plugin_host::widgets_ui::PluginUi,
-    /// STUDIO 808_CONTROL: the comparison-capture socket (src/control.rs).
+    /// RUSTUDIO_CONTROL: the comparison-capture socket (src/control.rs).
     #[cfg(unix)]
     pub control: Option<crate::control::Control>,
     /// The built-in MCP server and its panel (src/mcp).
@@ -526,7 +526,7 @@ pub enum PendingAction {
     RecoverAutoSave(Box<crate::autosave::RecoveryEntry>),
 }
 
-pub struct STUDIO 808App {
+pub struct RustudioApp {
     watchdog: crate::frame_watchdog::Watchdog,
     updater: crate::update::Updater,
     pub(crate) last_ui_frame: Option<Instant>,
@@ -726,7 +726,7 @@ fn strip_disabled_native_tabs(
     }
 }
 
-impl STUDIO 808App {
+impl RustudioApp {
     pub fn new(
         cc: &eframe::CreationContext<'_>,
         open: Option<PathBuf>,
@@ -744,7 +744,7 @@ impl STUDIO 808App {
                     // SAFETY: winit's root display stays alive for the lifetime of the process.
                     unsafe {
                         crate::os_clipboard::init_wayland_display(w.display.as_ptr());
-                        // Fallback in case STUDIO 808App was constructed outside NativeLoop.
+                        // Fallback in case RustudioApp was constructed outside NativeLoop.
                         crate::wayland_dnd::init_wayland_display(w.display.as_ptr());
                     }
                     crate::wayland_dnd::set_egui_ctx(cc.egui_ctx.clone());
@@ -1062,8 +1062,8 @@ impl STUDIO 808App {
             // Deterministic play-session timing for the scripted test.
             ed.game.fixed_dt = Some(1.0 / 60.0);
         }
-        // STUDIO 808_FIXED_DT=HZ (tests only): Play steps 1/HZ s a frame however
-        // long frames take (with STUDIO 808_GAME_CLOCK, probes timed by os.clock
+        // RUSTUDIO_FIXED_DT=HZ (tests only): Play steps 1/HZ s a frame however
+        // long frames take (with RUSTUDIO_GAME_CLOCK, probes timed by os.clock
         // see an unloaded machine).
         if let Some(hz) = std::env::var("STUDIO 808_FIXED_DT").ok().and_then(|v| v.parse::<f32>().ok()).filter(|h| *h > 0.0) {
             ed.game.fixed_dt = Some(1.0 / hz);
@@ -1079,8 +1079,8 @@ impl STUDIO 808App {
             // The session (login keyring) is checked in the background, for
             // real playthroughs too (--screenshot): asset downloads and the
             // avatar. LoadAsset at Play start waits for the check. The
-            // self-test and --bench opt in with STUDIO 808_SESSION=1;
-            // STUDIO 808_NO_SESSION=1 keeps any run signed out.
+            // self-test and --bench opt in with RUSTUDIO_SESSION=1;
+            // RUSTUDIO_NO_SESSION=1 keeps any run signed out.
             ed.game.account.restore();
         }
         if let Some((u, p)) = ed.harness.team_create {
@@ -1124,9 +1124,9 @@ impl STUDIO 808App {
         // `--open-roblox` / `--team-create` is still checking the session and
         // downloading/joining, so the opening modal appears over the Start Page
         // instead of flashing an empty Untitled baseplate). Test and harness
-        // runs (and STUDIO 808_NO_START_PAGE=1) go straight to the editor.
+        // runs (and RUSTUDIO_NO_START_PAGE=1) go straight to the editor.
         let plain = ed.harness.plain();
-        // STUDIO 808_START_PAGE=1 forces it (screenshots of the page itself).
+        // RUSTUDIO_START_PAGE=1 forces it (screenshots of the page itself).
         let forced = std::env::var_os("STUDIO 808_START_PAGE").is_some();
         if !ed.harness.run.no_ui && (forced || (!open_local && !demo && plain && std::env::var_os("STUDIO 808_NO_START_PAGE").is_none())) {
             ed.show_start_page();
@@ -1178,7 +1178,7 @@ impl STUDIO 808App {
             dock = DockState::new(vec![Tab::Viewport]);
         }
         // `--play` starts once the 3D view has its size (Camera.ViewportSize).
-        STUDIO 808App {
+        RustudioApp {
             watchdog: crate::frame_watchdog::Watchdog::new(egui_ctx.clone()),
             updater: crate::update::Updater::start(),
             last_ui_frame: None,
@@ -1739,7 +1739,7 @@ impl Editor {
         }
         // A copy downloaded from Roblox (places/<id>/origin.json beside it):
         // assets are asked for in that place's context, as when opened from
-        // Roblox. STUDIO 808_PLACE_CONTEXT (harness) wins.
+        // Roblox. RUSTUDIO_PLACE_CONTEXT (harness) wins.
         #[cfg(not(target_arch = "wasm32"))]
         if std::env::var_os("STUDIO 808_PLACE_CONTEXT").is_none() {
             let origin = path.parent().map(|d| d.join("origin.json"));
@@ -2983,7 +2983,7 @@ impl Editor {
         if self.marquee.is_some() || self.game.doc.selection == self.last_selection {
             return;
         }
-        if std::env::var_os("STUDIO 808_PICK_TRACE").is_some() {
+        if std::env::var_os("RUSTUDIO_PICK_TRACE").is_some() {
             eprintln!("[pick selection] {:?}", self.game.doc.selection.iter().map(|r| self.game.doc.dom.get_by_ref(*r).map(|i| (&i.name, &i.class))).collect::<Vec<_>>());
         }
         if !rustudio_core::rustudio_settings::explorer_expand_selection() {
@@ -5186,7 +5186,7 @@ impl TabViewer for Viewer<'_> {
     }
 }
 
-impl STUDIO 808App {
+impl RustudioApp {
     fn reset_document_tabs(&mut self) {
         if std::mem::take(&mut self.ed.document_tabs_reset) {
             crate::panels::close_document_tabs(&mut self.dock, &mut self.panels);
@@ -5522,8 +5522,8 @@ fn finish_mobile_ime_and_clipboard(ctx: &egui::Context) {
     #[cfg(target_os = "ios")]
     crate::android_bridge::sync_ios_keyboard_and_selection(ctx, lift_delta);
     #[cfg(any(target_os = "ios", target_os = "android"))]
-    // Mobile soft keyboard is owned exclusively by `STUDIO 808Activity`'s
-    // `ImeBridgeView` (Android) and `STUDIO 808IosTextInputView` (iOS) via
+    // Mobile soft keyboard is owned exclusively by `RustudioActivity`'s
+    // `ImeBridgeView` (Android) and `RustudioIosTextInputView` (iOS) via
     // `sync_android_keyboard` / `sync_ios_keyboard_and_selection`. Clearing
     // `o.ime` here prevents `egui-winit` from calling `winit`'s `set_ime_allowed`
     // with zero debounce or `should_interrupt_composition` hide/show flickers.
@@ -5552,7 +5552,7 @@ fn apply_mobile_paste_events(events: &mut Vec<egui::Event>, paste_key_pressed: b
     }
 }
 
-impl eframe::App for STUDIO 808App {
+impl eframe::App for RustudioApp {
     fn on_exit(&mut self) {
         #[cfg(not(target_arch = "wasm32"))]
         self.ed.flush_clip_scene();
@@ -5988,7 +5988,7 @@ impl eframe::App for STUDIO 808App {
             });
         }
         // When the OS clipboard holds only custom binary data (e.g.
-        // `application/x-roblox-studio` copied from Roblox Studio or STUDIO 808)
+        // `application/x-roblox-studio` copied from Roblox Studio or Rustudio)
         // with no `text/plain`, `egui-winit` swallows Ctrl+V without emitting
         // `Event::Paste` or `Event::Key(V)`. Synthesise an empty `Event::Paste`
         // when no text widget wants keyboard input so editor Paste / Paste Into
@@ -6274,7 +6274,7 @@ impl IosTrimGate {
     }
 }
 
-impl STUDIO 808App {
+impl RustudioApp {
     /// Resets frame timing and pacing state when the OS brings the app back
     /// to the foreground (e.g. after switching apps on iOS) to avoid a
     /// post-resume delta/FPS spike.
@@ -7475,13 +7475,13 @@ impl STUDIO 808App {
     }
 }
 
-impl STUDIO 808App {
+impl RustudioApp {
     /// Synchronizes `Tab::PlayClient(client_id)` tabs in the native `Panels` /
     /// `egui_dock` system with `PlaySession.client_windows`:
     /// - New clients open popped out into their own OS window by default on
     ///   desktop (or docked as a center tab on WASM / touch / embedded backends).
     /// - Users can dock them as tabs, split them, float them in-window, or pop
-    ///   them back out using STUDIO 808's standard tab/window controls.
+    ///   them back out using Rustudio's standard tab/window controls.
     /// - Disconnected or hidden clients are removed cleanly from main and popped docks.
     fn sync_play_client_tabs(&mut self, ctx: &egui::Context) {
         if !self.ed.game.is_multi_window() {
@@ -7779,7 +7779,7 @@ impl STUDIO 808App {
                     s.focused_client = main_drawn.first().copied();
                 }
             } else {
-                // Keep the active client when OS focus leaves all STUDIO 808
+                // Keep the active client when OS focus leaves all Rustudio
                 // viewports (e.g. an OS screenshot overlay or another app) so
                 // the active Play viewport stays at full quality and doesn't
                 // flicker to low-res preview. Keyboard/mouse capture and cursor
@@ -8014,7 +8014,7 @@ impl STUDIO 808App {
                 });
             }
         }
-        // STUDIO 808_GPU_TIMING: resolve this frame's GPU timestamps, collect finished ones.
+        // RUSTUDIO_GPU_TIMING: resolve this frame's GPU timestamps, collect finished ones.
         if let Some(rs) = ed.game.render_state.as_ref().filter(|_| rustudio_render::gpu_timing::on()) {
             // (after the frame's submits, which may still be on the render
             // thread; a job only while GPU spans are timed)
@@ -8541,7 +8541,7 @@ mod insert_gui_tests {
 
     #[test]
     fn baseplate_caption_tracks_unsaved_place_edits() {
-        let mut app = super::STUDIO 808App::new_in(
+        let mut app = super::RustudioApp::new_in(
             &egui::Context::default(), None, None, None, super::Harness::test_empty(), false,
         );
         let ed = &mut app.ed;
@@ -8557,7 +8557,7 @@ mod insert_gui_tests {
     #[test]
     fn join_current_team_create_prompts_before_discarding_unsaved_edits() {
         let ctx = egui::Context::default();
-        let mut app = super::STUDIO 808App::new_in(
+        let mut app = super::RustudioApp::new_in(
             &ctx,
             None,
             None,
@@ -8602,7 +8602,7 @@ mod insert_gui_tests {
     #[test]
     fn vim_saveas_exports_only_script_text_and_keeps_the_place_dirty() {
         let ctx = egui::Context::default();
-        let mut app = super::STUDIO 808App::new_in(&ctx, None, None, None, super::Harness::test_empty(), false);
+        let mut app = super::RustudioApp::new_in(&ctx, None, None, None, super::Harness::test_empty(), false);
         let ed = &mut app.ed;
         let ws = ed.game.doc.find_child(ed.game.doc.dom.root_ref(), "Workspace").unwrap();
         let script = ed.game.doc.insert(ws, InstanceBuilder::new("Script").with_property("Source", "print(42)"));
@@ -8629,7 +8629,7 @@ mod insert_gui_tests {
     #[test]
     fn closing_focused_script_transfers_keyboard_focus_to_adjacent_script() {
         let ctx = egui::Context::default();
-        let mut app = super::STUDIO 808App::new_in(&ctx, None, None, None, super::Harness::test_empty(), false);
+        let mut app = super::RustudioApp::new_in(&ctx, None, None, None, super::Harness::test_empty(), false);
         let ed = &mut app.ed;
         let ws = ed.game.doc.workspace().unwrap();
         let script = ed.game.doc.insert(ws, InstanceBuilder::new("Script"));
@@ -8647,7 +8647,7 @@ mod insert_gui_tests {
     #[test]
     fn confirm_saving_runs_followup_only_when_save_cleans_doc() {
         let ctx = egui::Context::default();
-        let mut app = super::STUDIO 808App::new_in(
+        let mut app = super::RustudioApp::new_in(
             &ctx,
             None,
             None,
@@ -8688,7 +8688,7 @@ mod insert_gui_tests {
     #[test]
     fn mobile_open_model_inserts_into_the_dirty_place() {
         let ctx = egui::Context::default();
-        let mut app = super::STUDIO 808App::new_in(
+        let mut app = super::RustudioApp::new_in(
             &ctx, None, None, None, super::Harness::test_empty(), false,
         );
         let ed = &mut app.ed;
@@ -8713,7 +8713,7 @@ mod insert_gui_tests {
     #[test]
     fn open_path_model_places_it_in_workspace_not_datamodel_root() {
         let ctx = egui::Context::default();
-        let mut app = super::STUDIO 808App::new_in(
+        let mut app = super::RustudioApp::new_in(
             &ctx, None, None, None, super::Harness::test_empty(), false,
         );
         let ed = &mut app.ed;
@@ -8779,7 +8779,7 @@ mod insert_gui_tests {
     #[test]
     fn open_place_dialog_model_inserts_into_open_place_workspace() {
         let ctx = egui::Context::default();
-        let mut app = super::STUDIO 808App::new_in(
+        let mut app = super::RustudioApp::new_in(
             &ctx, None, None, None, super::Harness::test_empty(), false,
         );
         let ed = &mut app.ed;
@@ -8835,7 +8835,7 @@ mod insert_gui_tests {
     fn beta_publish_blocks_only_published_versions_and_rechecks_the_picker() {
         use rustudio_account::VersionType::{Published, Saved};
         let ctx = egui::Context::default();
-        let mut app = super::STUDIO 808App::new_in(
+        let mut app = super::RustudioApp::new_in(
             &ctx, None, None, None, super::Harness::test_empty(), false,
         );
         let ed = &mut app.ed;
@@ -8870,7 +8870,7 @@ mod insert_gui_tests {
     #[test]
     fn save_refused_during_playtest_preserves_original_file_and_server_scripts() {
         let ctx = egui::Context::default();
-        let mut app = super::STUDIO 808App::new_in(
+        let mut app = super::RustudioApp::new_in(
             &ctx,
             None,
             None,
@@ -8935,7 +8935,7 @@ mod insert_gui_tests {
     #[test]
     fn ctrl_shortcuts_unbound_during_playtest() {
         let ctx = egui::Context::default();
-        let mut app = super::STUDIO 808App::new_in(
+        let mut app = super::RustudioApp::new_in(
             &ctx,
             None,
             None,
@@ -9074,7 +9074,7 @@ mod insert_gui_tests {
     #[test]
     fn inserted_block_and_wedge_parts_have_unit_height() {
         let ctx = egui::Context::default();
-        let mut app = super::STUDIO 808App::new_in(
+        let mut app = super::RustudioApp::new_in(
             &ctx,
             None,
             None,
@@ -9104,7 +9104,7 @@ mod insert_gui_tests {
     #[test]
     fn web_beforeunload_prompts_only_for_unsaved_open_place() {
         let ctx = egui::Context::default();
-        let mut app = super::STUDIO 808App::new_in(
+        let mut app = super::RustudioApp::new_in(
             &ctx,
             None,
             None,
@@ -9531,14 +9531,14 @@ fn apply_ios_input_event(ev: &str, events: &mut Vec<egui::Event>) -> Option<bool
 #[cfg(any(target_os = "ios", test))]
 fn parse_ios_native_text_command(
     ev: &str,
-) -> Option<egui::widgets::text_edit::STUDIO 808NativeTextCommand> {
-    use egui::widgets::text_edit::STUDIO 808NativeTextCommand;
+) -> Option<egui::widgets::text_edit::RustudioNativeTextCommand> {
+    use egui::widgets::text_edit::RustudioNativeTextCommand;
     if let Some(rest) = ev.strip_prefix("S:") {
         let mut parts = rest.splitn(3, ':');
         let widget_id_raw = parts.next()?.parse::<u64>().ok()?;
         let start_char = parts.next()?.parse::<usize>().ok()?;
         let end_char = parts.next()?.parse::<usize>().ok()?;
-        return Some(STUDIO 808NativeTextCommand::SetSelection {
+        return Some(RustudioNativeTextCommand::SetSelection {
             widget_id_raw,
             start_char,
             end_char,
@@ -9550,7 +9550,7 @@ fn parse_ios_native_text_command(
         let start_char = parts.next()?.parse::<usize>().ok()?;
         let end_char = parts.next()?.parse::<usize>().ok()?;
         let text = parts.next()?.to_owned();
-        return Some(STUDIO 808NativeTextCommand::ReplaceRange {
+        return Some(RustudioNativeTextCommand::ReplaceRange {
             widget_id_raw,
             start_char,
             end_char,
@@ -9638,10 +9638,10 @@ fn drain_ios_input_events(ctx: &egui::Context, raw: &mut egui::RawInput) -> bool
         }
     }
     if !native_text_cmds.is_empty() {
-        let key = egui::Id::new(egui::widgets::text_edit::STUDIO 808_NATIVE_TEXT_CMDS_KEY);
+        let key = egui::Id::new(egui::widgets::text_edit::RUSTUDIO_NATIVE_TEXT_CMDS_KEY);
         ctx.data_mut(|d| {
             let mut existing = d
-                .get_temp::<Vec<egui::widgets::text_edit::STUDIO 808NativeTextCommand>>(key)
+                .get_temp::<Vec<egui::widgets::text_edit::RustudioNativeTextCommand>>(key)
                 .unwrap_or_default();
             existing.extend(native_text_cmds);
             d.insert_temp(key, existing);
@@ -9833,7 +9833,7 @@ mod dock_tabs_tests {
     #[test]
     fn document_and_multi_tabs_do_not_fill_tab_bar() {
         let ctx = egui::Context::default();
-        let mut app = STUDIO 808App::new_in(&ctx, None, None, None, Harness::test_empty(), false);
+        let mut app = RustudioApp::new_in(&ctx, None, None, None, Harness::test_empty(), false);
         let windows = Vec::new();
         let viewer = Viewer { ed: &mut app.ed, window: None, single_leaf: false, windows: &windows };
         let script = Tab::Script(Ref::new());
@@ -9906,7 +9906,7 @@ mod dock_tabs_tests {
         use rustudio_player::play::ClientWindowState;
 
         let ctx = egui::Context::default();
-        let mut app = STUDIO 808App::new_in(&ctx, None, None, None, Harness::test_empty(), false);
+        let mut app = RustudioApp::new_in(&ctx, None, None, None, Harness::test_empty(), false);
         app.ed.game.fixed_dt = Some(1.0 / 60.0);
         app.ed.game.doc.title = "MyPlace".to_string();
         app.ed.start_play_multi(1);
@@ -9979,7 +9979,7 @@ mod dock_tabs_tests {
         use rustudio_player::play::ClientWindowState;
 
         let ctx = egui::Context::default();
-        let mut app = STUDIO 808App::new_in(&ctx, None, None, None, Harness::test_empty(), false);
+        let mut app = RustudioApp::new_in(&ctx, None, None, None, Harness::test_empty(), false);
         app.ed.game.fixed_dt = Some(1.0 / 60.0);
         app.ed.game.doc.title = "MyPlace".to_string();
         app.ed.ui.play_client_open_mode = crate::studio_ui::PlayClientOpenMode::Docked;
@@ -10046,7 +10046,7 @@ mod dock_tabs_tests {
         use rustudio_player::play::ClientWindowState;
 
         let ctx = egui::Context::default();
-        let mut app = STUDIO 808App::new_in(&ctx, None, None, None, Harness::test_empty(), false);
+        let mut app = RustudioApp::new_in(&ctx, None, None, None, Harness::test_empty(), false);
         app.ed.game.fixed_dt = Some(1.0 / 60.0);
         app.ed.game.doc.title = "MyPlace".to_string();
         // The user's preference must not matter for Play Solo.
@@ -10101,7 +10101,7 @@ mod dock_tabs_tests {
         use rustudio_player::play::ClientWindowState;
 
         let ctx = egui::Context::default();
-        let mut app = STUDIO 808App::new_in(&ctx, None, None, None, Harness::test_empty(), false);
+        let mut app = RustudioApp::new_in(&ctx, None, None, None, Harness::test_empty(), false);
         app.ed.game.fixed_dt = Some(1.0 / 60.0);
         app.ed.game.doc.title = "MyPlace".to_string();
         app.ed.start_play_multi(2);
@@ -10148,7 +10148,7 @@ mod dock_tabs_tests {
         use rustudio_player::play::ClientWindowState;
 
         let ctx = egui::Context::default();
-        let mut app = STUDIO 808App::new_in(&ctx, None, None, None, Harness::test_empty(), false);
+        let mut app = RustudioApp::new_in(&ctx, None, None, None, Harness::test_empty(), false);
         app.ed.game.fixed_dt = Some(1.0 / 60.0);
         app.ed.start_play_multi(2);
         {
@@ -10162,7 +10162,7 @@ mod dock_tabs_tests {
             s.focused_client = Some(0);
         }
 
-        // Simulate OS focus leaving all STUDIO 808 windows (e.g. OS screenshot overlay).
+        // Simulate OS focus leaving all Rustudio windows (e.g. OS screenshot overlay).
         ctx.begin_pass(egui::RawInput { focused: false, ..Default::default() });
         app.ed.ui.play_client_popped_focused = None;
         app.ed.ui.play_client_main_drawn = vec![0];
@@ -10870,7 +10870,7 @@ fn ctrl_l_routes_to_active_clip_before_workspace() {
     let mut harness = Harness::test_empty();
     harness.no_plugins = true;
     harness.no_addons = true;
-    let mut app = STUDIO 808App::new_in(&ctx, None, None, None, harness, false);
+    let mut app = RustudioApp::new_in(&ctx, None, None, None, harness, false);
     let ed = &mut app.ed;
     ed.plugins.load_native(PLUGIN_ID).unwrap();
     let hosted = ed.plugins.native_mut().find_mut(PLUGIN_ID).unwrap();
@@ -10917,7 +10917,7 @@ mod explorer_shortcut_tests {
         let mut harness = Harness::test_empty();
         harness.no_plugins = true;
         harness.no_addons = true;
-        let mut app = STUDIO 808App::new_in(&ctx, None, None, None, harness, false);
+        let mut app = RustudioApp::new_in(&ctx, None, None, None, harness, false);
         let ed = &mut app.ed;
         ed.game.doc = Document::new_place();
         let parent = ed.game.doc.default_parent();
@@ -10958,7 +10958,7 @@ fn clip_alt_g_resets_in_viewport_without_toggling_workspace_grid() {
     let mut harness = Harness::test_empty();
     harness.no_plugins = true;
     harness.no_addons = true;
-    let mut app = STUDIO 808App::new_in(&ctx, None, None, None, harness, false);
+    let mut app = RustudioApp::new_in(&ctx, None, None, None, harness, false);
     let ed = &mut app.ed;
     ed.plugins.load_native(PLUGIN_ID).unwrap();
     let hosted = ed.plugins.native_mut().find_mut(PLUGIN_ID).unwrap();
@@ -11044,14 +11044,14 @@ mod mobile_text_selection_tests {
     use super::parse_ios_native_text_command;
     use crate::android_bridge::build_ios_text_selection_payload;
     use egui::widgets::text_edit::{
-        STUDIO 808_FOCUSED_TEXT_SNAPSHOT_KEY, STUDIO 808_NATIVE_TEXT_CMDS_KEY,
-        STUDIO 808FocusedTextSnapshot, STUDIO 808NativeTextCommand,
+        RUSTUDIO_FOCUSED_TEXT_SNAPSHOT_KEY, RUSTUDIO_NATIVE_TEXT_CMDS_KEY,
+        RustudioFocusedTextSnapshot, RustudioNativeTextCommand,
     };
 
     #[test]
     fn parses_ios_native_selection_and_replace_commands() {
         match parse_ios_native_text_command("S:42:3:9") {
-            Some(STUDIO 808NativeTextCommand::SetSelection {
+            Some(RustudioNativeTextCommand::SetSelection {
                 widget_id_raw: 42,
                 start_char: 3,
                 end_char: 9,
@@ -11059,7 +11059,7 @@ mod mobile_text_selection_tests {
             other => panic!("unexpected SetSelection parse: {other:?}"),
         }
         match parse_ios_native_text_command("R:99:1:4:hello:world\nnext") {
-            Some(STUDIO 808NativeTextCommand::ReplaceRange {
+            Some(RustudioNativeTextCommand::ReplaceRange {
                 widget_id_raw: 99,
                 start_char: 1,
                 end_char: 4,
@@ -11099,8 +11099,8 @@ mod mobile_text_selection_tests {
         ctx.memory_mut(|m| m.request_focus(edit_id));
         ctx.data_mut(|d| {
             d.insert_temp(
-                egui::Id::new(STUDIO 808_NATIVE_TEXT_CMDS_KEY),
-                vec![STUDIO 808NativeTextCommand::SetSelection {
+                egui::Id::new(RUSTUDIO_NATIVE_TEXT_CMDS_KEY),
+                vec![RustudioNativeTextCommand::SetSelection {
                     widget_id_raw: edit_id.value(),
                     start_char: 3,
                     end_char: 10,
@@ -11113,8 +11113,8 @@ mod mobile_text_selection_tests {
 
         let snap = ctx
             .data(|d| {
-                d.get_temp::<STUDIO 808FocusedTextSnapshot>(egui::Id::new(
-                    STUDIO 808_FOCUSED_TEXT_SNAPSHOT_KEY,
+                d.get_temp::<RustudioFocusedTextSnapshot>(egui::Id::new(
+                    RUSTUDIO_FOCUSED_TEXT_SNAPSHOT_KEY,
                 ))
             })
             .expect("focused TextEdit must publish snapshot");
@@ -11162,8 +11162,8 @@ mod mobile_text_selection_tests {
         // Frame 2: apply ReplaceRange ("😀 world" -> "rust").
         ctx.data_mut(|d| {
             d.insert_temp(
-                egui::Id::new(STUDIO 808_NATIVE_TEXT_CMDS_KEY),
-                vec![STUDIO 808NativeTextCommand::ReplaceRange {
+                egui::Id::new(RUSTUDIO_NATIVE_TEXT_CMDS_KEY),
+                vec![RustudioNativeTextCommand::ReplaceRange {
                     widget_id_raw: edit_id.value(),
                     start_char: 3,
                     end_char: 10,
@@ -11218,8 +11218,8 @@ mod mobile_text_selection_tests {
         ctx.memory_mut(|m| m.request_focus(edit_id));
         ctx.data_mut(|d| {
             d.insert_temp(
-                egui::Id::new(STUDIO 808_NATIVE_TEXT_CMDS_KEY),
-                vec![STUDIO 808NativeTextCommand::SetSelection {
+                egui::Id::new(RUSTUDIO_NATIVE_TEXT_CMDS_KEY),
+                vec![RustudioNativeTextCommand::SetSelection {
                     widget_id_raw: edit_id.value(),
                     start_char: 6,
                     end_char: 10,
@@ -11297,7 +11297,7 @@ mod mobile_text_selection_tests {
     #[test]
     fn ios_autocorrect_replace_range_plus_same_frame_text_inserts_at_updated_caret() {
         use egui::widgets::text_edit::{
-            STUDIO 808NativeTextCommand, STUDIO 808_NATIVE_TEXT_CMDS_KEY,
+            RustudioNativeTextCommand, RUSTUDIO_NATIVE_TEXT_CMDS_KEY,
         };
 
         let ctx = egui::Context::default();
@@ -11332,8 +11332,8 @@ mod mobile_text_selection_tests {
         // than the original 3 chars) AND same-frame Event::Text(" ").
         ctx.data_mut(|d| {
             d.insert_temp(
-                egui::Id::new(STUDIO 808_NATIVE_TEXT_CMDS_KEY),
-                vec![STUDIO 808NativeTextCommand::ReplaceRange {
+                egui::Id::new(RUSTUDIO_NATIVE_TEXT_CMDS_KEY),
+                vec![RustudioNativeTextCommand::ReplaceRange {
                     widget_id_raw: edit_id.value(),
                     start_char: 0,
                     end_char: 3,
@@ -11389,11 +11389,11 @@ mod zoom_shortcut_tests {
         out.textures_delta.clear();
     }
 
-    fn app(ctx: &egui::Context) -> STUDIO 808App {
+    fn app(ctx: &egui::Context) -> RustudioApp {
         let mut harness = Harness::test_empty();
         harness.no_plugins = true;
         harness.no_addons = true;
-        STUDIO 808App::new_in(ctx, None, None, None, harness, false)
+        RustudioApp::new_in(ctx, None, None, None, harness, false)
     }
 
     /// Ctrl+= / Ctrl+- / Ctrl+0 change the UI zoom, and egui's own keyboard

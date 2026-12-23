@@ -3,7 +3,7 @@
 //! character after Play start, source lengths matched file by file).
 //!
 //! Nothing is copied into rustudio: the scripts are read at Play start from
-//! the Studio install (read only), found as `STUDIO 808_STUDIO_DIR`, else an
+//! the Studio install (read only), found as `RUSTUDIO_STUDIO_DIR`, else an
 //! up-to-date Studio on this machine (Vinegar's newest version folder: it
 //! updates itself, so its scripts are the ones Studio runs today), else the
 //! folder the default content link (`~/.local/share/rustudio/content`) points

@@ -64,7 +64,7 @@ fn main() {
     let mut capture = rustudio_core::profiler::Capture::default();
     capture.extensions.insert("scripts".into(), serde_json::from_str(&profile).expect("json"));
     let mut state = ScriptsTabState::default();
-    // STUDIO 808_PREVIEW_SELECT=<script suffix>: select that script first.
+    // RUSTUDIO_PREVIEW_SELECT=<script suffix>: select that script first.
     if let Ok(sel) = std::env::var("STUDIO 808_PREVIEW_SELECT") {
         let snap: rustudio_engine::script_profiler::Snapshot = serde_json::from_str(&profile).unwrap();
         state.selected = snap.scripts.iter().find(|s| s.path.ends_with(&sel)).map(|s| (s.vm, s.path.to_string()));

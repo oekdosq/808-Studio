@@ -7,9 +7,9 @@
 //! cargo test --profile agent -p rustudio-engine --lib luau_bench -- --ignored --nocapture
 //! ```
 //!
-//! STUDIO 808_LUAU_BENCH_FILTER=substring runs only matching cases;
-//! STUDIO 808_LUAU_BENCH_OUT=file.json also writes the table as JSON;
-//! STUDIO 808_LUAU_BENCH_MS=N sets the repetition length (default 20, longer
+//! RUSTUDIO_LUAU_BENCH_FILTER=substring runs only matching cases;
+//! RUSTUDIO_LUAU_BENCH_OUT=file.json also writes the table as JSON;
+//! RUSTUDIO_LUAU_BENCH_MS=N sets the repetition length (default 20, longer
 //! for profiling). Each case is run until one repetition takes at least
 //! that long, then five times;
 //! the minimum time and instruction count are reported, divided by the

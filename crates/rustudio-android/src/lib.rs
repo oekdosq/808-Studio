@@ -98,7 +98,7 @@ pub fn android_main(app: AndroidApp) {
 
 #[no_mangle]
 #[allow(clippy::too_many_arguments)]
-pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativeMouseCapture(
+pub extern "C" fn Java_io_github_rippelz_rustudio_RustudioActivity_nativeMouseCapture(
     _env: *mut std::ffi::c_void,
     _class: *mut std::ffi::c_void,
     action: i32,
@@ -127,7 +127,7 @@ pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativeMouse
 }
 
 #[no_mangle]
-pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativeHardwareMouseDetected(
+pub extern "C" fn Java_io_github_rippelz_rustudio_RustudioActivity_nativeHardwareMouseDetected(
     _env: *mut std::ffi::c_void,
     _class: *mut std::ffi::c_void,
     active: u8,
@@ -136,7 +136,7 @@ pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativeHardw
 }
 
 #[no_mangle]
-pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativePointerCaptureChanged(
+pub extern "C" fn Java_io_github_rippelz_rustudio_RustudioActivity_nativePointerCaptureChanged(
     _env: *mut std::ffi::c_void,
     _class: *mut std::ffi::c_void,
     has_capture: u8,
@@ -145,7 +145,7 @@ pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativePoint
 }
 
 #[no_mangle]
-pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativeWindowMetrics(
+pub extern "C" fn Java_io_github_rippelz_rustudio_RustudioActivity_nativeWindowMetrics(
     _env: *mut std::ffi::c_void,
     _class: *mut std::ffi::c_void,
     l: f32,
@@ -158,7 +158,7 @@ pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativeWindo
 }
 
 #[no_mangle]
-pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativeInputBlurred(
+pub extern "C" fn Java_io_github_rippelz_rustudio_RustudioActivity_nativeInputBlurred(
     _env: *mut std::ffi::c_void,
     _class: *mut std::ffi::c_void,
 ) {
@@ -166,7 +166,7 @@ pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativeInput
 }
 
 #[no_mangle]
-pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativeImeEventsDirty(
+pub extern "C" fn Java_io_github_rippelz_rustudio_RustudioActivity_nativeImeEventsDirty(
     _env: *mut std::ffi::c_void,
     _class: *mut std::ffi::c_void,
 ) {
@@ -174,7 +174,7 @@ pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativeImeEv
 }
 
 #[no_mangle]
-pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativePendingOpenDirty(
+pub extern "C" fn Java_io_github_rippelz_rustudio_RustudioActivity_nativePendingOpenDirty(
     _env: *mut std::ffi::c_void,
     _class: *mut std::ffi::c_void,
 ) {
@@ -182,7 +182,7 @@ pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativePendi
 }
 
 #[no_mangle]
-pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativeHardwareKeyboardChanged(
+pub extern "C" fn Java_io_github_rippelz_rustudio_RustudioActivity_nativeHardwareKeyboardChanged(
     _env: *mut std::ffi::c_void,
     _class: *mut std::ffi::c_void,
     active: u8,
@@ -191,7 +191,7 @@ pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativeHardw
 }
 
 #[no_mangle]
-pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativeLowMemory(
+pub extern "C" fn Java_io_github_rippelz_rustudio_RustudioActivity_nativeLowMemory(
     _env: *mut std::ffi::c_void,
     _class: *mut std::ffi::c_void,
 ) {
@@ -199,7 +199,7 @@ pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativeLowMe
 }
 
 #[no_mangle]
-pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativeHasClipboardText(
+pub extern "C" fn Java_io_github_rippelz_rustudio_RustudioActivity_nativeHasClipboardText(
     _env: *mut std::ffi::c_void,
     _class: *mut std::ffi::c_void,
     has_text: u8,
@@ -208,7 +208,7 @@ pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativeHasCl
 }
 
 #[no_mangle]
-pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativeThermalStatusChanged(
+pub extern "C" fn Java_io_github_rippelz_rustudio_RustudioActivity_nativeThermalStatusChanged(
     _env: *mut std::ffi::c_void,
     _class: *mut std::ffi::c_void,
     status: i32,
@@ -217,7 +217,7 @@ pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativeTherm
 }
 
 #[no_mangle]
-pub extern "C" fn Java_io_github_rippelz_rustudio_STUDIO 808Activity_nativeDisplayRefreshHz(
+pub extern "C" fn Java_io_github_rippelz_rustudio_RustudioActivity_nativeDisplayRefreshHz(
     _env: *mut std::ffi::c_void,
     _class: *mut std::ffi::c_void,
     hz: f32,

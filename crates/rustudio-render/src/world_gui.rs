@@ -72,7 +72,7 @@ pub struct FxVertex {
     pub color: [u8; 4],
     pub uv: [f32; 2],
     pub look: FxLook,
-    /// STUDIO 808_FX_LIGHT_CHECK: the CPU's light (SceneLight), compared.
+    /// RUSTUDIO_FX_LIGHT_CHECK: the CPU's light (SceneLight), compared.
     pub check: [f32; 3],
     /// The glass in front (first, count in FxFrame::glass_idx).
     pub glass: [u32; 2],
@@ -157,7 +157,7 @@ pub struct FxDraw {
 pub struct FxFrame {
     /// Reverse-Z view-projection the effects were laid out for.
     pub vp: [[f32; 4]; 4],
-    /// Camera position; w 1 = STUDIO 808_FX_LIGHT_CHECK.
+    /// Camera position; w 1 = RUSTUDIO_FX_LIGHT_CHECK.
     pub cam: [f32; 4],
     /// The camera's right (FaceCamera's fallback side).
     pub right: [f32; 4],

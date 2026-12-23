@@ -32,7 +32,7 @@ pub fn select_model_source(
 
 /// Resolves bytes for `InsertService:LoadAsset` / `AssetService:LoadAssetAsync`.
 ///
-/// Local-only sources (`STUDIO 808_LOCAL_ASSETS` / `asset-sources.json`) may
+/// Local-only sources (`RUSTUDIO_LOCAL_ASSETS` / `asset-sources.json`) may
 /// supply a model or `.fbx` directly. Upload-ledger entries bypass download
 /// only when already a Roblox model (`.rbxm`/`.rbxmx`); ledger `.fbx`/`.png`
 /// source files wait for Roblox's converted model first so real `rbxassetid://`
@@ -199,7 +199,7 @@ mod tests {
         .unwrap();
         assert_eq!(got, fbx);
 
-        // Local-only FBX (STUDIO 808_LOCAL_ASSETS / asset-sources.json) bypasses download.
+        // Local-only FBX (RUSTUDIO_LOCAL_ASSETS / asset-sources.json) bypasses download.
         let got = select_model_source_with_ledger(Some(fbx.clone()), None, || {
             panic!("local-only FBX must not download")
         })

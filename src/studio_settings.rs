@@ -16,7 +16,7 @@
 //! Kept in `$XDG_CONFIG_HOME/rustudio/studio-settings.json` (only values
 //! that differ from the defaults), for runs a person drives
 //! (`layout_store::enabled`); tests and harness runs use the defaults and
-//! never write. `STUDIO 808_STUDIO_SETTINGS=<file>` picks the file for any
+//! never write. `RUSTUDIO_STUDIO_SETTINGS=<file>` picks the file for any
 //! run (the persistence test uses it).
 
 use std::collections::HashMap;
@@ -154,11 +154,11 @@ pub struct Def {
 pub const PAGES: &[&str] = &["Studio", "Selection", "Script Editor", "Diagnostics", "Network", "Physics", "Rendering"];
 
 /// The page after Studio's: rustudio's own options (crates/rustudio-core/src/rustudio_settings.rs).
-pub const STUDIO 808_PAGE: usize = PAGES.len();
-const STUDIO 808_PAGE_NAME: &str = "rustudio";
+pub const RUSTUDIO_PAGE: usize = PAGES.len();
+const RUSTUDIO_PAGE_NAME: &str = "rustudio";
 
 fn page_name(i: usize) -> &'static str {
-    PAGES.get(i).copied().unwrap_or(STUDIO 808_PAGE_NAME)
+    PAGES.get(i).copied().unwrap_or(RUSTUDIO_PAGE_NAME)
 }
 
 
@@ -236,7 +236,7 @@ fn default_file() -> PathBuf {
 static STARTUP_GRAPHICS_MODE: OnceLock<u32> = OnceLock::new();
 
 /// Startup: a run a person drives reads and keeps the user's settings
-/// (STUDIO 808_STUDIO_SETTINGS already chose a file otherwise).
+/// (RUSTUDIO_STUDIO_SETTINGS already chose a file otherwise).
 pub fn init(persist: bool) {
     install_hooks();
     let mut s = store().write().unwrap();
@@ -902,8 +902,8 @@ impl Dialog {
         self.scroll_to = scroll.parse().ok();
         if let Some(i) = PAGES.iter().position(|p| p.eq_ignore_ascii_case(page)) {
             self.page = i;
-        } else if page.eq_ignore_ascii_case(STUDIO 808_PAGE_NAME) {
-            self.page = STUDIO 808_PAGE;
+        } else if page.eq_ignore_ascii_case(RUSTUDIO_PAGE_NAME) {
+            self.page = RUSTUDIO_PAGE;
         }
     }
 
@@ -919,7 +919,7 @@ impl Dialog {
             || (o.key == "rotation_lock" && "screen orientation".contains(&q))
             || o.cat.to_lowercase().contains(&q)
             || o.label.to_lowercase().contains(&q)
-            || STUDIO 808_PAGE_NAME.contains(&q)
+            || RUSTUDIO_PAGE_NAME.contains(&q)
     }
 
     pub fn ui(&mut self, ctx: &egui::Context) {
@@ -995,7 +995,7 @@ impl Dialog {
             .filter(|&i| DEFS.iter().any(|d| d.page == PAGES[i] && self.matches(d)))
             .collect();
         if rustudio_core::rustudio_settings::OPTS.iter().any(|o| self.matches_opt(o)) {
-            visible.push(STUDIO 808_PAGE);
+            visible.push(RUSTUDIO_PAGE);
         }
         if !visible.contains(&self.page) {
             if let Some(&f) = visible.first() {
@@ -1010,7 +1010,7 @@ impl Dialog {
         p.rect_filled(list, 0.0, c::list());
         for (n, &i) in visible.iter().enumerate() {
             // (rustudio's page sits apart from Studio's, below a rule.)
-            let gap = if i == STUDIO 808_PAGE && n > 0 { 9.0 } else { 0.0 };
+            let gap = if i == RUSTUDIO_PAGE && n > 0 { 9.0 } else { 0.0 };
             let r = Rect::from_min_size(Pos2::new(list.min.x, list.min.y + n as f32 * LIST_ROW_H + gap), Vec2::new(list_w, LIST_ROW_H));
             if gap > 0.0 {
                 p.hline(list.min.x + 4.0..=list.max.x - 4.0, r.min.y - gap / 2.0, egui::Stroke::new(1.0, c::divider()));
@@ -1100,7 +1100,7 @@ impl Dialog {
 
     /// The page's property grid.
     fn grid(&mut self, ui: &mut egui::Ui) {
-        if self.page == STUDIO 808_PAGE {
+        if self.page == RUSTUDIO_PAGE {
             return self.rustudio_grid(ui);
         }
         let page = PAGES[self.page];

@@ -1,4 +1,4 @@
-//! Joints and constraints of the legacy solver (`STUDIO 808_SOLVER=studio`): the
+//! Joints and constraints of the legacy solver (`RUSTUDIO_SOLVER=studio`): the
 //! Roblox constraint Instances as Studio's `Solver::Constraint` connectors (JOINT §1.1),
 //! their slot-10 rows (JOINT D1–D3, builders in `dual_rows.rs`), the kept state per
 //! row and its write-back (JOINT §1.5 / D1.3, Studio), the spring arbiter's level

@@ -521,7 +521,7 @@ mod elide_tests {
 }
 
 /// True when a plugin ribbon group belongs to a built-in plugin (Roblox
-/// Studio's `builtin_*.rbxm` or STUDIO 808's own bundled `rustudio_*` suite).
+/// Studio's `builtin_*.rbxm` or Rustudio's own bundled `rustudio_*` suite).
 /// Real Studio 0.748 routes all built-in toolbars into Home, Model, Avatar,
 /// UI, Script, or top menus (File/View/Test/Window) via `Ribbon.rbxm` and
 /// `PluginUIRelayGuard`; only user/third-party plugins belong on the Plugins
@@ -583,7 +583,7 @@ impl Editor {
         }
     }
 
-    /// Looks up a ribbon button belonging to a STUDIO 808 bundled Luau plugin
+    /// Looks up a ribbon button belonging to a Rustudio bundled Luau plugin
     /// (`rustudio_<stem>`) matching capability `cap` (by button id or toolbar name).
     pub fn bundled_capability_button(&self, cap: &str) -> Option<&RibbonButton> {
         let want_plugin = match cap {

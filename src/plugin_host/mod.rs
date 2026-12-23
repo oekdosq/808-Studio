@@ -240,7 +240,7 @@ impl Default for PluginHost {
     }
 }
 
-/// STUDIO 808_NO_PLUGINS=1 (or --no-plugins): no plugin loads at all.
+/// RUSTUDIO_NO_PLUGINS=1 (or --no-plugins): no plugin loads at all.
 pub fn disabled_by_env() -> bool {
     std::env::var_os("STUDIO 808_NO_PLUGINS").is_some_and(|v| !v.is_empty() && v != "0")
 }
@@ -406,7 +406,7 @@ impl PluginHost {
     }
 
     /// Loads Roblox Studio's built-in plugins from `dir` (`Optimized_Embedded_Signature`).
-    /// Unless an explicit `filter` or `STUDIO 808_BUILTIN_PLUGINS_EAGER=1` is set,
+    /// Unless an explicit `filter` or `RUSTUDIO_BUILTIN_PLUGINS_EAGER=1` is set,
     /// plugins with a deferred manifest register lightweight ribbon/action stubs
     /// and materialize from disk only on first use.
     pub fn load_builtin_dir(&mut self, dir: &std::path::Path, filter: Option<&[String]>) -> Vec<Result<PluginId, String>> {
@@ -418,8 +418,8 @@ impl PluginHost {
     }
 
     /// Loads Roblox Studio's built-in plugins from `dir`, skipping any
-    /// duplicated tool plugin whose choice is `ToolImpl::STUDIO 808` (when not
-    /// overridden by an explicit `filter` or `STUDIO 808_BUILTIN_PLUGINS_EAGER=1`).
+    /// duplicated tool plugin whose choice is `ToolImpl::Rustudio` (when not
+    /// overridden by an explicit `filter` or `RUSTUDIO_BUILTIN_PLUGINS_EAGER=1`).
     pub fn load_builtin_dir_with_choices(
         &mut self,
         dir: &std::path::Path,
@@ -459,7 +459,7 @@ impl PluginHost {
     }
 
     /// Loads Studio's built-in plugins from the Studio install (honoring
-    /// `STUDIO 808_BUILTIN_PLUGINS_DIR`, `STUDIO 808_BUILTIN_PLUGINS` filter, and
+    /// `RUSTUDIO_BUILTIN_PLUGINS_DIR`, `RUSTUDIO_BUILTIN_PLUGINS` filter, and
     /// per-tool native/Roblox choices).
     pub fn load_builtins(&mut self) -> Vec<Result<PluginId, String>> {
         self.load_builtins_with_choices(rustudio_core::rustudio_settings::BuiltinToolChoices::from_settings())
@@ -581,7 +581,7 @@ impl PluginHost {
         serde_json::Value::Array(out)
     }
 
-    /// Loads every bundled STUDIO 808 Luau plugin in `dir` that isn't disabled in
+    /// Loads every bundled Rustudio Luau plugin in `dir` that isn't disabled in
     /// the Built-in Suite preferences.
     pub fn load_bundled_dir(&mut self, dir: &std::path::Path) -> Vec<Result<PluginId, String>> {
         match source::bundled_dir_order(dir) {
@@ -601,7 +601,7 @@ impl PluginHost {
         }
     }
 
-    /// Loads STUDIO 808's bundled Luau plugin suite from `rustudio_suite_plugins_dir()`
+    /// Loads Rustudio's bundled Luau plugin suite from `rustudio_suite_plugins_dir()`
     /// if the directory exists.
     pub fn load_bundled_suite(&mut self) -> Vec<Result<PluginId, String>> {
         if !self.enabled {
@@ -1854,7 +1854,7 @@ fn fire_trigger(rt: &Runtime, t: &Trigger, log: &mut Vec<(Level, String)>) {
         return;
     }
     if let Trigger::Fire(r, ev) = t {
-        // STUDIO 808_PLUGIN_TRACE: each UI fire and whether anything listens
+        // RUSTUDIO_PLUGIN_TRACE: each UI fire and whether anything listens
         // on the object (checks/plugins/ui/check.py's corpus clicks).
         if std::env::var_os("STUDIO 808_PLUGIN_TRACE").is_some() {
             let listening = rustudio_engine::runtime::world(&rt.lua).is_ok_and(|w| w.listening.contains(r));

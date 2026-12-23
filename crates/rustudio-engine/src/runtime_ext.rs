@@ -6777,9 +6777,9 @@ pub fn dress_from_description(lua: &Lua, model: Ref, desc: Ref) -> mlua::Result<
                     Some(Variant::Attributes(a)) => a.clone(),
                     _ => rbx_dom_weak::types::Attributes::new(),
                 };
-                attrs.insert("STUDIO 808AssetId".into(), Variant::Float64(a.asset_id as f64));
+                attrs.insert("RustudioAssetId".into(), Variant::Float64(a.asset_id as f64));
                 if a.layered {
-                    attrs.insert("STUDIO 808Layered".into(), Variant::Bool(true));
+                    attrs.insert("RustudioLayered".into(), Variant::Bool(true));
                 }
                 i.properties.insert(ustr("Attributes"), Variant::Attributes(attrs));
             }
@@ -16434,7 +16434,7 @@ end
         assert!(p.y.abs() < 1e-3, "water surface at {p}");
     }
 
-    /// Dev probe (ignored): runs the Luau file in $STUDIO 808_PROBE as a
+    /// Dev probe (ignored): runs the Luau file in $RUSTUDIO_PROBE as a
     /// Script and prints its output.
     #[test]
     #[ignore]
@@ -16528,7 +16528,7 @@ end
             .unwrap();
         assert_eq!(got, LoadedAssetBytes::Fbx(fbx.to_vec()));
 
-        // 4. Local-only FBX (STUDIO 808_LOCAL_ASSETS / asset-sources.json) -> uses FBX directly.
+        // 4. Local-only FBX (RUSTUDIO_LOCAL_ASSETS / asset-sources.json) -> uses FBX directly.
         let mut remote_calls = 0;
         let got = resolve_load_asset_bytes(104, Some(fbx), None, None, || {
             remote_calls += 1;

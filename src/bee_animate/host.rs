@@ -1,5 +1,5 @@
 //! Modular [`NativePlugin`] host adapter for **Clip Editor Plus** built directly on top
-//! of STUDIO 808's stock [`AnimationEditorPlugin`].
+//! of Rustudio's stock [`AnimationEditorPlugin`].
 //!
 //! All core Studio UI, 3D gizmos, local/world transforms, snapping, IK, FACS,
 //! AnimSaves, Publish, FBX/RBXM, and auto-recovery come directly from

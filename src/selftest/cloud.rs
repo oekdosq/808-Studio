@@ -216,7 +216,7 @@ impl SelfTest {
         match self.cloud.stage {
             0 => {
                 self.cloud.ok = true;
-                // A throwaway cache (STUDIO 808_CACHE_DIR is the self-test's).
+                // A throwaway cache (RUSTUDIO_CACHE_DIR is the self-test's).
                 ed.cloud.cache = PlaceCache::default();
                 let _ = std::fs::remove_dir_all(&ed.cloud.cache.root);
                 let cases = [

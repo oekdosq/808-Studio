@@ -7,7 +7,7 @@
 //!   number: a cloud asset, read from the disk cache or downloaded (needs a
 //!   signed-in account or API key with `legacy-asset:manage`).
 //! * `rbxasset://path`: inside the content folder the person chooses
-//!   (STUDIO 808_CONTENT_DIR, else ~/.local/share/rustudio/content).
+//!   (RUSTUDIO_CONTENT_DIR, else ~/.local/share/rustudio/content).
 //! * `file://` URLs and plain paths (relative ones next to the open file).
 
 use std::collections::{HashMap, HashSet};
@@ -88,7 +88,7 @@ pub fn content_dir() -> PathBuf {
     link
 }
 
-/// The asset cache folder: STUDIO 808_CACHE_DIR, else ~/.cache/rustudio.
+/// The asset cache folder: RUSTUDIO_CACHE_DIR, else ~/.cache/rustudio.
 pub fn cache_dir() -> PathBuf {
     if let Ok(p) = std::env::var("STUDIO 808_CACHE_DIR") {
         if !p.is_empty() {
@@ -98,7 +98,7 @@ pub fn cache_dir() -> PathBuf {
     crate::paths::cache().join("rustudio")
 }
 
-/// `STUDIO 808_OFFLINE=1` (FORK-PLAN §8.3): serve the disk cache and the
+/// `RUSTUDIO_OFFLINE=1` (FORK-PLAN §8.3): serve the disk cache and the
 /// local asset store only — no download is scheduled or attempted, and no
 /// session is waited for. Read on every call so a harness or a test can
 /// toggle it; the launcher sets it before the player starts.
@@ -111,7 +111,7 @@ fn offline_unavailable(id: u64) -> String {
 }
 
 /// An optional local asset store: a folder of `<id>` or `<id>.<ext>` files,
-/// named by `STUDIO 808_LOCAL_ASSETS`. Off unless that is set. Read only.
+/// named by `RUSTUDIO_LOCAL_ASSETS`. Off unless that is set. Read only.
 pub fn local_assets_dir() -> Option<PathBuf> {
     // (or the rustudio option: crates/rustudio-core/src/rustudio_settings.rs)
     crate::rustudio_settings::local_assets()
@@ -122,7 +122,7 @@ fn local_asset(id: u64) -> Option<Vec<u8>> {
 }
 
 /// The file behind an asset id on this machine: the local store
-/// (`STUDIO 808_LOCAL_ASSETS`, if set), then the rbxasset upload ledger
+/// (`RUSTUDIO_LOCAL_ASSETS`, if set), then the rbxasset upload ledger
 /// (~/.local/share/rbxasset/ledger.json: your uploads → their original files).
 pub fn local_asset_path(id: u64) -> Option<PathBuf> {
     local_store_path(id).or_else(|| ledger_path(id))
@@ -197,7 +197,7 @@ fn source_map() -> Option<Arc<HashMap<u64, PathBuf>>> {
     path_map(&SOURCES, &sources)
 }
 
-/// Local-only asset source (`STUDIO 808_LOCAL_ASSETS` or `asset-sources.json`),
+/// Local-only asset source (`RUSTUDIO_LOCAL_ASSETS` or `asset-sources.json`),
 /// excluding the `rbxasset` upload ledger so uploaded Roblox assets can be
 /// fetched as Roblox's converted `.rbxm` first.
 pub fn local_only_asset_path(id: u64) -> Option<PathBuf> {
@@ -1319,7 +1319,7 @@ static SCHEDULER: LazyLock<Scheduler> = LazyLock::new(|| Scheduler {
 });
 
 /// How long ContentProvider:PreloadAsync waits for its list, in seconds
-/// (STUDIO 808_PRELOAD_DEADLINE overrides; domains/assets_cloud.rs). Roblox
+/// (RUSTUDIO_PRELOAD_DEADLINE overrides; domains/assets_cloud.rs). Roblox
 /// waits for each asset to arrive or time out; a place that preloads 2000
 /// assets from the server script that then starts its game would wait
 /// minutes on a slow link. What is still queued at the deadline is
@@ -3030,7 +3030,7 @@ pub fn scripts_running() -> bool {
     SCRIPTS_RUNNING.load(std::sync::atomic::Ordering::SeqCst) > 0
 }
 
-/// STUDIO 808_ALLOW_LOCAL_CONTENT=1: local development, place properties may
+/// RUSTUDIO_ALLOW_LOCAL_CONTENT=1: local development, place properties may
 /// name files on this computer in Play too (scripts can then read them back
 /// through audio analysis or captures, so only for your own places).
 pub fn local_content_opt_in() -> bool {
@@ -4457,7 +4457,7 @@ fn normalize_mesh(m: mesh::MeshData) -> Result<(Vec<Vec3>, Vec<Vec3>, Vec<Vec2>,
     }
     let extent = (m.max - m.min).max(Vec3::splat(1e-4));
     let center = (m.max + m.min) * 0.5;
-    if std::env::var_os("STUDIO 808_MESH_DENSITY_TRACE").is_some() {
+    if std::env::var_os("RUSTUDIO_MESH_DENSITY_TRACE").is_some() {
         eprintln!("MESH_BOUNDS {:?}..{:?} extent={:?} authored_uvs={} projection_tags={}", m.min, m.max, extent, m.uvs.len(), m.projection_tags.len());
     }
     let positions = m.positions.iter().map(|p| (*p - center) / extent).collect();
@@ -4869,7 +4869,7 @@ const UPLOAD_BUDGET_BYTES: usize = 16 << 20;
 
 fn upload_budget_bytes() -> usize {
     static B: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
-    *B.get_or_init(|| parse_upload_budget(std::env::var("STUDIO 808_UPLOAD_BUDGET_MB").ok().as_deref()))
+    *B.get_or_init(|| parse_upload_budget(std::env::var("RUSTUDIO_UPLOAD_BUDGET_MB").ok().as_deref()))
 }
 
 /// At least 1 byte: a budget of 0 would hold every texture back for good
@@ -4891,7 +4891,7 @@ pub fn sync_decode() -> bool {
     // in the requesting frame, rather than blocking workers whose memory
     // budget can only be released by subsequent render passes.
     crate::sim_clock::on()
-        || *ON.get_or_init(|| std::env::var_os("STUDIO 808_SYNC_DECODE").is_some())
+        || *ON.get_or_init(|| std::env::var_os("RUSTUDIO_SYNC_DECODE").is_some())
 }
 
 /// A texture on the GPU plus its pixels (clothing compositing reads them).
@@ -7732,7 +7732,7 @@ mod tests {
         let _ = std::fs::remove_dir_all(&dir);
     }
 
-    /// F2: `STUDIO 808_OFFLINE=1` serves the cache and the local store and
+    /// F2: `RUSTUDIO_OFFLINE=1` serves the cache and the local store and
     /// never schedules a download or waits for a session.
     #[test]
     fn offline_mode_serves_cache_and_local_store_only() {

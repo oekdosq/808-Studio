@@ -424,7 +424,7 @@ mod tests {
         progress.fail("boom".into());
         assert!(!progress.matches_opening(93294940618117, None, false));
 
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &egui::Context::default(),
             None,
             None,

@@ -414,7 +414,7 @@ impl LiveSession {
     }
 
     /// Connect for the editor UI pinned to a specific window's signed-in
-    /// account so multiple STUDIO 808 windows signed into different accounts
+    /// account so multiple Rustudio windows signed into different accounts
     /// never read each other's active keyring cookie and kick one another with
     /// `0x114` (`duplicate player`).
     #[cfg(not(target_arch = "wasm32"))]
@@ -1247,7 +1247,7 @@ async fn receive_lane(
     } else {
         None
     };
-    // STUDIO 808_TC_LANES_OUT=DIR: every other lane's frames too, one file per
+    // RUSTUDIO_TC_LANES_OUT=DIR: every other lane's frames too, one file per
     // channel and lane (same format), for offline decoding.
     let mut lane_capture = if primary {
         None
@@ -2903,7 +2903,7 @@ mod tests {
 }
 
 /// Writes a message with an unknown item (after its schema message, in the
-/// `STUDIO 808_TC_BAD_FRAME` format) to `<cache>/rustudio/tc-unknown/` so the
+/// `RUSTUDIO_TC_BAD_FRAME` format) to `<cache>/rustudio/tc-unknown/` so the
 /// item can be decoded later. Keeps the newest 20.
 #[cfg(not(target_arch = "wasm32"))]
 fn save_unknown_frame(schema: &[u8], frame: &[u8], kinds: &str) -> Option<std::path::PathBuf> {

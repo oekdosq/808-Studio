@@ -198,10 +198,10 @@ mod tests {
     #[test]
     #[cfg(not(target_arch = "wasm32"))]
     fn pending_preview_follows_the_open_document_through_page_dismissal() {
-        use crate::app::{Harness, STUDIO 808App};
+        use crate::app::{Harness, RustudioApp};
 
         let ctx = egui::Context::default();
-        let mut app = STUDIO 808App::new_in(&ctx, None, None, None, Harness::test_empty(), false);
+        let mut app = RustudioApp::new_in(&ctx, None, None, None, Harness::test_empty(), false);
         let ed = &mut app.ed;
         ed.show_start_page();
         let file = PathBuf::from("Alpha/Scene.rbxl");

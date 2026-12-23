@@ -31,7 +31,7 @@
 //! widget that was docked, restores it next session: HostWidgetWasRestored
 //! true and Enabled = the saved state unless InitialEnabledShouldOverride
 //! Restore (F54). Here: `plugin_widgets.json` beside layout.json (plain
-//! interactive runs), or `STUDIO 808_PLUGIN_LAYOUT=FILE` (tests), written at
+//! interactive runs), or `RUSTUDIO_PLUGIN_LAYOUT=FILE` (tests), written at
 //! exit.
 //!
 //! **Play.** Studio loads every plugin again in the Play server and client
@@ -247,7 +247,7 @@ pub fn float_size(tab: &Tab) -> Option<[f32; 2]> {
         })
 }
 
-/// Maps a STUDIO 808 bundled Studio plugin (`rustudio_<Name>`) to its exact row
+/// Maps a Rustudio bundled Studio plugin (`rustudio_<Name>`) to its exact row
 /// in `crate::panels::PLACEMENTS` (from `STUDIO-PANELS.md`) so it docks in the
 /// same slot/side as real Roblox Studio rather than the generic third-party
 /// plugin strip. Returns `None` for plugins that should float via their own
@@ -1012,7 +1012,7 @@ impl Editor {
         self.plugin_ui.ui_rev_seen = ui_rev;
         self.plugin_ui.had_play = play_now;
         let items = self.plugins.ui_items();
-        // STUDIO 808_PLUGIN_DEBUG: the plugins' toolbar buttons (for --action plugin-button:…)
+        // RUSTUDIO_PLUGIN_DEBUG: the plugins' toolbar buttons (for --action plugin-button:…)
         if debug_on {
             for it in &items {
                 if let UiKind::Button { id, text, .. } = &it.kind {
@@ -3162,7 +3162,7 @@ mod tests {
     use crate::plugin_host::{PluginHost, PluginSource};
 
     fn host_with(src: &str) -> (PluginHost, Document) {
-        // (the plugin tests' one folder: STUDIO 808_PLUGIN_DATA is process-wide)
+        // (the plugin tests' one folder: RUSTUDIO_PLUGIN_DATA is process-wide)
         crate::plugin_host::tests::temp_data();
         let mut dom = WeakDom::new(InstanceBuilder::new("DataModel"));
         let root = dom.root_ref();
@@ -3184,7 +3184,7 @@ mod tests {
     #[test]
     fn unchanged_view_is_sent_again_for_a_new_document() {
         let ctx = egui::Context::default();
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx, None, None, None, crate::app::Harness::test_empty(), false,
         );
         let ed = &mut app.ed;

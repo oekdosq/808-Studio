@@ -1,9 +1,9 @@
-//! Native Roblox Studio AI Assistant for STUDIO 808.
+//! Native Roblox Studio AI Assistant for Rustudio.
 //!
 //! Talks directly to Roblox's official Studio Assistant backend
 //! (`apis.roblox.com/studio-assistant/v1/*`, `credit-metering-service`, and
 //! `wss://realtime-signalr.roblox.com/userhub`) using the signed-in Roblox
-//! session, and executes tool calls against STUDIO 808's live editor & Luau VM.
+//! session, and executes tool calls against Rustudio's live editor & Luau VM.
 
 pub mod byok;
 pub mod gen_tools;

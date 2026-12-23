@@ -623,7 +623,7 @@ pub fn extract_target_mesh_for_texture(
         }
     }
 
-    // Export selection to GLB bytes using STUDIO 808's built-in glTF/GLB exporter.
+    // Export selection to GLB bytes using Rustudio's built-in glTF/GLB exporter.
     let glb_bytes = crate::mesh_export::export_selection_glb_bytes(
         &ed.game.doc,
         &[target_ref],

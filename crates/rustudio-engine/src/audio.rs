@@ -4,7 +4,7 @@
 //! Every sound is keyed by a caller-chosen `u64` (normally the Sound instance's id). Each key
 //! owns one rodio `Player` connected to a shared mixer. The output device is opened lazily on
 //! the first `play()` from a helper thread, so `Audio::new()` never blocks or panics. When
-//! `STUDIO 808_NO_AUDIO` is set, or no device can be opened, the engine runs silently: it still
+//! `RUSTUDIO_NO_AUDIO` is set, or no device can be opened, the engine runs silently: it still
 //! opens and pulls the same stream a device would play (so a sound that can't play fails the
 //! same way in headless runs), tracks pause/speed/loop state and times every sound with
 //! its decoded length and `Instant`, so `TimePosition`, `IsPlaying`, `Ended` and `DidLoop` keep
@@ -713,7 +713,7 @@ impl<S: Source> Source for Primed<S> {
 }
 
 enum Output {
-    /// STUDIO 808_NO_AUDIO or a test: silent forever.
+    /// RUSTUDIO_NO_AUDIO or a test: silent forever.
     Disabled,
     Unopened,
     Opening {
@@ -1230,7 +1230,7 @@ impl Audio {
             // The same stream (decoder, seek, loop wrapper, resampler, effects)
             // is opened with or without a device and must yield audio, so a
             // sound that would play nothing fails here, and headless runs
-            // (STUDIO 808_NO_AUDIO) fail the same way a real run does.
+            // (RUSTUDIO_NO_AUDIO) fail the same way a real run does.
             let per_sec = dec.sample_rate().get() as f64 * dec.channels().get() as f64;
             let pos = seek_to(&mut dec, start);
             let mut source = rodio::source::UniformSourceIterator::new(
@@ -2246,9 +2246,9 @@ fn ogg_vorbis_frames(b: &[u8]) -> Option<usize> {
 
 /// AudioDeviceOutput's device: the Audio* graph's interleaved stereo 48 kHz
 /// blocks, played on the default device (opened on first use from a helper
-/// thread) or, with STUDIO 808_GRAPH_CAPTURE=path.wav, written to a float WAV
+/// thread) or, with RUSTUDIO_GRAPH_CAPTURE=path.wav, written to a float WAV
 /// by a thread that pulls them in real time like a device (silent; for
-/// parity captures). Never opened with STUDIO 808_NO_AUDIO and no capture.
+/// parity captures). Never opened with RUSTUDIO_NO_AUDIO and no capture.
 /// Muted / master volume apply as for Sounds.
 ///
 /// The graph runs on the device's clock, as Studio's mixer thread does: each

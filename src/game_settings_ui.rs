@@ -5635,7 +5635,7 @@ mod tests {
         let mut harness = crate::app::Harness::test_empty();
         harness.no_plugins = true;
         harness.no_addons = true;
-        let mut app = crate::app::STUDIO 808App::new_in(&ctx, None, None, None, harness, false);
+        let mut app = crate::app::RustudioApp::new_in(&ctx, None, None, None, harness, false);
         let ed = &mut app.ed;
         ed.game.doc.cloud = Some(rustudio_account::CloudOrigin { universe_id: 55, ..Default::default() });
         ed.cloud.settings_open = true;
@@ -5704,7 +5704,7 @@ mod tests {
         let mut harness = crate::app::Harness::test_empty();
         harness.no_plugins = true;
         harness.no_addons = true;
-        let mut app = crate::app::STUDIO 808App::new_in(&ctx, None, None, None, harness, false);
+        let mut app = crate::app::RustudioApp::new_in(&ctx, None, None, None, harness, false);
         let ed = &mut app.ed;
         ed.game.doc.cloud = Some(rustudio_account::CloudOrigin {
             universe_id: 77,
@@ -5887,7 +5887,7 @@ mod tests {
         let mut harness = crate::app::Harness::test_empty();
         harness.no_plugins = true;
         harness.no_addons = true;
-        let mut app = crate::app::STUDIO 808App::new_in(&ctx, None, None, None, harness, false);
+        let mut app = crate::app::RustudioApp::new_in(&ctx, None, None, None, harness, false);
         let ed = &mut app.ed;
         ed.game.doc.cloud = Some(rustudio_account::CloudOrigin {
             universe_id: 99,

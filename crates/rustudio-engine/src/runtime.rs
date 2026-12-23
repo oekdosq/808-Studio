@@ -752,7 +752,7 @@ side {
     /// Unparented instances the collector (`Runtime::collect`) looks at:
     /// freed with their subtree once no Lua value of any of them is left.
     pub orphans: HashSet<Ref>,
-    /// Instances freed so far (`collect`), for STUDIO 808_MEMSTATS.
+    /// Instances freed so far (`collect`), for RUSTUDIO_MEMSTATS.
     pub freed: u64,
     /// Scripts parented (or enabled) where Roblox runs them, started at the next dispatch.
     pub to_start: Vec<Ref>,
@@ -2093,7 +2093,7 @@ struct Budget {
     /// Handlers started at this resumption point: one pooled handler thread
     /// runs several, each its own call (`note_entry_raw`).
     entries: u64,
-    /// The game clock (STUDIO 808_GAME_CLOCK, the simulated clock): os.clock
+    /// The game clock (RUSTUDIO_GAME_CLOCK, the simulated clock): os.clock
     /// reads virtual script time, GAME_CLOCK_CALL a call, and the timeout
     /// counts that time too, checked at each call (`game_clock_tick`): a
     /// script spinning on os.clock times out at the same call on a loaded
@@ -2178,7 +2178,7 @@ fn game_clock_tick(lua: &Lua) -> mlua::Result<()> {
 }
 
 /// Puts this VM's os.clock and script timeout on the game clock (see
-/// `Budget::game`); `bind_globals` does for STUDIO 808_GAME_CLOCK and the
+/// `Budget::game`); `bind_globals` does for RUSTUDIO_GAME_CLOCK and the
 /// simulated clock.
 pub(crate) fn use_game_clock(lua: &Lua) {
     if let Some(mut b) = lua.app_data_mut::<Budget>() {
@@ -2377,7 +2377,7 @@ pub(crate) fn has_any_handler(lua: &Lua, r: Ref, names: &[&str]) -> bool {
     signal_timing::has_any_handler(lua, r, names)
 }
 
-/// Fixed-step runs (a World that is not `realtime`, i.e. STUDIO 808_FIXED_DT Play):
+/// Fixed-step runs (a World that is not `realtime`, i.e. RUSTUDIO_FIXED_DT Play):
 /// a wall-clock epoch time (tick(), GetServerTimeNow) as a fixed epoch plus game
 /// time, so scripts that read it behave the same on every run. None otherwise.
 pub(crate) fn fixed_epoch_time(lua: &Lua) -> Option<f64> {
@@ -2386,7 +2386,7 @@ pub(crate) fn fixed_epoch_time(lua: &Lua) -> Option<f64> {
     (!w.realtime && fixed_dt_env()).then(|| EPOCH + w.time)
 }
 
-/// STUDIO 808_FIXED_DT is set (test runs).
+/// RUSTUDIO_FIXED_DT is set (test runs).
 fn fixed_dt_env() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *ON.get_or_init(|| std::env::var_os("STUDIO 808_FIXED_DT").is_some_and(|v| !v.is_empty()))
@@ -3159,7 +3159,7 @@ impl World {
     }
 }
 
-/// STUDIO 808_MEMSTATS=1: a line of memory / instance / frame counters every
+/// RUSTUDIO_MEMSTATS=1: a line of memory / instance / frame counters every
 /// 5 s of Play on stderr (src/play.rs collect_garbage).
 pub fn memstats_on() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
@@ -10847,7 +10847,7 @@ pub static THROTTLE_FRAMERATE: std::sync::atomic::AtomicBool = std::sync::atomic
 
 /// A model's pivot: its PrimaryPart, else the centre of its parts.
 /// When this process started (os.clock's origin, as in Studio).
-/// STUDIO 808_GAME_CLOCK / `--fixed-dt`: virtual script time spent by `os.clock()`
+/// RUSTUDIO_GAME_CLOCK / `--fixed-dt`: virtual script time spent by `os.clock()`
 /// calls (10 µs per call). `frame` is the virtual time accumulated during the
 /// current frame; `overrun` holds past frames whose spin work exceeded their
 /// simulated frame budget (`dt`) so `long_frame` / `long_frame_clocks` still see
@@ -10863,7 +10863,7 @@ static GAME_CLOCK_SPENT: std::sync::Mutex<GameClockSpent> =
     std::sync::Mutex::new(GameClockSpent { frame: 0.0, overrun: 0.0 });
 const GAME_CLOCK_CALL: f64 = 1e-5;
 
-/// STUDIO 808_GAME_CLOCK: the script time spent since the last call, in whole periods of a
+/// RUSTUDIO_GAME_CLOCK: the script time spent since the last call, in whole periods of a
 /// `hz` display (a frame's time is whole display periods), and starts the next frame's
 /// count. A frame whose scripts spun on os.clock for 0.083 s steps 5 periods more.
 pub fn take_game_clock_spent(hz: f32) -> f32 {
@@ -10875,7 +10875,7 @@ pub fn take_game_clock_spent(hz: f32) -> f32 {
     (n / hz as f64) as f32
 }
 
-/// `--fixed-dt` (without `STUDIO 808_GAME_CLOCK`): called when `sim_clock::advance()`
+/// `--fixed-dt` (without `RUSTUDIO_GAME_CLOCK`): called when `sim_clock::advance()`
 /// steps forward by `dt`. Normal per-frame `os.clock()` calls (`frame < dt`) fit
 /// inside the frame's pacing budget and reset to 0 so `os.clock()` and
 /// `Workspace:GetServerTimeNow()` do not drift ahead of `sim_clock`. A genuine
@@ -10890,7 +10890,7 @@ pub fn advance_sim_clock_frame(dt: f64) {
     e.frame = 0.0;
 }
 
-/// STUDIO 808_GAME_CLOCK / `--fixed-dt`: the script time spent so far.
+/// RUSTUDIO_GAME_CLOCK / `--fixed-dt`: the script time spent so far.
 pub(crate) fn game_clock_spent() -> f64 {
     let e = GAME_CLOCK_SPENT.lock().unwrap_or_else(|e| e.into_inner());
     e.overrun + e.frame
@@ -14059,7 +14059,7 @@ impl Runtime {
         // interpreted). STUDIO 808_NO_NATIVE=1: everything interpreted.
         // Builds without luau-jit must not enqueue scripts for native compilation.
         let native_on = !cfg!(any(target_arch = "wasm32", target_os = "ios", target_os = "android"))
-            && !std::env::var_os("STUDIO 808_NO_NATIVE").is_some_and(|v| v != "0");
+            && !std::env::var_os("RUSTUDIO_NO_NATIVE").is_some_and(|v| v != "0");
         #[cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "android")))]
         if !native_on {
             lua.enable_jit(false);
@@ -14068,7 +14068,7 @@ impl Runtime {
         // (native_drain), not while Play starts. STUDIO 808_NATIVE_NOW=1: at
         // the load, as before.
         lua.set_app_data(NativeQueue {
-            on: native_on && !std::env::var_os("STUDIO 808_NATIVE_NOW").is_some_and(|v| v != "0"),
+            on: native_on && !std::env::var_os("RUSTUDIO_NATIVE_NOW").is_some_and(|v| v != "0"),
             ..Default::default()
         });
         rustudio_core::load_trace::mark("runtime: Lua made");
@@ -15039,7 +15039,7 @@ impl Runtime {
         g.set(
             "tick",
             lua.create_function(|lua, ()| {
-                // STUDIO 808_FIXED_DT runs: game time from a fixed epoch; else
+                // RUSTUDIO_FIXED_DT runs: game time from a fixed epoch; else
                 // --fixed-dt's simulated clock or the wall clock (sim_clock).
                 if let Some(t) = fixed_epoch_time(lua) {
                     return Ok(t);
@@ -16821,7 +16821,7 @@ fn resolve_require_alias(lua: &Lua, ctx: Ref, raw_alias: &str, full_path: &str) 
         // os.clock: Studio's counts from its own process start (2633 s into a
         // long session, measured; Studio clock, not the
         // machine's uptime that Luau's built-in gives on Linux). The fidelity
-        // harness sets STUDIO 808_CLOCK_BASE to Studio's reading at Play start
+        // harness sets RUSTUDIO_CLOCK_BASE to Studio's reading at Play start
         // so time-driven game code (Place A's menu camera sway) runs in phase.
         let base = std::env::var("STUDIO 808_CLOCK_BASE")
             .ok()
@@ -16832,15 +16832,15 @@ fn resolve_require_alias(lua: &Lua, ctx: Ref, raw_alias: &str, full_path: &str) 
         // it advances inside a frame. Frozen at the frame's time(), Place A's
         // time-sliced map loader never yielded and hit the script timeout.)
         let offset: std::cell::Cell<Option<f64>> = std::cell::Cell::new(None);
-        // STUDIO 808_CPU_CLOCK=1 (benchmarks only): the calling thread's CPU
+        // RUSTUDIO_CPU_CLOCK=1 (benchmarks only): the calling thread's CPU
         // time instead, so per-call costs can be timed on a loaded machine.
         let cpu_clock = std::env::var_os("STUDIO 808_CPU_CLOCK").is_some();
-        // STUDIO 808_INSTR_CLOCK=1 (benchmarks only): the calling thread's
+        // RUSTUDIO_INSTR_CLOCK=1 (benchmarks only): the calling thread's
         // user-space instructions retired, in billions (a loop's time per
         // call in ns reads as instructions per call): stable under load
         // (checks/call-costs).
         let instr_clock = std::env::var_os("STUDIO 808_INSTR_CLOCK").is_some();
-        // STUDIO 808_GAME_CLOCK=1 (tests only, with STUDIO 808_FIXED_DT): the
+        // RUSTUDIO_GAME_CLOCK=1 (tests only, with RUSTUDIO_FIXED_DT): the
         // game's time, so wall-clock probes are deterministic on a loaded machine.
         if std::env::var_os("STUDIO 808_GAME_CLOCK").is_some() || rustudio_core::sim_clock::on() {
             use_game_clock(lua);
@@ -17691,7 +17691,7 @@ fn resolve_require_alias(lua: &Lua, ctx: Ref, raw_alias: &str, full_path: &str) 
             w.step_seq = w.step_seq.wrapping_add(1).max(1);
             (w.time, w.realtime)
         };
-        // STUDIO 808_FIXED_DT Play (test runs): no wall clock in what resumes when.
+        // RUSTUDIO_FIXED_DT Play (test runs): no wall clock in what resumes when.
         let fixed_step = !realtime && fixed_dt_env();
         native_drain(lua);
         crate::script_profiler::vm_frame(lua);
@@ -18320,7 +18320,7 @@ fn resolve_require_alias(lua: &Lua, ctx: Ref, raw_alias: &str, full_path: &str) 
         }
     }
 
-    /// Lua-side counts for STUDIO 808_MEMSTATS: (DOM instances reachable from
+    /// Lua-side counts for RUSTUDIO_MEMSTATS: (DOM instances reachable from
     /// the root, unparented instances being watched, instances freed so far,
     /// Lua values cached, connections, waiters, timers, Lua heap KB).
     pub fn mem_stats(&self) -> String {

@@ -320,7 +320,7 @@ pub fn keyboard_recently_shown(within: std::time::Duration) -> bool {
 }
 
 /// Shared state for edge-triggered, debounced iOS keyboard and native UIKit
-/// text-selection synchronization (`IosBridge.swift` / `STUDIO 808IosTextInputView`).
+/// text-selection synchronization (`IosBridge.swift` / `RustudioIosTextInputView`).
 #[cfg(target_os = "ios")]
 mod ios_ime_state {
     use std::sync::Mutex;
@@ -397,7 +397,7 @@ mod ios_ime_state {
 /// of this frame) and multiplying by `zoom_factor`.
 #[cfg(any(target_os = "ios", test))]
 pub(crate) fn build_ios_text_selection_payload(
-    snap: &eframe::egui::widgets::text_edit::STUDIO 808FocusedTextSnapshot,
+    snap: &eframe::egui::widgets::text_edit::RustudioFocusedTextSnapshot,
     want_keyboard: bool,
     autocorrect: bool,
     extra_y: f32,
@@ -531,7 +531,7 @@ pub(crate) fn build_ios_text_selection_payload(
 #[cfg(target_os = "ios")]
 pub fn sync_ios_keyboard_and_selection(ctx: &eframe::egui::Context, lift_delta: f32) {
     use eframe::egui::widgets::text_edit::{
-        STUDIO 808_FOCUSED_TEXT_SNAPSHOT_KEY, STUDIO 808FocusedTextSnapshot,
+        RUSTUDIO_FOCUSED_TEXT_SNAPSHOT_KEY, RustudioFocusedTextSnapshot,
     };
 
     track_ios_ime_telemetry(ctx);
@@ -549,8 +549,8 @@ pub fn sync_ios_keyboard_and_selection(ctx: &eframe::egui::Context, lift_delta: 
     let te_foc = ctx.text_edit_focused();
     let snap = ctx
         .data(|d| {
-            d.get_temp::<STUDIO 808FocusedTextSnapshot>(eframe::egui::Id::new(
-                STUDIO 808_FOCUSED_TEXT_SNAPSHOT_KEY,
+            d.get_temp::<RustudioFocusedTextSnapshot>(eframe::egui::Id::new(
+                RUSTUDIO_FOCUSED_TEXT_SNAPSHOT_KEY,
             ))
         })
         .filter(|s| s.frame == frame_nr && (!s.requires_egui_focus || focused == Some(s.widget_id)));
@@ -783,7 +783,7 @@ pub fn track_ios_ime_telemetry(ctx: &eframe::egui::Context) {
 }
 
 /// Edge-triggered, debounced Android soft-keyboard controller backed by
-/// `STUDIO 808Activity`'s `ImeBridgeView`. Shares state with `show_keyboard_now`
+/// `RustudioActivity`'s `ImeBridgeView`. Shares state with `show_keyboard_now`
 /// and `hide_keyboard_now` so manual show/hide calls never desync debounce
 /// tracking, and syncs user-initiated keyboard dismissal back to egui focus.
 #[cfg(target_os = "android")]
@@ -980,7 +980,7 @@ pub fn hide_keyboard_now() {
 pub fn push_ime_text(_text: String) {}
 
 /// Hides or restores the platform's native keyboard accessory bar (iOS
-/// `inputAccessoryView` / iPadOS `inputAssistantItem`) when STUDIO 808 renders
+/// `inputAccessoryView` / iPadOS `inputAssistantItem`) when Rustudio renders
 /// its own script-editor toolbar directly above the keyboard.
 pub fn set_native_keyboard_accessory_hidden(hidden: bool) {
     let prev = NATIVE_KEYBOARD_ACCESSORY_HIDDEN.swap(hidden, Ordering::Relaxed);

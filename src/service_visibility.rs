@@ -241,7 +241,7 @@ pub fn listed_root_children(doc: &Document, prefs: Prefs) -> Vec<Ref> {
     let lists = PlaceLists::of(doc);
     let root = doc.dom.root();
     // Without Studio's ReflectionMetadata (content still downloading, or
-    // STUDIO 808_NO_STUDIO_FETCH), use Studio's built-in default service list so
+    // RUSTUDIO_NO_STUDIO_FETCH), use Studio's built-in default service list so
     // Explorer never dumps dozens of hidden internal services.
     let have_meta = !crate::studio_panels::class_meta().is_empty();
     root.children()
@@ -385,7 +385,7 @@ mod tests {
         assert!(!check("Teams", false, &lists, hidden));
     }
 
-    /// STUDIO 808_SVC_PLACES=a.rbxl:b.rbxl: each place lists Studio's 14
+    /// RUSTUDIO_SVC_PLACES=a.rbxl:b.rbxl: each place lists Studio's 14
     /// services (measured for two test places), and saving and
     /// reopening keeps every DataModel child and the ServiceVisibilityService
     /// bytes (hidden services still save).

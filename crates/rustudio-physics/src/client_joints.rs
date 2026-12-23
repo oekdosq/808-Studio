@@ -50,7 +50,7 @@ struct PoseBufs {
 
 /// A rig `pose_rigs_with` poses this frame: its model (its `RigStatic`),
 /// root and the root's CFrame, and whether it was kept as posed
-/// (STUDIO 808_CJ_CHECK poses those too).
+/// (RUSTUDIO_CJ_CHECK poses those too).
 struct PoseJob {
     model: Ref,
     root: Ref,
@@ -69,7 +69,7 @@ struct RigPoseScratch {
     /// `solve_rest` so client-only assemblies welded to a limb update in the
     /// same pass even when only the rig root or a joint `Transform` was marked.
     rig_written: Vec<Ref>,
-    /// Per write: from a rig kept as posed (STUDIO 808_CJ_CHECK only).
+    /// Per write: from a rig kept as posed (RUSTUDIO_CJ_CHECK only).
     kept: Vec<bool>,
 }
 
@@ -116,7 +116,7 @@ fn pose_pool(rigs: usize) -> Option<&'static rapier3d::rayon::ThreadPool> {
         return None;
     }
     static POOL: std::sync::LazyLock<Option<rapier3d::rayon::ThreadPool>> = std::sync::LazyLock::new(|| {
-        // (STUDIO 808_POSE_THREADS=1 poses on the calling thread, for comparison.)
+        // (RUSTUDIO_POSE_THREADS=1 poses on the calling thread, for comparison.)
         let want = std::env::var("STUDIO 808_POSE_THREADS").ok().and_then(|v| v.parse::<usize>().ok()).filter(|&n| n > 0);
         let threads = std::thread::available_parallelism()
             .map_or(1, |n| n.get().min(want.unwrap_or(rustudio_core::mech::POSE_THREADS)));
@@ -141,7 +141,7 @@ fn stagger(model: Ref) -> u64 {
     h.finish()
 }
 
-/// STUDIO 808_CJ_CHECK=1: rigs kept as posed are posed anyway and every part
+/// RUSTUDIO_CJ_CHECK=1: rigs kept as posed are posed anyway and every part
 /// that would have moved is counted (`cj_check_moved`) and printed; the
 /// kept rigs' writes are still not applied.
 fn check_kept() -> bool {
@@ -1304,7 +1304,7 @@ impl ClientJoints {
     }
 }
 
-/// Whether two `RigStatic`s are the same structure (STUDIO 808_CJ_CHECK).
+/// Whether two `RigStatic`s are the same structure (RUSTUDIO_CJ_CHECK).
 fn same_structure(a: &RigStatic, b: &RigStatic) -> bool {
     a.root == b.root
         && a.joints == b.joints
@@ -2491,7 +2491,7 @@ mod tests {
     }
 
     /// Timing of 200 characters' poses with every limb's Transform changing
-    /// each frame (run with --ignored --nocapture; STUDIO 808_POSE_THREADS=1
+    /// each frame (run with --ignored --nocapture; RUSTUDIO_POSE_THREADS=1
     /// for the calling thread alone).
     #[test]
     #[ignore]

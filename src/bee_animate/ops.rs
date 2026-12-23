@@ -1057,7 +1057,7 @@ pub fn generate_luau_modulescript(state: &EditorState) -> Result<String, String>
     let dur = (data.metadata.end_tick as f32) / (TICK_FREQUENCY as f32);
 
     let mut s = String::with_capacity(2048);
-    s.push_str("-- Exported by STUDIO 808 Clip Editor+\n");
+    s.push_str("-- Exported by Rustudio Clip Editor+\n");
     s.push_str("local Clip = {\n");
     s.push_str(&format!("\tName = {name},\n"));
     s.push_str(&format!("\tFrameRate = {fps},\n"));

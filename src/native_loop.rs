@@ -16,7 +16,7 @@ use winit::event_loop::{ActiveEventLoop, ControlFlow, EventLoop, EventLoopProxy}
 use winit::keyboard::{Key, KeyCode, ModifiersState, NamedKey, PhysicalKey};
 use winit::window::WindowId;
 
-use crate::app::STUDIO 808App;
+use crate::app::RustudioApp;
 
 #[cfg(any(test, target_os = "android"))]
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -110,7 +110,7 @@ impl GraphicsStartup {
 }
 
 // Both eframe and the deadline callback access the app on the event-loop thread.
-struct SharedApp(Rc<RefCell<STUDIO 808App>>);
+struct SharedApp(Rc<RefCell<RustudioApp>>);
 
 impl App for SharedApp {
     fn raw_input_hook(&mut self, ctx: &egui::Context, raw: &mut egui::RawInput) {
@@ -154,7 +154,7 @@ pub fn run(
     mut options: NativeOptions,
     create: impl FnOnce(
         &CreationContext<'_>,
-    ) -> Result<Box<STUDIO 808App>, Box<dyn std::error::Error + Send + Sync>>,
+    ) -> Result<Box<RustudioApp>, Box<dyn std::error::Error + Send + Sync>>,
 ) -> eframe::Result {
     let mut builder = EventLoop::<UserEvent>::with_user_event();
     if let Some(hook) = options.event_loop_builder.take() {
@@ -258,7 +258,7 @@ struct NativeLoop<'a> {
     graphics_startup: Option<GraphicsStartup>,
     #[cfg(target_os = "android")]
     awaiting_surface: bool,
-    app_handle: &'a RefCell<Option<Weak<RefCell<STUDIO 808App>>>>,
+    app_handle: &'a RefCell<Option<Weak<RefCell<RustudioApp>>>>,
     /// The editor's egui context (eframe's pass count: which repaint requests it keeps).
     egui_ctx: &'a RefCell<Option<egui::Context>>,
     /// True once `eframe` has run `resumed()` and created the app.

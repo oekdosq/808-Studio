@@ -215,7 +215,7 @@ fn data(state: &mut ScriptsTabState, ctx: &TabCtx<'_>) -> Arc<Snapshot> {
     state.cache.file_key = None;
     if !state.cache.live_on {
         // Script Performance stats while the tab is in use; the toggles show
-        // what the engine is already doing (STUDIO 808_SCRIPT_PROFILE, another
+        // what the engine is already doing (RUSTUDIO_SCRIPT_PROFILE, another
         // window).
         sp::set_live(true);
         state.cache.live_on = true;

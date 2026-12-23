@@ -392,7 +392,7 @@ impl<T: 'static> EventLoop<T> {
         // and cold-launch document URLs), pass it to `UIApplicationMain` so UIKit installs the
         // delegate before `didFinishLaunchingWithOptions` and `openURL` fire.
         let delegate_class =
-            AnyClass::get("STUDIO 808AppDelegate").map(|_| NSString::from_str("STUDIO 808AppDelegate"));
+            AnyClass::get("RustudioAppDelegate").map(|_| NSString::from_str("RustudioAppDelegate"));
 
         unsafe {
             UIApplicationMain(

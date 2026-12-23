@@ -27,24 +27,24 @@ enum Show {
     Editor(&'static str),
     /// The Terrain Editor panel with this tool picked.
     Terrain(crate::terrain_editor::Tool),
-    /// STUDIO 808_UI_SHOTS=plugins (src/plugin_host/ui_ribbon.rs): the
+    /// RUSTUDIO_UI_SHOTS=plugins (src/plugin_host/ui_ribbon.rs): the
     /// Plugins tab once its icons have loaded, a toolbar button's tooltip,
     /// an open PluginMenu:ShowAsync popup, Customize Shortcuts.
     PluginsTab,
     PluginTip,
     PluginPopup,
     Shortcuts,
-    /// STUDIO 808_UI_SHOTS=script_editor: upgraded script editor showcase.
+    /// RUSTUDIO_UI_SHOTS=script_editor: upgraded script editor showcase.
     ScriptDemo(&'static str),
-    /// STUDIO 808_UI_SHOTS=reupload_animations / reupload_animations_mobile.
+    /// RUSTUDIO_UI_SHOTS=reupload_animations / reupload_animations_mobile.
     ReuploadAnimations(bool),
-    /// STUDIO 808_UI_SHOTS=assistant_referral: AI Assistant tab with top popup (`false`)
+    /// RUSTUDIO_UI_SHOTS=assistant_referral: AI Assistant tab with top popup (`false`)
     /// and Providers & API keys area (`true`).
     AssistantReferral(bool),
-    /// STUDIO 808_UI_SHOTS=assistant_referral_mobile: Mobile UI AI Assistant drawer with
+    /// RUSTUDIO_UI_SHOTS=assistant_referral_mobile: Mobile UI AI Assistant drawer with
     /// top popup (`false`) and Providers & API keys area (`true`).
     AssistantReferralMobile(bool),
-    /// STUDIO 808_UI_SHOTS=assistant_referral_configured: Configured LowerInference card
+    /// RUSTUDIO_UI_SHOTS=assistant_referral_configured: Configured LowerInference card
     /// (top promo hidden) and clean overflow menu.
     AssistantReferralConfigured(bool),
 }
@@ -155,7 +155,7 @@ impl UiShots {
             return UiShots { dir, shots, i:0, t:0, queue:Vec::new(), asked:false,
                 rects:Default::default(), view_baseline:None, done:false };
         }
-        // STUDIO 808_UI_SHOTS=props: the Properties panel for the objects
+        // RUSTUDIO_UI_SHOTS=props: the Properties panel for the objects
         // Studio's were captured with (run with a tall --window).
         if std::env::var("STUDIO 808_UI_SHOTS").as_deref() == Ok("props") {
             let shots = ["Part", "Model", "Script", "ScreenGui", "Lighting"]
@@ -165,13 +165,13 @@ impl UiShots {
             let _ = std::fs::create_dir_all(&dir);
             return UiShots { dir, shots, i: 0, t: 0, queue: Vec::new(), asked: false, rects: Default::default(), view_baseline: None, done: false };
         }
-        // STUDIO 808_UI_SHOTS=editors: the Properties editors (round 18).
+        // RUSTUDIO_UI_SHOTS=editors: the Properties editors (round 18).
         if std::env::var("STUDIO 808_UI_SHOTS").as_deref() == Ok("editors") {
             let _ = std::fs::create_dir_all(&dir);
             let shots = ["brickcolor", "color", "slider", "material-enum", "ribbon-material", "ribbon-color"].into_iter().map(|n| (format!("edit-{n}"), Show::Editor(n))).collect();
             return UiShots { dir, shots, i: 0, t: 0, queue: Vec::new(), asked: false, rects: Default::default(), view_baseline: None, done: false };
         }
-        // STUDIO 808_UI_SHOTS=terrain: the Terrain Editor with Draw, then Generate.
+        // RUSTUDIO_UI_SHOTS=terrain: the Terrain Editor with Draw, then Generate.
         if std::env::var("STUDIO 808_UI_SHOTS").as_deref() == Ok("terrain") {
             let _ = std::fs::create_dir_all(&dir);
             use crate::terrain_editor::Tool;
@@ -195,7 +195,7 @@ impl UiShots {
                 .collect();
             return UiShots { dir, shots, i: 0, t: 0, queue: Vec::new(), asked: false, rects: Default::default(), view_baseline: None, done: false };
         }
-        // STUDIO 808_UI_SHOTS=plugins: plugin toolbars, menus, shortcuts.
+        // RUSTUDIO_UI_SHOTS=plugins: plugin toolbars, menus, shortcuts.
         if std::env::var("STUDIO 808_UI_SHOTS").as_deref() == Ok("plugins") {
             let _ = std::fs::create_dir_all(&dir);
             let shots = vec![
@@ -207,13 +207,13 @@ impl UiShots {
             ];
             return UiShots { dir, shots, i: 0, t: 0, queue: Vec::new(), asked: false, rects: Default::default(), view_baseline: None, done: false };
         }
-        // STUDIO 808_UI_SHOTS=output: the Output after Studio's test script.
+        // RUSTUDIO_UI_SHOTS=output: the Output after Studio's test script.
         if std::env::var("STUDIO 808_UI_SHOTS").as_deref() == Ok("output") {
             let _ = std::fs::create_dir_all(&dir);
             let shots = vec![("output-run-ts".to_string(), Show::OutputRun)];
             return UiShots { dir, shots, i: 0, t: 0, queue: Vec::new(), asked: false, rects: Default::default(), view_baseline: None, done: false };
         }
-        // STUDIO 808_UI_SHOTS=script_editor: upgraded script editor showcase.
+        // RUSTUDIO_UI_SHOTS=script_editor: upgraded script editor showcase.
         if std::env::var("STUDIO 808_UI_SHOTS").as_deref() == Ok("script_editor") {
             let _ = std::fs::create_dir_all(&dir);
             let shots = vec![

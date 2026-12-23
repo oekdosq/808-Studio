@@ -2329,9 +2329,9 @@ mod tests {
     }
 
     #[cfg(not(target_arch = "wasm32"))]
-    fn dirty_cloud_editor() -> (egui::Context, crate::app::STUDIO 808App, CloudOrigin) {
+    fn dirty_cloud_editor() -> (egui::Context, crate::app::RustudioApp, CloudOrigin) {
         let ctx = egui::Context::default();
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx,
             None,
             None,

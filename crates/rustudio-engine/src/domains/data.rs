@@ -157,7 +157,7 @@ pub fn write_acts(_: &str, _: &str) -> bool {
 /// before its runtimes install this domain.
 pub static PLAY_UNIVERSE: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(0);
 /// A scratch experience of your own where Play may write cloud data:
-/// `STUDIO 808_SCRATCH_UNIVERSE=<universe id>` (unset or 0: none).
+/// `RUSTUDIO_SCRATCH_UNIVERSE=<universe id>` (unset or 0: none).
 pub fn scratch_universe() -> u64 {
     std::env::var("STUDIO 808_SCRATCH_UNIVERSE")
         .ok()
@@ -168,11 +168,11 @@ pub fn scratch_universe() -> u64 {
 
 /// Whether this Play keeps DataStores, MemoryStores and Messaging in memory.
 /// A published place other than the scratch experience does, unless either:
-/// - Studio Settings > rustudio > Use live DataStores (`STUDIO 808_LIVE_DATA=1`), OR
+/// - Studio Settings > rustudio > Use live DataStores (`RUSTUDIO_LIVE_DATA=1`), OR
 /// - Experience Settings > Security > Enable Studio Access to API Services is on.
 /// If Experience Settings explicitly disabled `studio_access_to_apis_allowed`
 /// for this universe, live cloud calls stay disabled even if `live_data()` is on.
-/// `STUDIO 808_LOCAL_DATASTORE=1` (a test aid) always keeps everything in memory.
+/// `RUSTUDIO_LOCAL_DATASTORE=1` (a test aid) always keeps everything in memory.
 pub fn local_mode_for(universe: u64) -> bool {
     if std::env::var("STUDIO 808_LOCAL_DATASTORE").as_deref() == Ok("1") {
         return true;

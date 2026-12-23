@@ -11,8 +11,8 @@
 //! lightweight ribbon/action metadata at startup with zero `.rbxm` disk I/O,
 //! zero `WeakDom` instances, and zero Luau heap until first used.
 //!
-//! Set `STUDIO 808_BUILTIN_PLUGINS_EAGER=1` (or pass an explicit plugin filter in
-//! `STUDIO 808_BUILTIN_PLUGINS=<Name1,Name2>`) to load matching built-ins eagerly.
+//! Set `RUSTUDIO_BUILTIN_PLUGINS_EAGER=1` (or pass an explicit plugin filter in
+//! `RUSTUDIO_BUILTIN_PLUGINS=<Name1,Name2>`) to load matching built-ins eagerly.
 
 use std::path::Path;
 
@@ -59,7 +59,7 @@ pub struct LazyManifest {
     pub actions: &'static [LazyAction],
     pub wake: &'static [WakeOn],
     /// True if Studio 0.748 skips this plugin for external users via
-    /// `FStringExternalUserPluginLoadDenyList`. STUDIO 808 keeps it available
+    /// `FStringExternalUserPluginLoadDenyList`. Rustudio keeps it available
     /// lazily instead of dropping it.
     pub studio_deny_listed: bool,
 }
@@ -181,7 +181,7 @@ impl DeferredStub {
     }
 }
 
-/// True when `STUDIO 808_BUILTIN_PLUGINS_EAGER` asks to load every built-in
+/// True when `RUSTUDIO_BUILTIN_PLUGINS_EAGER` asks to load every built-in
 /// eagerly at startup (e.g. for the 58-plugin full-load survey).
 pub fn eager_env() -> bool {
     std::env::var_os("STUDIO 808_BUILTIN_PLUGINS_EAGER").is_some_and(|v| !v.is_empty() && v != "0")

@@ -42,7 +42,7 @@ struct TempPt {
     sep: f32,
 }
 
-/// STUDIO 808_SOLVER_VISIT: slot (0, default: body slot order), born (1: oldest contact
+/// RUSTUDIO_SOLVER_VISIT: slot (0, default: body slot order), born (1: oldest contact
 /// first), newborn (2: newest first). No recording separates them yet (stack3 / stepD give
 /// the same numbers); the sort costs ~0.2 M instructions per world step on og.rbxl.
 fn visit_mode() -> u8 {
@@ -54,7 +54,7 @@ fn visit_mode() -> u8 {
     })
 }
 
-/// STUDIO 808_SOLVER_FACE_ORDER: quadrant (1, default: the fitted quadrant tables),
+/// RUSTUDIO_SOLVER_FACE_ORDER: quadrant (1, default: the fitted quadrant tables),
 /// bowtie (2: Reduce's start, then [0, 2, 3, 1]), literal (0: slot 9's order).
 fn face_order() -> u8 {
     static F: std::sync::OnceLock<u8> = std::sync::OnceLock::new();
@@ -70,7 +70,7 @@ fn face_order() -> u8 {
 /// this takes its keys from Reduce's output (`reduce_keys`); below it, the fitted side
 /// rule (`creation_order`). Fitted (lane STACK): the stepD re-landings (spread ~1.2e-4)
 /// need the first, the pair labs' first landings (~9e-6) the second; any τ in
-/// [2e-5, 1e-4] gives the same tables. STUDIO 808_SOLVER_REDUCE_ORDER=off: never.
+/// [2e-5, 1e-4] gives the same tables. RUSTUDIO_SOLVER_REDUCE_ORDER=off: never.
 const REDUCE_SPREAD: f32 = 5e-5;
 
 fn reduce_keys(both_dynamic: bool, pts: &[TempPt]) -> bool {
@@ -82,14 +82,14 @@ fn reduce_keys(both_dynamic: bool, pts: &[TempPt]) -> bool {
     hi - lo > REDUCE_SPREAD
 }
 
-/// STUDIO 808_SOLVER_DELETE=compact: delete inactive connectors keeping the list order
+/// RUSTUDIO_SOLVER_DELETE=compact: delete inactive connectors keeping the list order
 /// (the port before lane PASS-2; diagnostic). Default: slot 9's swap-with-last.
 fn delete_compact() -> bool {
     static F: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *F.get_or_init(|| std::env::var("STUDIO 808_SOLVER_DELETE").is_ok_and(|v| v == "compact"))
 }
 
-/// STUDIO 808_SOLVER_PASS_SORT=on: register contacts in the serial pass's (id A, id B) order
+/// RUSTUDIO_SOLVER_PASS_SORT=on: register contacts in the serial pass's (id A, id B) order
 /// (PASS §A.3 step 8) instead of visit order. **Off by default** (LOOSE-NOTES round SLEEP-2):
 /// the id it sorts by (prim) is not identified and the port's part serial stands in;
 /// with it on, r15_wall first differs at 33 (matches every tick with it off) and stack10's
@@ -103,13 +103,13 @@ fn fitted_face_order() -> bool {
     face_order() != 0
 }
 
-/// STUDIO 808_SOLVER_CONTACT_TRACE=1: every placed point on stderr.
+/// RUSTUDIO_SOLVER_CONTACT_TRACE=1: every placed point on stderr.
 fn trace() -> bool {
     static F: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *F.get_or_init(|| std::env::var_os("STUDIO 808_SOLVER_CONTACT_TRACE").is_some())
 }
 
-/// STUDIO 808_SOLVER_KEY_FORWARD=1: register a manifold's new connectors first to last
+/// RUSTUDIO_SOLVER_KEY_FORWARD=1: register a manifold's new connectors first to last
 /// (diagnostic; slot 9 Studio walks them last to first).
 fn key_forward() -> bool {
     static F: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
@@ -515,7 +515,7 @@ impl ContactStore {
         let commit_scope = rustudio_core::bench::scope("cg_commit");
         // The order stepContacts visits the contacts (C, ORDER §1: it orders the
         // keys of connectors registered in the same tick) is open (ORDER Open 3):
-        // STUDIO 808_SOLVER_VISIT=born takes the contacts oldest first.
+        // RUSTUDIO_SOLVER_VISIT=born takes the contacts oldest first.
         match visit_mode {
             1 => visit.sort_by_key(|x| x.0),
             2 => visit.sort_by_key(|x| std::cmp::Reverse(x.0)),
@@ -999,10 +999,10 @@ impl ContactStore {
                 }
             }
             let n0 = pts[0].n;
-            // STUDIO 808_SOLVER_PERM_TICK=t limits the permutation to manifolds made at world tick t.
+            // RUSTUDIO_SOLVER_PERM_TICK=t limits the permutation to manifolds made at world tick t.
             let perm_tick = || std::env::var("STUDIO 808_SOLVER_PERM_TICK").ok().and_then(|v| v.parse::<u64>().ok());
             if m == 4 && face_order() == 3 && perm_tick().is_none_or(|t| t == self.tick) {
-                // Diagnostic: STUDIO 808_SOLVER_PERM / _PERM_DYN = the temp indices in key order.
+                // Diagnostic: RUSTUDIO_SOLVER_PERM / _PERM_DYN = the temp indices in key order.
                 let v = if both_dynamic { "STUDIO 808_SOLVER_PERM_DYN" } else { "STUDIO 808_SOLVER_PERM" };
                 let p = std::env::var(v).unwrap_or_else(|_| "0123".into());
                 for (i, c) in p.bytes().take(4).enumerate() {
@@ -1250,7 +1250,7 @@ impl ContactStore {
 /// Points are ranked by quadrant about their centroid, in body B's (collider 2's)
 /// frame, in the plane of the two axes most perpendicular to n: q = 2·(u > 0) +
 /// (v > 0) with (u, v) = (y, z) for a face along x, (x, z) along y, (x, y) along
-/// z; the rank tables (STUDIO 808_SOLVER_ORDER_X / _Y / _Z, the quadrants in creation
+/// z; the rank tables (RUSTUDIO_SOLVER_ORDER_X / _Y / _Z, the quadrants in creation
 /// order) are "1203" (collide_headon), "0312" (R1, drop_default) and "0312"
 /// (no recording yet). Ties keep parry's order.
 fn manifold_frames(m: &rp::ContactManifold, co1: &rp::Collider, co2: &rp::Collider) -> (rp::Pose, rp::Pose) {

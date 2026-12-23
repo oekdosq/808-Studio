@@ -519,7 +519,7 @@ wrap('OrderedDataStore','GetSortedAsync',function(self,ascending,n,min,max)
 end)
 "###;
 
-/// The headless harness already accepts STUDIO 808_PLACE_CONTEXT for asset
+/// The headless harness already accepts RUSTUDIO_PLACE_CONTEXT for asset
 /// delivery. Resolve that explicit published context before scripts start,
 /// rather than requiring an upload merely to attach an existing place id.
 pub fn bind_context(lua: &Lua) -> mlua::Result<()> {

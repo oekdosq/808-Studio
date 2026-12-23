@@ -1,7 +1,7 @@
-//! STUDIO 808_LOAD_TRACE=1: where a (headless) load spends its time. Prints
+//! RUSTUDIO_LOAD_TRACE=1: where a (headless) load spends its time. Prints
 //! `LOADTRACE <seconds since the first rustudio process started> <what>` to
 //! stderr: process starts (the headless wrapper hands its start time to the
-//! child in STUDIO 808_LOAD_T0), the place read / parsed / opened, the first
+//! child in RUSTUDIO_LOAD_T0), the place read / parsed / opened, the first
 //! frame, Play's DataModels, every frame over 100 ms with its biggest bench
 //! sections, and the asset queues each time they change.
 
@@ -58,7 +58,7 @@ pub fn mark(what: &str) {
     }
 }
 
-/// Android (logcat `RustStdoutStderr`), or STUDIO 808_STARTUP_TRACE: the
+/// Android (logcat `RustStdoutStderr`), or RUSTUDIO_STARTUP_TRACE: the
 /// `[startup]` lines (the renderer, the pipelines, the first frame, and
 /// Play's start below) without the full trace.
 pub fn startup_trace() -> bool {

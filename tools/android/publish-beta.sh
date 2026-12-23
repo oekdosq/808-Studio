@@ -11,9 +11,9 @@ set -euo pipefail
 cd "$(dirname "$0")/../.."
 ROOT=$(pwd)
 
-SSH_HOST="${STUDIO 808_WEB_HOST:-rustudio-web}"
-REMOTE_DIR="${STUDIO 808_ANDROID_REMOTE_DIR:-/opt/rustudio-web/android}"
-BASE_URL="${STUDIO 808_ANDROID_BASE_URL:-https://web.rustudio.org/android}"
+SSH_HOST="${RUSTUDIO_WEB_HOST:-rustudio-web}"
+REMOTE_DIR="${RUSTUDIO_ANDROID_REMOTE_DIR:-/opt/rustudio-web/android}"
+BASE_URL="${RUSTUDIO_ANDROID_BASE_URL:-https://web.rustudio.org/android}"
 NOTES=""
 BUMP=1
 SKIP_BUILD=0

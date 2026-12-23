@@ -50,7 +50,7 @@ const SCROLL_DEADZONE_PT: f32 = 4.0;
 const SCROLL_POINTS_PER_LINE: f32 = 22.0;
 
 // Android MotionEvent action & button bitmask constants shared with
-// `STUDIO 808Activity.java` and `VirtualMousePad`.
+// `RustudioActivity.java` and `VirtualMousePad`.
 pub const ACTION_DOWN: i32 = 0;
 pub const ACTION_UP: i32 = 1;
 pub const ACTION_MOVE: i32 = 2;
@@ -294,19 +294,19 @@ pub fn set_cursor_hidden(hidden: bool) {
         .cursor_hidden = hidden;
 }
 
-/// Called from Android JNI `STUDIO 808Activity.nativeHardwareMouseDetected` when
+/// Called from Android JNI `RustudioActivity.nativeHardwareMouseDetected` when
 /// a hardware mouse is detected or real finger touch resumes touch mode.
 pub fn on_hardware_mouse_detected(active: bool) {
     push_op(VirtualMouseOp::HardwareMouseDetected(active));
 }
 
-/// Called from Android JNI `STUDIO 808Activity.nativePointerCaptureChanged` when
+/// Called from Android JNI `RustudioActivity.nativePointerCaptureChanged` when
 /// Android grants or revokes pointer capture.
 pub fn on_pointer_capture_changed(has_capture: bool) {
     push_op(VirtualMouseOp::PointerCaptureChanged(has_capture));
 }
 
-/// Called from Android JNI `STUDIO 808Activity.nativeMouseCapture` (API 26+
+/// Called from Android JNI `RustudioActivity.nativeMouseCapture` (API 26+
 /// `OnCapturedPointerListener` and uncaptured fallback).
 #[allow(clippy::too_many_arguments)]
 pub fn on_mouse_capture(

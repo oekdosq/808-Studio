@@ -5202,7 +5202,7 @@ impl Editor {
         }
     }
 
-    /// Test/visual-check hook: `STUDIO 808_DEBUG_COLLABORATORS` injects fake
+    /// Test/visual-check hook: `RUSTUDIO_DEBUG_COLLABORATORS` injects fake
     /// collaborators without a live Team Create session.
     /// Format (semicolon-separated entries):
     /// `name,x,y,z,yaw_deg,pitch_deg,r,g,b[,idle[,select_part_name]]`
@@ -5612,7 +5612,7 @@ impl Editor {
                 );
                 ui.add_space(6.0);
                 ui.label(
-                    "Joining a live Team Create session from STUDIO 808 uses an unofficial implementation \
+                    "Joining a live Team Create session from Rustudio uses an unofficial implementation \
                      of Roblox's live replication protocol. Using it may risk account moderation or \
                      unexpected sync issues compared to opening a local copy.",
                 );

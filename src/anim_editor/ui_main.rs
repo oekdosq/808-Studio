@@ -1,4 +1,4 @@
-//! Top-level `EditorController` panel assembly (`ui_main.rs`) for STUDIO 808's
+//! Top-level `EditorController` panel assembly (`ui_main.rs`) for Rustudio's
 //! native 1:1 port of Roblox Studio's `AnimationClipEditor`.
 
 use egui::{CursorIcon, Pos2, Rect, RichText, Sense, Stroke, Ui, UiBuilder, Vec2};

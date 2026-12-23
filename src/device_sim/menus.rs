@@ -1,5 +1,5 @@
 //! The bar's menus and popovers: the device dropdown, Display scaling, and
-//! the network and performance popovers (shown greyed: STUDIO 808 simulates
+//! the network and performance popovers (shown greyed: Rustudio simulates
 //! neither) and the touch controls' help.
 
 use egui::{pos2, vec2, Align2, CornerRadius, FontId, Rect, RichText, Sense, Stroke};
@@ -300,7 +300,7 @@ fn section(ui: &mut egui::Ui, title: &str, body: impl FnOnce(&mut egui::Ui)) {
     egui::CollapsingHeader::new(RichText::new(title).size(12.0)).id_salt(("devsim_section", title)).default_open(true).show(ui, body);
 }
 
-/// Network simulation (Studio's popover, every control greyed: STUDIO 808
+/// Network simulation (Studio's popover, every control greyed: Rustudio
 /// doesn't simulate the network).
 fn lan_popover(ui: &mut egui::Ui) {
     ui.set_width((ui.ctx().content_rect().width() - 32.0).clamp(220.0, 290.0));
@@ -325,7 +325,7 @@ fn lan_popover(ui: &mut egui::Ui) {
 }
 
 /// Performance simulation (Studio's popover, every control greyed:
-/// STUDIO 808 doesn't simulate graphics quality or memory). The quality is
+/// Rustudio doesn't simulate graphics quality or memory). The quality is
 /// the device's own level; Device RAM shows 4 GB while memory isn't
 /// simulated, as Studio's did for an iPhone 14 (6 GB; estimate: Studio's
 /// default).

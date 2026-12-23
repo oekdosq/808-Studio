@@ -4,8 +4,8 @@
 //! the release's SHA256SUMS, puts it in place of the running copy and asks
 //! for a restart. A build from source (running out of a cargo `target`
 //! folder) gets `git pull` instructions instead. Dismissing the notice hides
-//! it for 12 hours. `STUDIO 808_NO_UPDATE_CHECK=1` turns the check off;
-//! `STUDIO 808_UPDATE_URL` points it at another release feed (for testing).
+//! it for 12 hours. `RUSTUDIO_NO_UPDATE_CHECK=1` turns the check off;
+//! `RUSTUDIO_UPDATE_URL` points it at another release feed (for testing).
 
 use rustudio_engine::theme;
 use egui::{Align2, RichText};
@@ -138,7 +138,7 @@ pub enum Action {
 impl Updater {
     pub fn start() -> Self {
         let stage = Arc::new(Mutex::new(Stage::Checking { manual: false }));
-        // STUDIO 808_NO_UPDATE_CHECK / STUDIO 808_UI_SHOTS, or the rustudio option.
+        // RUSTUDIO_NO_UPDATE_CHECK / RUSTUDIO_UI_SHOTS, or the rustudio option.
         let off = cfg!(target_os = "ios") || !rustudio_core::rustudio_settings::update_check();
         if off {
             *stage.lock().unwrap() = Stage::Current;
@@ -591,7 +591,7 @@ fn check() -> Result<Option<Release>, String> {
         let (Some(latest), Some(ours)) = (version_of(tag), version_of(env!("CARGO_PKG_VERSION"))) else {
             return Err(format!("can't compare versions {tag} and {}", env!("CARGO_PKG_VERSION")));
         };
-        // A feed that does list a pre-release (STUDIO 808_UPDATE_URL) offers it
+        // A feed that does list a pre-release (RUSTUDIO_UPDATE_URL) offers it
         // only to someone already on a pre-release.
         let stable = ours.pre == (3, 0);
         if latest <= ours || (stable && feed["prerelease"].as_bool() == Some(true)) {

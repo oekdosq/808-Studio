@@ -10,7 +10,7 @@
 //! GetSetting of a missing key is nil.
 //!
 //! The files live under rustudio's plugin store root (`<data>/rustudio`,
-//! matching `plugin_store::default_root()`; `STUDIO 808_PLUGIN_DATA` moves it,
+//! matching `plugin_store::default_root()`; `RUSTUDIO_PLUGIN_DATA` moves it,
 //! for tests), never in a Studio or Vinegar folder. Legacy files written
 //! under `<data>/plugin-data` are still read as a fallback if no file exists
 //! at the store root yet.

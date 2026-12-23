@@ -29,7 +29,7 @@ pub struct CustomRibbonControl {
     pub label: String,
 }
 
-/// An imported Studio custom tool tab rendered alongside STUDIO 808's built-in ribbon tabs.
+/// An imported Studio custom tool tab rendered alongside Rustudio's built-in ribbon tabs.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CustomRibbonTab {
     pub id: String,
@@ -38,7 +38,7 @@ pub struct CustomRibbonTab {
     pub controls: Vec<CustomRibbonControl>,
 }
 
-/// How an imported Studio ribbon control maps onto STUDIO 808's ribbon actions.
+/// How an imported Studio ribbon control maps onto Rustudio's ribbon actions.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum MappedControl {
     Separator,
@@ -50,7 +50,7 @@ pub enum MappedControl {
     Unmapped,
 }
 
-/// Maps a Roblox Studio ribbon control to a STUDIO 808 action (or separator).
+/// Maps a Roblox Studio ribbon control to a Rustudio action (or separator).
 pub fn map_studio_control(ctrl: &CustomRibbonControl) -> MappedControl {
     if ctrl.kind.eq_ignore_ascii_case("Separator")
         || ctrl.id.to_ascii_lowercase().contains("separator")

@@ -1,6 +1,6 @@
 //! Floating toast notifications for publishing places to Roblox.
 //!
-//! Styled using STUDIO 808's active UI theme (`theme::toast_*`, automatically
+//! Styled using Rustudio's active UI theme (`theme::toast_*`, automatically
 //! derived from `panel` / `text` / `divider` / `select`/`accent` for built-in
 //! and addon themes, with optional explicit `toast_bg`, `toast_text`,
 //! `toast_action`, and `toast_border` overrides in theme TOML):
@@ -41,7 +41,7 @@ pub struct ToastPalette {
 }
 
 impl ToastPalette {
-    /// Reads the live active STUDIO 808 UI theme tokens.
+    /// Reads the live active Rustudio UI theme tokens.
     pub fn active() -> Self {
         Self {
             background: theme::toast_bg(),

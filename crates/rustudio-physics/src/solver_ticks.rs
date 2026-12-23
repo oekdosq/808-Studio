@@ -1,6 +1,6 @@
 //! `rustudio --solver-ticks SCENE.json [--out FILE]`: builds a compiled scene
 //!  in a fresh place, steps the
-//! physics one 240 Hz tick at a time with whichever solver STUDIO 808_SOLVER picks,
+//! physics one 240 Hz tick at a time with whichever solver RUSTUDIO_SOLVER picks,
 //! and prints after every tick, per tracked body, the columns Studio's
 //! `workspace:StepPhysics(1/240, parts)` lab prints:
 //!
@@ -209,7 +209,7 @@ pub fn run(path: &str, out: Option<&str>) -> Result<(), String> {
             }
         }
     }
-    // Harness: STUDIO 808_SOLVER_REPLAY=FILE:T[,T2..] puts every tracked body at the
+    // Harness: RUSTUDIO_SOLVER_REPLAY=FILE:T[,T2..] puts every tracked body at the
     // recorded state of tick T (a Studio run's columns) before the step to T+1.
     let replay: Option<(HashMap<(usize, String), Vec<f64>>, Vec<usize>)> = std::env::var("STUDIO 808_SOLVER_REPLAY").ok().and_then(|v| {
         let (file, ts) = v.rsplit_once(':')?;
@@ -273,7 +273,7 @@ pub fn run(path: &str, out: Option<&str>) -> Result<(), String> {
         }
         print(&mut w, t, &d, &p);
     }
-    // STUDIO 808_BENCH_INSTR=1 (with STUDIO 808_SOLVER_SERIAL=1): the world steps'
+    // RUSTUDIO_BENCH_INSTR=1 (with RUSTUDIO_SOLVER_SERIAL=1): the world steps'
     // cost, and the Studio path's stages.
     if std::env::var_os("STUDIO 808_BENCH_INSTR").is_some() {
         let mut line = String::from("# cost (M instr per tick)");

@@ -1,4 +1,4 @@
-//! `STUDIO 808_CONTROL=PATH`: drive a running rustudio over a Unix socket, so
+//! `RUSTUDIO_CONTROL=PATH`: drive a running rustudio over a Unix socket, so
 //! comparison captures (Studio vs rustudio, from the same camera) don't
 //! restart it for every picture.
 //!

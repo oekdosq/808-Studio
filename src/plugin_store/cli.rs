@@ -12,8 +12,8 @@
 //! rustudio --search-plugins <words>        Creator Store plugin search
 //! rustudio --publish-plugin <file.rbxm|rbxmx> <name> [--overwrite <assetId>] [--dry-run]
 //! ```
-//! Plugin roots: `STUDIO 808_PLUGIN_ROOT` overrides `<data>/rustudio`,
-//! `STUDIO 808_PLUGIN_USER` the account id used for installed plugins.
+//! Plugin roots: `RUSTUDIO_PLUGIN_ROOT` overrides `<data>/rustudio`,
+//! `RUSTUDIO_PLUGIN_USER` the account id used for installed plugins.
 
 use rustudio_account::plugins as rp;
 

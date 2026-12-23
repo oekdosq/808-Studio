@@ -2194,11 +2194,11 @@ mod tests {
     #[test]
     fn duplicate_swimlane_cards_stay_clickable_and_draggable() {
         use super::{Cmd, ToolboxDrag};
-        use crate::app::{Editor, Harness, STUDIO 808App};
+        use crate::app::{Editor, Harness, RustudioApp};
         use egui::{Event, Modifiers, PointerButton, Pos2, RawInput, Rect, Vec2};
 
         let ctx = egui::Context::default();
-        let mut app = STUDIO 808App::new_in(&ctx, None, None, None, Harness::test_empty(), false);
+        let mut app = RustudioApp::new_in(&ctx, None, None, None, Harness::test_empty(), false);
         let ed = &mut app.ed;
         ed.toolbox.signed_in = true;
         let id = 42_001u64;

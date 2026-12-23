@@ -390,7 +390,7 @@ pub struct GpuCaps {
     pub vram_bytes: Option<u64>,
 }
 
-/// Query dedicated GPU memory in bytes for `adapter` (`STUDIO 808_VRAM_MB`
+/// Query dedicated GPU memory in bytes for `adapter` (`RUSTUDIO_VRAM_MB`
 /// overrides for testing).
 pub fn adapter_vram_bytes(adapter: &wgpu::Adapter) -> Option<u64> {
     if let Ok(v) = std::env::var("STUDIO 808_VRAM_MB") {
@@ -643,7 +643,7 @@ impl GpuCaps {
 
     /// Approximate GPU memory budget (bytes) reserved for part textures so
     /// large places cannot exhaust VRAM and starve viewport targets / egui.
-    /// `STUDIO 808_TEXTURE_VRAM_MB=0` disables the cap.
+    /// `RUSTUDIO_TEXTURE_VRAM_MB=0` disables the cap.
     pub fn texture_vram_budget(&self) -> usize {
         if let Ok(v) = std::env::var("STUDIO 808_TEXTURE_VRAM_MB") {
             if let Ok(mb) = v.trim().parse::<u64>() {
@@ -698,7 +698,7 @@ impl GpuCaps {
     }
 
     /// Why this adapter runs in weak-GPU mode, if it does (before the
-    /// STUDIO 808_LOWEND override).
+    /// RUSTUDIO_LOWEND override).
     pub fn weak_reason(&self) -> Option<String> {
         #[cfg(target_os = "ios")]
         {
@@ -792,7 +792,7 @@ pub(crate) fn texture_vram_budget_for(
 }
 
 /// GPU memory budget (bytes) for GUI + 3D effect (`egui_texid_Managed`)
-/// textures. `STUDIO 808_GUI_VRAM_MB=0` disables the cap.
+/// textures. `RUSTUDIO_GUI_VRAM_MB=0` disables the cap.
 pub(crate) fn gui_vram_budget_for(
     device_type: wgpu::DeviceType,
     vram_bytes: Option<u64>,
@@ -977,7 +977,7 @@ pub fn required_limits(adapter_limits: &wgpu::Limits) -> wgpu::Limits {
     }
 }
 
-/// STUDIO 808_LOWEND=1 forces weak-GPU mode, =0 turns it off.
+/// RUSTUDIO_LOWEND=1 forces weak-GPU mode, =0 turns it off.
 pub fn lowend_override() -> Option<bool> {
     match std::env::var("STUDIO 808_LOWEND").ok()?.trim() {
         "1" | "true" | "on" | "yes" => Some(true),

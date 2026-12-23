@@ -49,7 +49,7 @@ const WAKE_DEPTH: i32 = 8;
 /// (Studio, SLEEP §2.1 [S2]) through `BodySet::char_len`.
 const R_FALLBACK: f32 = 1.0;
 
-/// STUDIO 808_SOLVER_SLEEP_R: one r for every body (diagnostic; overrides Studio's).
+/// RUSTUDIO_SOLVER_SLEEP_R: one r for every body (diagnostic; overrides Studio's).
 pub fn r_override() -> Option<f32> {
     static R: std::sync::OnceLock<Option<f32>> = std::sync::OnceLock::new();
     *R.get_or_init(|| std::env::var("STUDIO 808_SOLVER_SLEEP_R").ok().and_then(|x| x.parse().ok()))
@@ -341,7 +341,7 @@ impl SleepStage {
                 sl.hist.reset(com, rot);
             }
         }
-        // STUDIO 808_SOLVER_LAB_WAKE=1 (harness: run_rustudio_play.py, CHAR-NOTES): Studio's
+        // RUSTUDIO_SOLVER_LAB_WAKE=1 (harness: run_rustudio_play.py, CHAR-NOTES): Studio's
         // character labs step with workspace:StepPhysics(1/240, parts), every unanchored
         // part listed; StepPhysics Studio wakes the listed
         // assemblies in state 4 / 5 (Studio(C, a, 0), §7.2 "StepPhysics"), and the
@@ -813,20 +813,20 @@ fn to_state(b: &mut BodySet, s: usize, new: u8, phase: u8, changed: &mut Vec<u32
     }
 }
 
-/// STUDIO 808_SOLVER_ACTUATED=connectors: the fitted rule before SLEEP-2 (Motor / Servo /
+/// RUSTUDIO_SOLVER_ACTUATED=connectors: the fitted rule before SLEEP-2 (Motor / Servo /
 /// LinServo connectors always count as actuated), for comparison.
 fn old_actuated() -> bool {
     static F: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *F.get_or_init(|| std::env::var("STUDIO 808_SOLVER_ACTUATED").is_ok_and(|v| v == "connectors"))
 }
 
-/// STUDIO 808_SOLVER_LAB_WAKE=1: StepPhysics' per-call wake of the listed parts (pre_contact).
+/// RUSTUDIO_SOLVER_LAB_WAKE=1: StepPhysics' per-call wake of the listed parts (pre_contact).
 fn lab_wake() -> bool {
     static W: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *W.get_or_init(|| std::env::var("STUDIO 808_SOLVER_LAB_WAKE").is_ok_and(|v| v == "1"))
 }
 
-/// STUDIO 808_SOLVER_SLEEP_TRACE=1: every transition on stderr.
+/// RUSTUDIO_SOLVER_SLEEP_TRACE=1: every transition on stderr.
 fn trace(b: &BodySet, s: usize, old: u8, new: u8) {
     static T: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     if *T.get_or_init(|| std::env::var_os("STUDIO 808_SOLVER_SLEEP_TRACE").is_some()) {

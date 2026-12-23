@@ -594,7 +594,7 @@ mod real {
         out
     }
 
-    /// `STUDIO 808_EXPORT_PLACE=x.rbxl cargo test --release export_real_place -- --ignored`
+    /// `RUSTUDIO_EXPORT_PLACE=x.rbxl cargo test --release export_real_place -- --ignored`
     #[test]
     #[ignore]
     fn export_real_place() {

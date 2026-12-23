@@ -1518,15 +1518,15 @@ mod studio_parity_tests {
     }
 
     /// Offline repro of a live push: builds the project items named in
-    /// STUDIO 808_TC_REPRO_ITEMS (comma-separated paths) from the project at
-    /// STUDIO 808_TC_REPRO_PROJECT the way File Sync creates them, plans them,
+    /// RUSTUDIO_TC_REPRO_ITEMS (comma-separated paths) from the project at
+    /// RUSTUDIO_TC_REPRO_PROJECT the way File Sync creates them, plans them,
     /// encodes them against the schema in the captured join stream at
-    /// STUDIO 808_TC_REPRO_STREAM and decodes each frame back. Prints every
+    /// RUSTUDIO_TC_REPRO_STREAM and decodes each frame back. Prints every
     /// create: class, wire properties (name:type), bytes. Sends nothing.
-    /// Offline: the creates one subtree of a place file (STUDIO 808_TC_REPRO_RBXL,
-    /// the first instance whose child is named STUDIO 808_TC_REPRO_CHILD, or
-    /// whose path is STUDIO 808_TC_REPRO_PATH) turns into, encoded against the
-    /// captured join stream's schema (STUDIO 808_TC_REPRO_STREAM) and decoded
+    /// Offline: the creates one subtree of a place file (RUSTUDIO_TC_REPRO_RBXL,
+    /// the first instance whose child is named RUSTUDIO_TC_REPRO_CHILD, or
+    /// whose path is RUSTUDIO_TC_REPRO_PATH) turns into, encoded against the
+    /// captured join stream's schema (RUSTUDIO_TC_REPRO_STREAM) and decoded
     /// back. Sends nothing.
     #[test]
     #[ignore = "needs a place file and a captured stream (env)"]

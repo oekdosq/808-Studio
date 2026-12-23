@@ -8,7 +8,7 @@
 //!
 //! Only plain interactive runs read or write it (`Harness::plain`, no
 //! `--window`): tests, benches and screenshots keep the default layout.
-//! `STUDIO 808_NO_LAYOUT=1` ignores it too; `STUDIO 808_LAYOUT=1` forces it on. Script tabs aren't kept (they
+//! `RUSTUDIO_NO_LAYOUT=1` ignores it too; `RUSTUDIO_LAYOUT=1` forces it on. Script tabs aren't kept (they
 //! name instances of the place that was open).
 
 use std::collections::HashMap;
@@ -237,7 +237,7 @@ impl Harness {
 
 /// Whether this run keeps its layout (see the module doc).
 pub fn enabled(h: &Harness) -> bool {
-    // STUDIO 808_LAYOUT=1 forces it (checking a saved layout with --screenshot).
+    // RUSTUDIO_LAYOUT=1 forces it (checking a saved layout with --screenshot).
     if std::env::var_os("STUDIO 808_LAYOUT").is_some() {
         return true;
     }

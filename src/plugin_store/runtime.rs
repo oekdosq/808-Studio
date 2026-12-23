@@ -82,7 +82,7 @@ pub enum RtCmd {
 pub struct HostBridge {
     pub loaded: Vec<String>,
     pub cmds: Vec<RtCmd>,
-    /// The host's switch (--no-plugins / STUDIO 808_NO_PLUGINS), read each frame.
+    /// The host's switch (--no-plugins / RUSTUDIO_NO_PLUGINS), read each frame.
     pub host_enabled: bool,
     pub ids: std::collections::HashMap<String, crate::plugin_host::PluginId>,
 }

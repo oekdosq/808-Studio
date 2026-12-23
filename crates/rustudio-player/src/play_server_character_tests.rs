@@ -242,7 +242,7 @@ fn a_local_walkspeed_change_does_not_move_faster() {
 /// (Studio 0.749: the same tracks on each side). Only tracks
 /// still heading somewhere count: one fading out to 0 lingers for a frame or
 /// two more on whichever side loaded its clips later (clips load on a
-/// background thread, at wall-clock time, outside STUDIO 808_DETERMINISTIC).
+/// background thread, at wall-clock time, outside RUSTUDIO_DETERMINISTIC).
 #[test]
 fn the_character_has_one_set_of_tracks() {
     if !studio() {

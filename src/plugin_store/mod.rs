@@ -174,7 +174,7 @@ pub struct Store {
     pub meta: Metadata,
 }
 
-/// rustudio's data root (`<data>/rustudio`), or `STUDIO 808_PLUGIN_ROOT`.
+/// rustudio's data root (`<data>/rustudio`), or `RUSTUDIO_PLUGIN_ROOT`.
 pub fn default_root() -> PathBuf {
     #[cfg(target_arch = "wasm32")]
     {
@@ -187,7 +187,7 @@ pub fn default_root() -> PathBuf {
 }
 
 /// The local Plugins folder: Studio Settings > Plugins Dir (default
-/// `rustudio_core::paths::plugins()`), or `<STUDIO 808_PLUGIN_ROOT>/Plugins`.
+/// `rustudio_core::paths::plugins()`), or `<RUSTUDIO_PLUGIN_ROOT>/Plugins`.
 pub fn default_plugins_dir() -> PathBuf {
     #[cfg(target_arch = "wasm32")]
     {
@@ -214,7 +214,7 @@ pub fn default_plugins_dir() -> PathBuf {
 
 /// The signed-in account for plugin folders without touching the network:
 /// the cached profile of the keyring's session, else 0 (signed out).
-/// `STUDIO 808_PLUGIN_USER` overrides.
+/// `RUSTUDIO_PLUGIN_USER` overrides.
 pub fn current_user_id() -> u64 {
     #[cfg(not(target_arch = "wasm32"))]
     if let Some(u) = std::env::var("STUDIO 808_PLUGIN_USER").ok().and_then(|v| v.parse().ok()) {

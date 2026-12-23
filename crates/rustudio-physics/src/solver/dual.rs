@@ -1,4 +1,4 @@
-//! The legacy solver (`STUDIO 808_SOLVER=studio`): what Studio 0.747 runs while
+//! The legacy solver (`RUSTUDIO_SOLVER=studio`): what Studio 0.747 runs while
 //! `workspace.NextGenerationPhysicsSolver` = Default. Every island goes to
 //! "Solve Batch" Studio: rows from connector dispatch
 //! (contacts Studio: rows.rs `contact_rows_dual`; joints: JOINT, slot 10),

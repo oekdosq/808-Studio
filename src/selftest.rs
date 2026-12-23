@@ -296,7 +296,7 @@ impl SelfTest {
             self.step_secs.push(now - last);
             self.clock = Some((t0, now));
         }
-        // STUDIO 808_SELFTEST_FROM=<phase>: start at a later step (development).
+        // RUSTUDIO_SELFTEST_FROM=<phase>: start at a later step (development).
         if self.frame == 1 {
             if let Some(p) = std::env::var("STUDIO 808_SELFTEST_FROM")
                 .ok()
@@ -2203,7 +2203,7 @@ impl SelfTest {
             117 => return self.tick_popout(f, ed),
             // Everything has run: the report.
             96 => return self.finish(),
-            // og.rbxl (or STUDIO 808_PERF_PLACE): 10 s of Play, frame times.
+            // og.rbxl (or RUSTUDIO_PERF_PLACE): 10 s of Play, frame times.
             4 => {
                 let place = std::env::var_os("STUDIO 808_PERF_PLACE")
                     .map(PathBuf::from)

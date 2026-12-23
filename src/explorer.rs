@@ -2404,7 +2404,7 @@ mod tests {
             let mut harness = crate::app::Harness::test_empty();
             harness.no_plugins = true;
             harness.no_addons = true;
-            let mut app = crate::app::STUDIO 808App::new_in(&ctx, None, None, None, harness, false);
+            let mut app = crate::app::RustudioApp::new_in(&ctx, None, None, None, harness, false);
             let ed = &mut app.ed;
             ed.game.doc = Document::new_place();
             ed.explorer.multi_select = true;
@@ -2466,7 +2466,7 @@ mod tests {
         let mut harness = crate::app::Harness::test_empty();
         harness.no_plugins = true;
         harness.no_addons = true;
-        let mut app = crate::app::STUDIO 808App::new_in(&ctx, None, None, None, harness, false);
+        let mut app = crate::app::RustudioApp::new_in(&ctx, None, None, None, harness, false);
         let ed = &mut app.ed;
         ed.game.doc = Document::new_place();
         let sg = ed
@@ -2529,7 +2529,7 @@ mod tests {
         let mut harness = crate::app::Harness::test_empty();
         harness.no_plugins = true;
         harness.no_addons = true;
-        let mut app = crate::app::STUDIO 808App::new_in(&ctx, None, None, None, harness, false);
+        let mut app = crate::app::RustudioApp::new_in(&ctx, None, None, None, harness, false);
         let ed = &mut app.ed;
         ed.game.doc = Document::new_place();
 
@@ -2671,7 +2671,7 @@ mod tests {
         let mut harness = crate::app::Harness::test_empty();
         harness.no_plugins = true;
         harness.no_addons = true;
-        let mut app = crate::app::STUDIO 808App::new_in(&ctx, None, None, None, harness, false);
+        let mut app = crate::app::RustudioApp::new_in(&ctx, None, None, None, harness, false);
         let ed = &mut app.ed;
         ed.game.doc = Document::new_place();
 

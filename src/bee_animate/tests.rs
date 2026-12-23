@@ -556,7 +556,7 @@ fn live_module_preview_uses_shared_locals_and_refreshes_source() {
     use crate::anim_editor::event_preview::Invocation;
     use rbx_dom_weak::InstanceBuilder;
     let context = egui::Context::default();
-    let mut app = crate::app::STUDIO 808App::new_in(
+    let mut app = crate::app::RustudioApp::new_in(
         &context,
         None,
         None,

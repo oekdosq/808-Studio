@@ -12124,7 +12124,7 @@ impl Editor {
         }
 
         // Tell the iOS/iPadOS bridge to hide the native keyboard accessory bar
-        // because STUDIO 808 renders its own richer script toolbar directly above it.
+        // because Rustudio renders its own richer script toolbar directly above it.
         let frame_nr = ui.ctx().cumulative_frame_nr();
         ui.ctx().data_mut(|d| {
             d.insert_temp(
@@ -13562,14 +13562,14 @@ mod tests {
 
     #[test]
     fn mobile_find_all_opens_unopened_script_at_matching_line() {
-        use crate::app::{Harness, STUDIO 808App};
+        use crate::app::{Harness, RustudioApp};
         use egui::{Event, PointerButton, RawInput, Shape};
         let _mode = rustudio_core::rustudio_settings::override_ui_mode_for_thread(Some(true), Some(true));
         let ctx = egui::Context::default();
         let mut harness = Harness::test_empty();
         harness.no_plugins = true;
         harness.no_addons = true;
-        let mut app = STUDIO 808App::new_in(&ctx, None, None, None, harness, false);
+        let mut app = RustudioApp::new_in(&ctx, None, None, None, harness, false);
         let ed = &mut app.ed;
         let ws = ed.game.doc.find_child(ed.game.doc.dom.root_ref(), "Workspace").unwrap();
         let first = ed.game.doc.insert(ws, rbx_dom_weak::InstanceBuilder::new("Script")
@@ -14159,7 +14159,7 @@ mod tests {
     #[test]
     fn mobile_bee_animate_drawer_supports_header_controls_and_split_view() {
         use crate::anim_editor::state::{ActiveDialog, ToolMode};
-        use crate::app::{Harness, STUDIO 808App};
+        use crate::app::{Harness, RustudioApp};
         use crate::bee_animate::{
             host::{BeeAnimatePlugin, PLUGIN_ID},
             CollapseMode,
@@ -14170,7 +14170,7 @@ mod tests {
         let mut harness = Harness::test_empty();
         harness.no_plugins = true;
         harness.no_addons = true;
-        let mut app = STUDIO 808App::new_in(&ctx, None, None, None, harness, false);
+        let mut app = RustudioApp::new_in(&ctx, None, None, None, harness, false);
         let ed = &mut app.ed;
         ed.plugins.load_native(PLUGIN_ID).unwrap();
         {
@@ -14245,7 +14245,7 @@ mod tests {
     fn mobile_eye_toggle_keeps_anim_editor_clip_playing_and_restores_drawer() {
         use crate::anim_editor::host::{AnimationEditorPlugin, PLUGIN_ID};
         use crate::anim_editor::state::PlayState;
-        use crate::app::{Harness, STUDIO 808App};
+        use crate::app::{Harness, RustudioApp};
         use crate::mobile_ui::MobileDrawer;
 
         let ctx = egui::Context::default();
@@ -14253,7 +14253,7 @@ mod tests {
         let mut harness = Harness::test_empty();
         harness.no_plugins = true;
         harness.no_addons = true;
-        let mut app = STUDIO 808App::new_in(&ctx, None, None, None, harness, false);
+        let mut app = RustudioApp::new_in(&ctx, None, None, None, harness, false);
         let ed = &mut app.ed;
         ed.start.visible = false;
         ed.plugins.load_native(PLUGIN_ID).unwrap();
@@ -14372,7 +14372,7 @@ mod tests {
     #[test]
     fn mobile_eye_toggle_preserves_bee_animate_split_view_and_scene_playback() {
         use crate::anim_editor::state::PlayState;
-        use crate::app::{Harness, STUDIO 808App};
+        use crate::app::{Harness, RustudioApp};
         use crate::bee_animate::{BeeAnimatePlugin, PLUGIN_ID};
         use crate::mobile_ui::MobileDrawer;
 
@@ -14381,7 +14381,7 @@ mod tests {
         let mut harness = Harness::test_empty();
         harness.no_plugins = true;
         harness.no_addons = true;
-        let mut app = STUDIO 808App::new_in(&ctx, None, None, None, harness, false);
+        let mut app = RustudioApp::new_in(&ctx, None, None, None, harness, false);
         let ed = &mut app.ed;
         ed.start.visible = false;
         ed.plugins.load_native(PLUGIN_ID).unwrap();

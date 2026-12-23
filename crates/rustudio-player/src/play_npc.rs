@@ -243,7 +243,7 @@ impl Game {
             let new = found.iter().filter(|f| by_model.is_none_or(|m| !m.contains_key(&f.0))).count();
             (new <= 1).then_some(found)
         });
-        // STUDIO 808_NPC_SCAN_CHECK=1: the full walk as well, compared.
+        // RUSTUDIO_NPC_SCAN_CHECK=1: the full walk as well, compared.
         static CHECK: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
         if let (Some(q), true) = (&quick, *CHECK.get_or_init(|| std::env::var_os("STUDIO 808_NPC_SCAN_CHECK").is_some())) {
             let full: Vec<(Ref, Ref, Ref)> =

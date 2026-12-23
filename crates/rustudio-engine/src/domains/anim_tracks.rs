@@ -1087,7 +1087,7 @@ fn load(lua: &Lua, id: &str) -> mlua::Result<(Option<Rc<Seq>>, bool)> {
         }
         t.load_ms += started.elapsed().as_secs_f64() * 1000.0;
     }
-    // STUDIO 808_DETERMINISTIC=1 (test runs): wait for the asset (it arrives on a background
+    // RUSTUDIO_DETERMINISTIC=1 (test runs): wait for the asset (it arrives on a background
     // thread at wall-clock time), so a track starts on the same frame on every run.
     if rbx_dom_weak::deterministic() {
         let t0 = rustudio_core::time::Instant::now();

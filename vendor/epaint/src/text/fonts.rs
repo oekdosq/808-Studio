@@ -1061,7 +1061,7 @@ impl FontsImpl {
         let initial_height = (INITIAL_TEXELS / texture_width.max(1))
             .next_power_of_two()
             .clamp(32, texture_width.max(32));
-        // (STUDIO 808_ATLAS_START_ROWS: a test switch that starts it shorter,
+        // (RUSTUDIO_ATLAS_START_ROWS: a test switch that starts it shorter,
         // so captures go through the atlas growing taller)
         #[cfg(not(target_arch = "wasm32"))]
         let initial_height = std::env::var("STUDIO 808_ATLAS_START_ROWS")

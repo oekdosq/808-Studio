@@ -1,5 +1,5 @@
 //! Compares a place rustudio builds with a DataModel Studio saved, property
-//! by property (the template checks; STUDIO 808_TEMPLATE_DUMP runs it on a
+//! by property (the template checks; RUSTUDIO_TEMPLATE_DUMP runs it on a
 //! Studio dump: see `studio_template_diff`).
 
 use std::collections::HashMap;

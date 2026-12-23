@@ -2796,7 +2796,7 @@ impl Editor {
             rustudio_core::rustudio_settings::mobile_ui() && self.mobile_anim_showcase_active();
         self.sync_bee_preview(immersive || anim_showcase);
         let mut lines: Vec<LineVertex> = Vec::new();
-        // (STUDIO 808_NO_GRID hides it for lighting comparisons with Studio;
+        // (RUSTUDIO_NO_GRID hides it for lighting comparisons with Studio;
         // Studio's Play view has none, tools/fidelity demo shots.)
         if self.show_grid
             && !driving
@@ -7061,7 +7061,7 @@ const OUTLINE_PARALLEL_TRIANGLES: usize = 20_000;
 /// At most this many (a low-end laptop has four cores; the main thread is one).
 const OUTLINE_THREADS: usize = 4;
 
-/// OUTLINE_THREADS, or STUDIO 808_OUTLINE_THREADS (1..=16, for measuring).
+/// OUTLINE_THREADS, or RUSTUDIO_OUTLINE_THREADS (1..=16, for measuring).
 fn outline_threads() -> usize {
     static N: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
     *N.get_or_init(|| {
@@ -7800,12 +7800,12 @@ pub(crate) mod gizmo_tests {
         assert!((u_multi[0].2.y - 2.70).abs() < 1e-4, "got {:?}", u_multi[0].2);
     }
 
-    fn scale_test_editor(size: Vec3, pos: Vec3) -> (crate::app::STUDIO 808App, Ref, Rect) {
+    fn scale_test_editor(size: Vec3, pos: Vec3) -> (crate::app::RustudioApp, Ref, Rect) {
         let ctx = egui::Context::default();
         let mut harness = crate::app::Harness::test_empty();
         harness.no_plugins = true;
         harness.no_addons = true;
-        let mut app = crate::app::STUDIO 808App::new_in(&ctx, None, None, None, harness, false);
+        let mut app = crate::app::RustudioApp::new_in(&ctx, None, None, None, harness, false);
         let ed = &mut app.ed;
         ed.game.doc = rustudio_core::doc::Document::new_place();
         ed.game.scene = rustudio_render::scene::Scene::default();
@@ -9942,7 +9942,7 @@ pub(crate) mod gizmo_tests {
         let mut harness = crate::app::Harness::test_empty();
         harness.no_plugins = true;
         harness.no_addons = true;
-        let mut app = crate::app::STUDIO 808App::new_in(&ctx, None, None, None, harness, false);
+        let mut app = crate::app::RustudioApp::new_in(&ctx, None, None, None, harness, false);
         let ed = &mut app.ed;
         ed.game.doc = rustudio_core::doc::Document::new_place();
         ed.game.scene = rustudio_render::scene::Scene::default();

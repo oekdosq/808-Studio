@@ -104,7 +104,7 @@ impl Http for SessionHttp {
 }
 
 /// The network down (signed in, every call fails as offline):
-/// `STUDIO 808_TOOLBOX_OFFLINE=1` for the error / retry states.
+/// `RUSTUDIO_TOOLBOX_OFFLINE=1` for the error / retry states.
 #[cfg(not(target_arch = "wasm32"))]
 pub struct OfflineHttp(pub u64);
 
@@ -727,7 +727,7 @@ pub async fn is_favorited_async(h: &WebHttp, asset_id: u64) -> Option<bool> {
 
 /// The account-changing requests Studio's buttons send. rustudio builds
 /// them exactly; the owner's rules keep vote / favorite / report from
-/// being sent live by tests (`STUDIO 808_TOOLBOX_DRY_RUN=1` logs instead).
+/// being sent live by tests (`RUSTUDIO_TOOLBOX_DRY_RUN=1` logs instead).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Mutation {
     pub method: &'static str,

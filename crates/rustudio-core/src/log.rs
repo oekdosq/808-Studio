@@ -25,7 +25,7 @@ pub struct LogLine {
     pub text: String,
 }
 
-/// `STUDIO 808_LOG_TEE=FILE`: every Output line is also appended to FILE as it
+/// `RUSTUDIO_LOG_TEE=FILE`: every Output line is also appended to FILE as it
 /// is logged (the Output keeps only its newest lines; per-frame traces such
 /// as need them all).
 pub fn tee_log(text: &str) {

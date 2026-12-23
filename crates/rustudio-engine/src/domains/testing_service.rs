@@ -63,7 +63,7 @@ pub fn set_test_args(lua: &Lua, args: &str) -> mlua::Result<()> {
     lua.set_named_registry_value("rs_test_args", args)
 }
 
-/// After an EndTest stop: with STUDIO 808_TEST_RESULT=FILE (a headless test
+/// After an EndTest stop: with RUSTUDIO_TEST_RESULT=FILE (a headless test
 /// run driven by an agent), writes {"value": EndTest's value, "output":
 /// [[level, text]…]} there and exits.
 pub fn report_test_run(value: &str, log: &[rustudio_core::log::LogLine]) {
@@ -535,7 +535,7 @@ fn studio_test_service(lua: &Lua, name: &str, this: Ref, args: &MultiValue) -> O
         // nil in a plain Play, as Studio's.
         "GetTestArgs" => (|| {
             let args = lua.named_registry_value::<Option<String>>("rs_test_args")?
-                .or_else(|| std::env::var("STUDIO 808_TEST_ARGS").ok());
+                .or_else(|| std::env::var("RUSTUDIO_TEST_ARGS").ok());
             match args {
                 Some(s) if !s.trim().is_empty() => json_fn(lua, "decode")?
                     .call::<Value>(s)

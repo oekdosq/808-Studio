@@ -629,7 +629,7 @@ pub fn apply(doc: &mut Document, resolved: &[(&LocalAsset, u64)]) -> usize {
 }
 
 /// Apply resolved local assets and sync `InitialSize` / `MeshSize` on updated
-/// `MeshPart`s so Roblox/STUDIO 808's `Size / InitialSize` scaling stays 1:1.
+/// `MeshPart`s so Roblox/Rustudio's `Size / InitialSize` scaling stays 1:1.
 pub fn apply_resolved(doc: &mut Document, resolved: &[ResolvedAsset<'_>]) -> usize {
     use rbx_dom_weak::types::Vector3;
     let mut edits = Vec::new();

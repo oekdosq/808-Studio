@@ -458,7 +458,7 @@ impl SelfTest {
             .as_ref()
             .zip(ed.game.render_state.as_ref())
             .and_then(|(r, rs)| r.read_frame(rs));
-        // STUDIO 808_LIGHT_DUMP=DIR: the frame each scene was read from (debugging).
+        // RUSTUDIO_LIGHT_DUMP=DIR: the frame each scene was read from (debugging).
         if let (Some(dir), Some((w, h, px))) = (std::env::var_os("STUDIO 808_LIGHT_DUMP"), &frame) {
             let _ = image::save_buffer(
                 std::path::Path::new(&dir).join(format!("{}.png", scene.step)),

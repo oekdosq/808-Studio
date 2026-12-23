@@ -7,7 +7,7 @@
 //! through their distance / angle curves and panning, AudioAnalyzers measure
 //! what reaches them (RmsLevel, PeakLevel, GetSpectrum) and
 //! AudioDeviceOutput plays it (audio::graph_output; silent under
-//! STUDIO 808_NO_AUDIO). The graph renders once per frame at 48 kHz.
+//! RUSTUDIO_NO_AUDIO). The graph renders once per frame at 48 kHz.
 //!
 //! Studio's rules, measured in an offline Studio (checks/parity/media.md):
 //! - A wire's validity is decided when its SourceInstance / TargetInstance /
@@ -843,7 +843,7 @@ fn decode_path(id: &str, path: std::path::PathBuf) -> Got {
 
 /// Audio is script-readable (GetWaveformAsync, AudioAnalyzer), and a
 /// runtime means scripts run: Roblox content only, unless
-/// STUDIO 808_ALLOW_LOCAL_CONTENT=1 (assets::place_content_allowed). Asked
+/// RUSTUDIO_ALLOW_LOCAL_CONTENT=1 (assets::place_content_allowed). Asked
 /// before the PCM cache so cached samples never bypass it (#16).
 fn audio_allowed(id: &str) -> bool {
     rustudio_core::assets::place_content_allowed(id, true)

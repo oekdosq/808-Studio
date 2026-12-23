@@ -1723,8 +1723,8 @@ pub fn encode_solid_mesh_holder_from_mesh(m: &MeshData) -> Result<Vec<u8>, Strin
 }
 
 /// Returns `true` when `bytes` is a `CSGMDL` v5/v6 blob with vertices
-/// (`n > 0`) and missing tangents (`nt == 0`). Earlier STUDIO 808 builds wrote
-/// this form into `MeshData2`, which STUDIO 808's own parser tolerated while
+/// (`n > 0`) and missing tangents (`nt == 0`). Earlier Rustudio builds wrote
+/// this form into `MeshData2`, which Rustudio's own parser tolerated while
 /// Roblox Studio / Player rejected it on upload/play.
 pub fn csgmdl_missing_tangents(bytes: &[u8]) -> bool {
     let Some(version) = csgmdl_header(bytes) else {
@@ -3997,7 +3997,7 @@ pub fn union_mesh(doc: &Document, r: Ref) -> Option<MeshAsset> {
             return None;
         }
 
-        if std::env::var_os("STUDIO 808_UNION_DENSITY_TRACE").is_some() {
+        if std::env::var_os("RUSTUDIO_UNION_DENSITY_TRACE").is_some() {
             static SEEN: std::sync::OnceLock<std::sync::Mutex<std::collections::HashSet<String>>> =
                 std::sync::OnceLock::new();
             if SEEN.get_or_init(Default::default).lock().unwrap().insert(hash.clone()) {

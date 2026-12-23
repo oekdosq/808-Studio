@@ -35,7 +35,7 @@ pub fn scope(name: &'static str) -> Scope {
     }
 }
 
-/// STUDIO 808_BENCH_INSTR=1: sections count the thread's user-space
+/// RUSTUDIO_BENCH_INSTR=1: sections count the thread's user-space
 /// instructions (millions) instead of milliseconds: a measure of work that
 /// a loaded machine doesn't move (comparing builds while other jobs run).
 fn instr_on() -> bool {
@@ -87,7 +87,7 @@ pub fn instructions() -> u64 {
     0
 }
 
-/// What STUDIO 808_BENCH_INSTR counts on this platform when it isn't Linux's
+/// What RUSTUDIO_BENCH_INSTR counts on this platform when it isn't Linux's
 /// instructions (None on Linux, or when the variable is unset).
 fn instr_note() -> Option<&'static str> {
     if !instr_on() || cfg!(target_os = "linux") {
@@ -169,14 +169,14 @@ pub fn lua_timed<R>(key: usize, label: impl FnOnce() -> String, f: impl FnOnce()
     r
 }
 
-/// Whether an engine call has per-call diagnostics to keep (STUDIO 808_HITCH,
-/// STUDIO 808_API_TOTALS, STUDIO 808_API_SITES): the runtime's fast member
+/// Whether an engine call has per-call diagnostics to keep (RUSTUDIO_HITCH,
+/// RUSTUDIO_API_TOTALS, RUSTUDIO_API_SITES): the runtime's fast member
 /// reads (runtime_routes.rs) leave those calls to the full path.
 pub fn call_probes_on() -> bool {
     hitch_on() || totals_on() || sites_on()
 }
 
-/// STUDIO 808_API_TOTALS=1: every engine call's time, summed per thread and
+/// RUSTUDIO_API_TOTALS=1: every engine call's time, summed per thread and
 /// printed (top 15) to stderr every 5 s — where a slow script's time goes.
 fn totals_on() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
@@ -213,12 +213,12 @@ fn add_total(kind: &str, name: &str, ms: f64) {
 }
 
 thread_local! {
-    /// STUDIO 808_HITCH: engine calls since the last `hitch_api_take`.
+    /// RUSTUDIO_HITCH: engine calls since the last `hitch_api_take`.
     static HITCH_API: RefCell<std::collections::HashMap<String, (f64, u64)>> =
         RefCell::new(std::collections::HashMap::new());
 }
 
-/// STUDIO 808_HITCH=1: print every Lua resume over 10 ms (with the engine
+/// RUSTUDIO_HITCH=1: print every Lua resume over 10 ms (with the engine
 /// calls inside one over 300 ms) and every engine call over 5 ms, to find
 /// hitches (round 20). Read once.
 pub fn hitch_on() -> bool {
@@ -226,7 +226,7 @@ pub fn hitch_on() -> bool {
     *ON.get_or_init(|| std::env::var_os("STUDIO 808_HITCH").is_some())
 }
 
-/// STUDIO 808_HITCH: the engine calls gathered since last time, slowest first.
+/// RUSTUDIO_HITCH: the engine calls gathered since last time, slowest first.
 pub fn hitch_api_take() -> Vec<(String, f64, u64)> {
     let mut v: Vec<(String, f64, u64)> = HITCH_API
         .with(|m| std::mem::take(&mut *m.borrow_mut()))
@@ -283,12 +283,12 @@ pub fn api_timed<R>(kind: &'static str, name: &str, f: impl FnOnce() -> R) -> R 
 }
 
 thread_local! {
-    /// STUDIO 808_API_SITES: "kind member @ chunk:line" → calls, while a bench measures.
+    /// RUSTUDIO_API_SITES: "kind member @ chunk:line" → calls, while a bench measures.
     static SITES: RefCell<std::collections::HashMap<String, u64>> =
         RefCell::new(std::collections::HashMap::new());
 }
 
-/// STUDIO 808_API_SITES=FILE: with `--bench`, counts every engine call by the
+/// RUSTUDIO_API_SITES=FILE: with `--bench`, counts every engine call by the
 /// script line that made it (the nearest Lua frame, and the nearest game
 /// frame when that one is rustudio's own library), written to FILE (one file
 /// per Luau state: FILE.<thread name>.<n>) when the measurement ends. Slow
@@ -304,7 +304,7 @@ pub fn record_site(key: String) {
     SITES.with(|m| *m.borrow_mut().entry(key).or_insert(0) += 1);
 }
 
-/// Writes this thread's STUDIO 808_API_SITES counts (the Play worker's at the
+/// Writes this thread's RUSTUDIO_API_SITES counts (the Play worker's at the
 /// bench's end, as the display thread's are).
 pub fn write_sites(frames: usize) {
     let Some(base) = std::env::var_os("STUDIO 808_API_SITES") else { return };
@@ -342,7 +342,7 @@ pub fn take_lua() -> Vec<(String, f64, u64)> {
 }
 
 /// This thread's work so far in the bench's unit (milliseconds since an
-/// arbitrary start, or millions of instructions under STUDIO 808_BENCH_INSTR):
+/// arbitrary start, or millions of instructions under RUSTUDIO_BENCH_INSTR):
 /// differences of two reads go to `add` for sections timed in a loop.
 /// 0 while no bench is measuring (no clock read per loop item then).
 pub fn now() -> f64 {
@@ -359,7 +359,7 @@ pub fn now() -> f64 {
 /// Adds `ms` and `calls` to section `name` without a guard (for totals
 /// gathered in a loop, or counts with `ms` 0).
 /// Runs `f` and returns its result with the work it took on this thread:
-/// milliseconds, or millions of instructions under STUDIO 808_BENCH_INSTR
+/// milliseconds, or millions of instructions under RUSTUDIO_BENCH_INSTR
 /// (work done on a helper thread, credited to the caller's section by `add`).
 pub fn measure<R>(f: impl FnOnce() -> R) -> (R, f64) {
     #[cfg(target_arch = "wasm32")]
@@ -491,7 +491,7 @@ pub struct Bench {
     /// The slowest frames: (frame ms, its sections).
     worst: Vec<(f32, Vec<(&'static str, f64)>)>,
     pub done: bool,
-    /// STUDIO 808_GPU_TIMING: each measured frame's GPU milliseconds (the sum
+    /// RUSTUDIO_GPU_TIMING: each measured frame's GPU milliseconds (the sum
     /// of the timed spans, gpu_timing.rs), in the order they finished.
     gpu_frames: Vec<f64>,
     timeline: Vec<[f32; 5]>,
@@ -562,7 +562,7 @@ impl Bench {
             gpu_take();
             take_lua();
             take_api();
-            // STUDIO 808_BENCH_LUA=0: no per-call Lua API timing (two clock
+            // RUSTUDIO_BENCH_LUA=0: no per-call Lua API timing (two clock
             // reads and a map update on every Lua→engine call) while
             // measuring, so Lua-heavy benches cost what a session does.
             LUA_ON.with(|c| c.set(std::env::var_os("STUDIO 808_BENCH_LUA").is_none_or(|v| v != "0")));
@@ -617,14 +617,14 @@ impl Bench {
                 .map(|(n, t, _)| (*n, *t))
                 .collect();
             keep.sort_by(|a, b| b.1.total_cmp(&a.1));
-            // (STUDIO 808_BENCH_FRAME_SECTIONS=N keeps more per frame, to
+            // (RUSTUDIO_BENCH_FRAME_SECTIONS=N keeps more per frame, to
             // take slow frames apart)
             static KEEP: std::sync::OnceLock<usize> = std::sync::OnceLock::new();
             keep.truncate(*KEEP.get_or_init(|| {
                 std::env::var("STUDIO 808_BENCH_FRAME_SECTIONS").ok().and_then(|v| v.parse().ok()).unwrap_or(8)
             }));
             self.per_frame.push((mi, ms, keep));
-            // (STUDIO 808_BENCH_SLOW=MS prints each frame over MS with the
+            // (RUSTUDIO_BENCH_SLOW=MS prints each frame over MS with the
             // CLOCK_MONOTONIC time it ended, to line `perf record -k
             // CLOCK_MONOTONIC` samples up with the slow frames)
             static SLOW: std::sync::LazyLock<Option<f32>> =
@@ -679,7 +679,7 @@ impl Bench {
         if let Some(p) = std::env::var_os("STUDIO 808_BENCH_TIMELINE") {
             let _ = std::fs::write(p, serde_json::to_string(&self.timeline).unwrap_or_default());
         }
-        // Frame interval and work quantiles (ms), and STUDIO 808_GPU_TIMING's
+        // Frame interval and work quantiles (ms), and RUSTUDIO_GPU_TIMING's
         // GPU ms per frame over the timed encoders (per-pass figures are the
         // "gpu: …" sections).
         let q = |v: &[f64]| {
@@ -774,7 +774,7 @@ impl Bench {
                 "max_over_median": if med > 0.0 { q(1.0) / med } else { 0.0 },
             });
         }
-        // Off Linux, what STUDIO 808_BENCH_INSTR's section figures are.
+        // Off Linux, what RUSTUDIO_BENCH_INSTR's section figures are.
         if let Some(note) = instr_note() {
             report["work_unit"] = note.into();
         }

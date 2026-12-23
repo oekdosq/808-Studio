@@ -1,4 +1,4 @@
-//! STUDIO 808 logo, bundled primitive artwork, and Tabler class glyphs.
+//! Rustudio logo, bundled primitive artwork, and Tabler class glyphs.
 
 use egui::{Painter, Rect, Sense, Vec2};
 

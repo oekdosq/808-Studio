@@ -427,7 +427,7 @@ impl StartPage {
         find(&self.templates).or_else(|| find(&templates::measured())).expect("Baseplate is in the measured list")
     }
 
-    /// STUDIO 808_START_PAGE=recent|mine|shared|files|groups|group:<id>: start
+    /// RUSTUDIO_START_PAGE=recent|mine|shared|files|groups|group:<id>: start
     /// scrolled there (desktop) or open that tab (mobile).
     pub fn open_page(&mut self, name: &str) {
         if matches!(name, "templates" | "recent" | "mine" | "shared" | "files") || group_id(name).is_some() {
@@ -3516,7 +3516,7 @@ mod tests {
         }
     }
 
-    /// STUDIO 808_GEN_BUILTIN=<dir of studio-<placeId>.rbxlx dumps> cargo test
+    /// RUSTUDIO_GEN_BUILTIN=<dir of studio-<placeId>.rbxlx dumps> cargo test
     /// generate_builtin_templates -- --ignored: rewrites start_page/builtin.rs.
     #[test]
     #[ignore]
@@ -3528,7 +3528,7 @@ mod tests {
         std::fs::write(concat!(env!("CARGO_MANIFEST_DIR"), "/src/start_page/builtin.rs"), src).unwrap();
     }
 
-    /// STUDIO 808_TEMPLATE_WRITE=<dir> cargo test write_builtin_templates --
+    /// RUSTUDIO_TEMPLATE_WRITE=<dir> cargo test write_builtin_templates --
     /// --ignored: the built-in templates as <placeId>.rbxl (screenshots).
     #[test]
     #[ignore]
@@ -3540,8 +3540,8 @@ mod tests {
         std::fs::write(dir.join("old-new-place.rbxl"), Document::new_place().encode_all(false).unwrap()).unwrap();
     }
 
-    /// STUDIO 808_TEMPLATE_DUMP=<Studio's .rbxlx of a template>
-    /// STUDIO 808_TEMPLATE=<name> cargo test studio_template_diff -- --ignored --nocapture
+    /// RUSTUDIO_TEMPLATE_DUMP=<Studio's .rbxlx of a template>
+    /// RUSTUDIO_TEMPLATE=<name> cargo test studio_template_diff -- --ignored --nocapture
     #[test]
     #[ignore]
     fn studio_template_diff() {
@@ -3549,7 +3549,7 @@ mod tests {
         let name = std::env::var("STUDIO 808_TEMPLATE").unwrap_or_else(|_| "Baseplate".into());
         let t = templates::measured().into_iter().find(|t| t.name == name).expect("template name");
         let studio = Document::open(std::path::Path::new(&path)).unwrap();
-        // STUDIO 808_TEMPLATE_OURS=<file>: how rustudio loads that file instead.
+        // RUSTUDIO_TEMPLATE_OURS=<file>: how rustudio loads that file instead.
         let ours = match std::env::var("STUDIO 808_TEMPLATE_OURS") {
             Ok(f) => Document::open(std::path::Path::new(&f)).unwrap(),
             Err(_) => templates::new_place(&t, None).unwrap(),

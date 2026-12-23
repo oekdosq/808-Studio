@@ -176,7 +176,7 @@ impl ProjectState {
             }
             return;
         }
-        // STUDIO 808_TRASH_DIR: an XDG-layout trash folder used on every
+        // RUSTUDIO_TRASH_DIR: an XDG-layout trash folder used on every
         // system instead of the desktop's own (tests).
         let own = std::env::var_os("STUDIO 808_TRASH_DIR").filter(|d| !d.is_empty()).map(PathBuf::from);
         if let Some(r) = own.is_none().then(|| rustudio_core::platform::native_trash(path)).flatten() {

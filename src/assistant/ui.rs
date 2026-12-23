@@ -7352,7 +7352,7 @@ mod model_picker_tests {
         let mut harness = crate::app::Harness::test_empty();
         harness.no_plugins = true;
         harness.no_addons = true;
-        let mut app = crate::app::STUDIO 808App::new_in(&ctx, None, None, None, harness, false);
+        let mut app = crate::app::RustudioApp::new_in(&ctx, None, None, None, harness, false);
         let ed = &mut app.ed;
 
         // Configure a BYOK provider so assistant_ui renders the composer and model picker.

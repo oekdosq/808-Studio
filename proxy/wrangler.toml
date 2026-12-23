@@ -12,7 +12,7 @@ ALLOWED_ORIGINS = "https://web.rustudio.org,https://rustudio.org"
 # through to the static-IP origin instead of handling them at the Cloudflare edge.
 # Leave unset so authenticated requests stay in the user's nearest Cloudflare PoP.
 
-# Mounted directly on web.rustudio.org (same-origin with STUDIO 808 Web, zero frontend URL changes):
+# Mounted directly on web.rustudio.org (same-origin with Rustudio Web, zero frontend URL changes):
 [[routes]]
 pattern = "web.rustudio.org/__rbx/*"
 zone_name = "rustudio.org"

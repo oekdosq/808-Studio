@@ -195,7 +195,7 @@ pub struct FileSync {
     pub remember: bool,
     /// The document auto-attach looked at (once per document).
     auto_done: Option<u64>,
-    /// STUDIO 808_FILE_SYNC_ATTACH=<project>[#mode]: attached once (tests).
+    /// RUSTUDIO_FILE_SYNC_ATTACH=<project>[#mode]: attached once (tests).
     env_attach: Option<(PathBuf, Initial)>,
     /// Team Create unsynced edits scoped to instances File Sync touched.
     live_watch: Option<LiveWatch>,
@@ -279,7 +279,7 @@ impl FileSync {
         let file = if keep || std::env::var_os("STUDIO 808_FILE_SYNC_SETTINGS").is_some() { settings::path() } else { None };
         self.settings = FileSyncSettings::load(file.as_deref());
         self.settings_file = file;
-        // STUDIO 808_FILE_SYNC_PANEL=sync | settings | project | log | mapping:
+        // RUSTUDIO_FILE_SYNC_PANEL=sync | settings | project | log | mapping:
         // opens the dock panel from the start on that page (screenshots).
         if let Ok(v) = std::env::var("STUDIO 808_FILE_SYNC_PANEL") {
             self.open_panel = !v.is_empty() && v != "0";
@@ -403,7 +403,7 @@ impl Editor {
     }
 
     /// Whether the open place is a live Team Create session.
-    /// STUDIO 808_FILE_SYNC_FAKE_LIVE=1 (checks only) treats any place as one,
+    /// RUSTUDIO_FILE_SYNC_FAKE_LIVE=1 (checks only) treats any place as one,
     /// for File Sync's own rules (prompts, batches); nothing is sent.
     fn file_sync_live(&self) -> bool {
         self.live_team_create_place().is_some() || std::env::var_os("STUDIO 808_FILE_SYNC_FAKE_LIVE").is_some_and(|v| v == "1")

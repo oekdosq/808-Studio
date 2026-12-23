@@ -2930,7 +2930,7 @@ impl Editor {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::app::{Harness, STUDIO 808App, Tab as DockTab};
+    use crate::app::{Harness, RustudioApp, Tab as DockTab};
 
     fn render_panel(ctx: &egui::Context, ed: &mut Editor, width: f32) {
         let raw = egui::RawInput {
@@ -2949,7 +2949,7 @@ mod tests {
     fn unified_panel_renders_all_tabs_and_hotlinks_project_views() {
         let ctx = egui::Context::default();
         rustudio_engine::theme::apply(&ctx);
-        let mut app = STUDIO 808App::new_in(&ctx, None, None, None, Harness::test_empty(), false);
+        let mut app = RustudioApp::new_in(&ctx, None, None, None, Harness::test_empty(), false);
         let ed = &mut app.ed;
 
         // Unattached: every tab renders cleanly across narrow and standard widths.

@@ -136,7 +136,7 @@ impl Live {
     }
 }
 
-/// Prints rustudio_net's log lines (debug with STUDIO 808_PROBE_DEBUG).
+/// Prints rustudio_net's log lines (debug with RUSTUDIO_PROBE_DEBUG).
 struct Stderr;
 impl log::Log for Stderr {
     fn enabled(&self, m: &log::Metadata) -> bool {
@@ -189,7 +189,7 @@ fn main() {
             Err(e) => println!("CASE {name}: SESSION ENDED: {e}"),
         }
     }
-    // STUDIO 808_PROBE_SEQ=1: create / delete / check across separate joins
+    // RUSTUDIO_PROBE_SEQ=1: create / delete / check across separate joins
     // (see the step labels); everything lives under the probe folders.
     if std::env::var("STUDIO 808_PROBE_SEQ").is_ok_and(|v| v == "1") {
         let step = |label: &str, f: &mut dyn FnMut(&mut Live) -> Result<(), String>| match join(universe, place, account) {
@@ -244,7 +244,7 @@ fn main() {
         });
         return;
     }
-    // STUDIO 808_PROBE_CLEAN=1: delete (or with =check only list) every
+    // RUSTUDIO_PROBE_CLEAN=1: delete (or with =check only list) every
     // ServerStorage child named rustudio_tc_probe*.
     if let Ok(mode) = std::env::var("STUDIO 808_PROBE_CLEAN") {
         match join(universe, place, account) {
@@ -270,7 +270,7 @@ fn main() {
         }
         return;
     }
-    // STUDIO 808_PROBE_SEQ=3: three childless folders (indices 1, 2, 3 of one
+    // RUSTUDIO_PROBE_SEQ=3: three childless folders (indices 1, 2, 3 of one
     // session's scope); another session deletes only the middle one.
     if std::env::var("STUDIO 808_PROBE_SEQ").is_ok_and(|v| v == "3") {
         let names = ["rustudio_tc_probe_p1", "rustudio_tc_probe_p2", "rustudio_tc_probe_p3"];
@@ -309,7 +309,7 @@ fn main() {
         });
         return;
     }
-    // STUDIO 808_PROBE_SEQ=2: is it "had children" or "the session's first
+    // RUSTUDIO_PROBE_SEQ=2: is it "had children" or "the session's first
     // referent" that a delete can't remove?
     if std::env::var("STUDIO 808_PROBE_SEQ").is_ok_and(|v| v == "2") {
         let names = ["rustudio_tc_probe_first", "rustudio_tc_probe_parent"];
@@ -347,7 +347,7 @@ fn main() {
         });
         return;
     }
-    // STUDIO 808_PROBE_DELETE=1: delete one child of each class in the probe
+    // RUSTUDIO_PROBE_DELETE=1: delete one child of each class in the probe
     // folder, then report from a fresh join which are still there.
     if std::env::var("STUDIO 808_PROBE_DELETE").is_ok() {
         let mut targets = Vec::new();
@@ -387,7 +387,7 @@ fn main() {
         }
         return;
     }
-    // STUDIO 808_PROBE_CLEANUP=nil sets each probe folder's Parent to nil
+    // RUSTUDIO_PROBE_CLEANUP=nil sets each probe folder's Parent to nil
     // instead of deleting it.
     if std::env::var("STUDIO 808_PROBE_CLEANUP").is_ok_and(|v| v == "nil") {
         if let Ok(mut live) = join(universe, place, account) {
@@ -400,7 +400,7 @@ fn main() {
         }
     }
     // Clean up: delete every probe folder, then check from a fresh join.
-    // STUDIO 808_PROBE_CLEANUP=children deletes each folder's descendants
+    // RUSTUDIO_PROBE_CLEANUP=children deletes each folder's descendants
     // (deepest first) before the folder itself.
     let children_first = std::env::var("STUDIO 808_PROBE_CLEANUP").is_ok_and(|v| v == "children");
     for round in 0..3 {

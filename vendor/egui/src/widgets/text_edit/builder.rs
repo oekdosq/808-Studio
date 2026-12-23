@@ -24,16 +24,16 @@ use super::{TextEditOutput, TextEditState};
 /// Temp data key for the currently focused [`TextEdit`]'s laid-out text & row geometry,
 /// published each frame for native mobile text-selection bridges (e.g. iOS `UITextInput` /
 /// `UITextInteraction`).
-pub const STUDIO 808_FOCUSED_TEXT_SNAPSHOT_KEY: &str = "rustudio_focused_text_snapshot";
+pub const RUSTUDIO_FOCUSED_TEXT_SNAPSHOT_KEY: &str = "rustudio_focused_text_snapshot";
 
 /// Temp data key for queued native text-selection / range-replacement commands coming back
 /// from the platform bridge (e.g. iOS `UITextInteraction` grabber drags, double-tap word
 /// select, loupe cursor moves, and `replace(_:withText:)`).
-pub const STUDIO 808_NATIVE_TEXT_CMDS_KEY: &str = "rustudio_native_text_cmds";
+pub const RUSTUDIO_NATIVE_TEXT_CMDS_KEY: &str = "rustudio_native_text_cmds";
 
 /// One visible visual row of a focused [`TextEdit`] in global egui points.
 #[derive(Clone, Debug)]
-pub struct STUDIO 808FocusedTextRow {
+pub struct RustudioFocusedTextRow {
     pub rect: Rect,
     pub start_utf16: u32,
     pub end_utf16: u32,
@@ -45,7 +45,7 @@ pub struct STUDIO 808FocusedTextRow {
 /// Snapshot of the focused [`TextEdit`]'s visible text window, selection range, and per-row
 /// glyph geometry in global egui points.
 #[derive(Clone, Debug)]
-pub struct STUDIO 808FocusedTextSnapshot {
+pub struct RustudioFocusedTextSnapshot {
     pub frame: u64,
     pub widget_id: Id,
     pub layer_id: LayerId,
@@ -60,7 +60,7 @@ pub struct STUDIO 808FocusedTextSnapshot {
     pub sel_end_utf16: u32,
     pub sel_start_char: usize,
     pub sel_end_char: usize,
-    pub rows: Vec<STUDIO 808FocusedTextRow>,
+    pub rows: Vec<RustudioFocusedTextRow>,
     /// Keep UIKit first responder in selection-only (0pt `inputView`) mode even when
     /// `sel_start == sel_end` and the keyboard is hidden (e.g. Script Editor `Text Select`
     /// mode, Output Panel, or read-only selectable boxes).
@@ -74,7 +74,7 @@ pub struct STUDIO 808FocusedTextSnapshot {
 /// Command emitted by a native platform text-selection bridge (e.g. iOS `UITextInteraction`)
 /// to update a focused [`TextEdit`]'s selection or replace a character range.
 #[derive(Clone, Debug)]
-pub enum STUDIO 808NativeTextCommand {
+pub enum RustudioNativeTextCommand {
     SetSelection {
         widget_id_raw: u64,
         start_char: usize,
@@ -88,7 +88,7 @@ pub enum STUDIO 808NativeTextCommand {
     },
 }
 
-/// Builds a [`STUDIO 808FocusedTextSnapshot`] from an already laid-out [`Galley`] and its
+/// Builds a [`RustudioFocusedTextSnapshot`] from an already laid-out [`Galley`] and its
 /// screen transform. Shared by `egui::TextEdit` and custom text widgets (e.g. Play-mode
 /// Roblox `TextBox`).
 #[allow(clippy::too_many_arguments)]
@@ -106,7 +106,7 @@ pub fn build_rustudio_text_snapshot_from_galley(
     row_height: f32,
     sel_lo_char: usize,
     sel_hi_char: usize,
-) -> STUDIO 808FocusedTextSnapshot {
+) -> RustudioFocusedTextSnapshot {
     let total_rows = galley.rows.len();
     let total_chars: usize = galley
         .rows
@@ -194,7 +194,7 @@ pub fn build_rustudio_text_snapshot_from_galley(
 
         if is_vis {
             x_offsets.push(row_origin.x + row_w);
-            rows.push(STUDIO 808FocusedTextRow {
+            rows.push(RustudioFocusedTextRow {
                 rect: row_rect,
                 start_utf16: row_start_utf16,
                 end_utf16: row_end_utf16,
@@ -213,7 +213,7 @@ pub fn build_rustudio_text_snapshot_from_galley(
     let sel_start_utf16 = sel_start_utf16.unwrap_or(cur_utf16);
     let sel_end_utf16 = sel_end_utf16.unwrap_or(cur_utf16).max(sel_start_utf16);
 
-    STUDIO 808FocusedTextSnapshot {
+    RustudioFocusedTextSnapshot {
         frame,
         widget_id,
         layer_id,
@@ -850,9 +850,9 @@ impl TextEdit<'_> {
         let mut text_changed = false;
         if interactive && ui.memory(|mem| mem.has_focus(id)) {
             let my_raw_id = id.value();
-            let cmds: Vec<STUDIO 808NativeTextCommand> = ui.ctx().data_mut(|d| {
+            let cmds: Vec<RustudioNativeTextCommand> = ui.ctx().data_mut(|d| {
                 let Some(mut all) =
-                    d.get_temp::<Vec<STUDIO 808NativeTextCommand>>(Id::new(STUDIO 808_NATIVE_TEXT_CMDS_KEY))
+                    d.get_temp::<Vec<RustudioNativeTextCommand>>(Id::new(RUSTUDIO_NATIVE_TEXT_CMDS_KEY))
                 else {
                     return Vec::new();
                 };
@@ -860,8 +860,8 @@ impl TextEdit<'_> {
                 let mut rest = Vec::new();
                 for cmd in all.drain(..) {
                     let target = match &cmd {
-                        STUDIO 808NativeTextCommand::SetSelection { widget_id_raw, .. }
-                        | STUDIO 808NativeTextCommand::ReplaceRange { widget_id_raw, .. } => {
+                        RustudioNativeTextCommand::SetSelection { widget_id_raw, .. }
+                        | RustudioNativeTextCommand::ReplaceRange { widget_id_raw, .. } => {
                             *widget_id_raw
                         }
                     };
@@ -872,24 +872,24 @@ impl TextEdit<'_> {
                     }
                 }
                 if rest.is_empty() {
-                    d.remove_temp::<Vec<STUDIO 808NativeTextCommand>>(Id::new(
-                        STUDIO 808_NATIVE_TEXT_CMDS_KEY,
+                    d.remove_temp::<Vec<RustudioNativeTextCommand>>(Id::new(
+                        RUSTUDIO_NATIVE_TEXT_CMDS_KEY,
                     ));
                 } else {
-                    d.insert_temp(Id::new(STUDIO 808_NATIVE_TEXT_CMDS_KEY), rest);
+                    d.insert_temp(Id::new(RUSTUDIO_NATIVE_TEXT_CMDS_KEY), rest);
                 }
                 mine
             });
             for cmd in cmds {
                 match cmd {
-                    STUDIO 808NativeTextCommand::SetSelection {
+                    RustudioNativeTextCommand::SetSelection {
                         start_char,
                         end_char,
                         ..
                     } => {
                         pending_native_selection = Some((start_char, end_char));
                     }
-                    STUDIO 808NativeTextCommand::ReplaceRange {
+                    RustudioNativeTextCommand::ReplaceRange {
                         start_char,
                         end_char,
                         text: replacement,
@@ -1378,7 +1378,7 @@ impl TextEdit<'_> {
                         hi_c,
                     );
                     ui.ctx().data_mut(|d| {
-                        d.insert_temp(Id::new(STUDIO 808_FOCUSED_TEXT_SNAPSHOT_KEY), snap);
+                        d.insert_temp(Id::new(RUSTUDIO_FOCUSED_TEXT_SNAPSHOT_KEY), snap);
                     });
                 }
 

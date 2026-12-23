@@ -266,7 +266,7 @@ pub enum Source {
     BuiltIn,
 }
 
-/// `~/.cache/rustudio/templates/<placeId>/v<N>.rbxl` (STUDIO 808_CACHE_DIR
+/// `~/.cache/rustudio/templates/<placeId>/v<N>.rbxl` (RUSTUDIO_CACHE_DIR
 /// moves it with the place cache).
 pub fn cache_dir() -> PathBuf {
     let places = rustudio_account::cloud::PlaceCache::default().root;

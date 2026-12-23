@@ -3,12 +3,12 @@
 set -eu
 out=$(mktemp -d)
 echo "UIBlur captures in $out"
-bin=${STUDIO 808_BIN:-target/release/rustudio}
+bin=${RUSTUDIO_BIN:-target/release/rustudio}
 place=checks/ui-blur/strengths.rbxlx
 args=("$place" --no-plugins --no-addons --window 1050x650)
 mkdir -p "$out"/{off,on}/rustudio
 printf '%s\n' '{"features":{"ui_blur":true}}' > "$out/on/rustudio/beta_features.json"
-export STUDIO 808_PERF_QUALITY=manual STUDIO 808_PERF_DETAIL=high
+export RUSTUDIO_PERF_QUALITY=manual RUSTUDIO_PERF_DETAIL=high
 XDG_CONFIG_HOME="$out/off" "$bin" "${args[@]}" --action beta_features@0.4 \
     --shot-after 1.4 --screenshot "$out/modal.png"
 for state in off on; do
@@ -25,7 +25,7 @@ for state in off on; do
     grep -q 'UIBlur defaults OK' "$out/$state.txt"
 done
 for tier in medium low; do
-    STUDIO 808_PERF_DETAIL=$tier "$bin" "${args[@]}" --no-ui --headless \
+    RUSTUDIO_PERF_DETAIL=$tier "$bin" "${args[@]}" --no-ui --headless \
         --shot-after 1.5 --screenshot "$out/$tier.png"
 done
 

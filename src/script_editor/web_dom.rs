@@ -4,7 +4,7 @@
 //! `<pre>` backdrop (`web/script-editor.js`) over the Script Editor's `code_rect`,
 //! giving native Safari/Chrome/iOS/Android copy/paste/selection handles, loupe,
 //! 3-finger gestures, and smooth touch scrolling while staying bidirectionally
-//! synchronized with STUDIO 808's Luau analyzer, autocomplete, Undo/Redo, Team
+//! synchronized with Rustudio's Luau analyzer, autocomplete, Undo/Redo, Team
 //! Create, and mobile toolbar.
 
 use egui::{Color32, Rect};

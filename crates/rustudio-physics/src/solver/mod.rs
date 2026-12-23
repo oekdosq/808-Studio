@@ -1,5 +1,5 @@
-//! The Studio solver port: `STUDIO 808_SOLVER` unset / `studio` (the default) or
-//! `studio-nextgen`; `STUDIO 808_SOLVER=rapier` is the old physics.
+//! The Studio solver port: `RUSTUDIO_SOLVER` unset / `studio` (the default) or
+//! `studio-nextgen`; `RUSTUDIO_SOLVER=rapier` is the old physics.
 //!
 //! Two Studio solvers share this module (Studio observations 2026-11-13):
 //! * `studio`: the legacy solver Studio 0.747 runs by default
@@ -39,7 +39,7 @@
 //!
 //! Every solver decision that the specification have not specified yet
 //! is a `todo_spec!("LANE §n …")` hook naming the spec section it waits for
-//! . `STUDIO 808_SOLVER_STRICT=1` makes the
+//! . `RUSTUDIO_SOLVER_STRICT=1` makes the
 //! first hook reached panic; otherwise each hook site prints `SOLVER-TODO` once.
 //! `grep -rn todo_spec src/solver` lists what is left. See solver/IMPLEMENT.md.
 
@@ -67,7 +67,7 @@ pub use step::StudioSolver;
 
 pub use rustudio_core::rustudio_settings::SolverKind;
 
-/// The solver of this Play session: `STUDIO 808_SOLVER`, else the saved
+/// The solver of this Play session: `RUSTUDIO_SOLVER`, else the saved
 /// rustudio option, else studio (crates/rustudio-core/src/rustudio_settings.rs), re-read at each
 /// Play start.
 pub fn kind() -> SolverKind {
@@ -80,7 +80,7 @@ pub fn strict() -> bool {
 }
 
 /// A hook site reached: printed once per site (`SOLVER-TODO site spec`), a panic
-/// under STUDIO 808_SOLVER_STRICT.
+/// under RUSTUDIO_SOLVER_STRICT.
 #[cold]
 pub fn hook_hit(seen: &AtomicBool, site: &'static str, spec: &'static str) {
     if strict() {
@@ -168,7 +168,7 @@ pub struct StepStats {
     pub rows: u32,
 }
 
-/// STUDIO 808_SOLVER_STATS=1: what the world holds after each step, counted the
+/// RUSTUDIO_SOLVER_STATS=1: what the world holds after each step, counted the
 /// same way under either solver (the perf budget's denominators), printed as a
 /// `SOLVERSTATS` line (averages per step) every 240 steps.
 pub struct Census {

@@ -1600,7 +1600,7 @@ const KEEP_RECENT: usize = 20;
 
 impl Default for PlaceCache {
     fn default() -> Self {
-        let base = std::env::var("STUDIO 808_CACHE_DIR")
+        let base = std::env::var("RUSTUDIO_CACHE_DIR")
             .ok()
             .filter(|s| !s.is_empty())
             .map(PathBuf::from)
@@ -3134,7 +3134,7 @@ mod live {
     }
 
     /// Stress benchmark: 100 Decals uploaded via a worker pool (default 16
-    /// concurrent workers, override with `STUDIO 808_UPLOAD_CONCURRENCY=N`).
+    /// concurrent workers, override with `RUSTUDIO_UPLOAD_CONCURRENCY=N`).
     /// `cargo test -p rustudio-account -- --ignored --nocapture cloud::live::live_bench_100_decals`
     #[test]
     #[ignore]

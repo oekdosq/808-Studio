@@ -2353,7 +2353,7 @@ mod tests {
     #[test]
     fn terrain_preview_survives_ui_updates_but_cannot_overwrite_new_edits() {
         let ctx = egui::Context::default();
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx, None, None, None, crate::app::Harness::test_empty(), false,
         );
         let ed = &mut app.ed;

@@ -23,7 +23,7 @@
 //! - Read / Write / Modify / Iterate / ClearVoxelsAsync_beta and their
 //!   operation objects live in `world_terrain_ops.rs`. Studio refuses them
 //!   all by default ("Beta is not enabled", before any argument check), and
-//!   so does rustudio unless `STUDIO 808_TERRAIN_ASYNC_BETA=1` switches the
+//!   so does rustudio unless `RUSTUDIO_TERRAIN_ASYNC_BETA=1` switches the
 //!   beta on.
 
 use std::cell::RefCell;

@@ -5,7 +5,7 @@
 //! Play and again on every run. Bytecode of sources over MIN_MEMORY is kept
 //! for the process; over MIN_DISK (on Android: 4 KB) also in
 //! <cache>/bytecode/, keyed by the source and the compiler (settings and
-//! its output for a probe). STUDIO 808_NO_BYTECODE_CACHE=1 turns it off.
+//! its output for a probe). RUSTUDIO_NO_BYTECODE_CACHE=1 turns it off.
 
 use std::collections::HashMap;
 use std::path::PathBuf;

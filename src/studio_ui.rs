@@ -375,7 +375,7 @@ fn insert_recent(recent: &mut Vec<PathBuf>, p: PathBuf) -> Option<PathBuf> {
 
 /// Remembers an opened file or folder for File > Recent and the Start Page's
 /// Recent Files section (newest first).
-/// Test runs (STUDIO 808_NO_RECENT; the harness sets it) don't.
+/// Test runs (RUSTUDIO_NO_RECENT; the harness sets it) don't.
 /// Returns the displaced entry so its cached preview can be discarded.
 pub fn remember_recent(ui: &mut UiState, p: &std::path::Path) -> Option<PathBuf> {
     if std::env::var_os("STUDIO 808_NO_RECENT").is_some() {

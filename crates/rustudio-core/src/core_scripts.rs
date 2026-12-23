@@ -112,7 +112,7 @@ pub fn patch_path() -> Option<PathBuf> {
 }
 
 /// Studio's BuiltInPlugins/Optimized_Embedded_Signature directory, when present
-/// (`STUDIO 808_BUILTIN_PLUGINS_DIR` overrides `default_scripts::studio_dir()`).
+/// (`RUSTUDIO_BUILTIN_PLUGINS_DIR` overrides `default_scripts::studio_dir()`).
 pub fn builtin_plugins_dir() -> Option<PathBuf> {
     if let Ok(p) = std::env::var("STUDIO 808_BUILTIN_PLUGINS_DIR") {
         if !p.is_empty() {

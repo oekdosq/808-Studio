@@ -1,6 +1,6 @@
 //! Manage devices (Studio's dialog): custom devices per form, and which
 //! Standard devices the dropdown lists. Studio's is a separate window;
-//! STUDIO 808's is an in-window dialog like Studio Settings.
+//! Rustudio's is an in-window dialog like Studio Settings.
 
 use egui::{vec2, RichText};
 use rustudio_core::devices::{self, CustomDevices, Device, FormButton};

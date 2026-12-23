@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds a signed Android APK for STUDIO 808 using the Android SDK/NDK directly
+# Builds a signed Android APK for Rustudio using the Android SDK/NDK directly
 # (no Gradle required).
 
 #   tools/android/build-apk.sh                 # arm64-v8a release APK (real devices)
@@ -98,7 +98,7 @@ VERSION_CODE="${ANDROID_VERSION_CODE:-$(( ${V_MAJ:-0} * 10000000 + ${V_MIN:-0} *
 echo "==> Android version: $VERSION (versionCode=$VERSION_CODE, build=$BUILD_NUM)"
 
 GIT_SHA=$(git rev-parse --short HEAD 2>/dev/null || echo "")
-export STUDIO 808_GIT_SHA="$GIT_SHA"
+export RUSTUDIO_GIT_SHA="$GIT_SHA"
 
 OUT="$ROOT/target/android"
 STAGE="$OUT/stage-$OUT_SUFFIX"
@@ -184,7 +184,7 @@ cp "$ROOT/assets/icons/rustudio-128.png" "$STAGE/res/mipmap-xhdpi/ic_launcher.pn
 cp "$ROOT/assets/icons/rustudio-128.png" "$STAGE/res/mipmap-xxhdpi/ic_launcher.png"
 cp "$ROOT/assets/icons/rustudio-256.png" "$STAGE/res/mipmap-xxxhdpi/ic_launcher.png"
 
-# 4. Stage bundled runtime resources (extracted on launch by STUDIO 808Activity).
+# 4. Stage bundled runtime resources (extracted on launch by RustudioActivity).
 cp "$ROOT/api-dump.json" "$STAGE/assets/resources/api-dump.json"
 if [ -d "$ROOT/plugins" ]; then
     cp -R "$ROOT/plugins" "$STAGE/assets/resources/plugins"
@@ -251,7 +251,7 @@ if [ ! -f "$KEYSTORE" ]; then
         -keyalg RSA \
         -keysize 2048 \
         -validity 10000 \
-        -dname "CN=STUDIO 808 Debug,O=STUDIO 808,C=US" >/dev/null 2>&1
+        -dname "CN=Rustudio Debug,O=Rustudio,C=US" >/dev/null 2>&1
 fi
 
 FINAL_APK="$OUT/rustudio-${VERSION}-${OUT_SUFFIX}.apk"

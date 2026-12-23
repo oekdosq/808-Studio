@@ -2293,7 +2293,7 @@ fn drain_live_lane(
                 attach(server, client, map, s, next, p.seq, QueueLane::Live, &over, created);
             }
         }
-        // STUDIO 808_LOAD_TRACE: which instance a slow structural op was.
+        // RUSTUDIO_LOAD_TRACE: which instance a slow structural op was.
         if let Some((t0, r)) = traced.filter(|(t0, _)| t0.elapsed().as_secs_f64() > 0.02) {
             let (class, name) = server.dom.get_by_ref(r).map(|i| (i.class.to_string(), i.name.clone())).unwrap_or_default();
             rustudio_core::load_trace::mark(&format!(

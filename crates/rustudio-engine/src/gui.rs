@@ -1691,7 +1691,7 @@ pub struct Gui {
     node_mod_parent: rustc_hash::FxHashMap<Ref, Ref>,
     node_cache_doc: u64,
     memo_frames: u32,
-    /// STUDIO 808_GUI_CACHE_VERIFY's second walk: no memo is used.
+    /// RUSTUDIO_GUI_CACHE_VERIFY's second walk: no memo is used.
     memo_off: bool,
     /// This frame's objects drawn from memos / walked (bench).
     memo_hits: u64,
@@ -1727,7 +1727,7 @@ pub struct Gui {
     /// was walked again every frame while any of its images loaded (a
     /// leaderboard of thumbnails, 14-17 ms a frame until all were in).
     image_waiters: HashMap<String, Vec<(Ref, Ref)>>,
-    /// STUDIO 808_GUI_CACHE_WHY: the mark that dropped a kept GUI.
+    /// RUSTUDIO_GUI_CACHE_WHY: the mark that dropped a kept GUI.
     cache_why: HashMap<Ref, String>,
     /// ViewportFrames the current walk drew.
     walk_vfs: Vec<Ref>,
@@ -5077,7 +5077,7 @@ impl Gui {
         let need_evict = (budget < usize::MAX && self.gui_vram_bytes > target) || force_oom_trim;
         if need_evict {
             let cur = self.vram_frame;
-            // When budget is unlimited (e.g. STUDIO 808_GUI_VRAM_MB=0) but an OOM
+            // When budget is unlimited (e.g. RUSTUDIO_GUI_VRAM_MB=0) but an OOM
             // happened, only evict textures idle for >= 120 frames (~2s).
             let max_last_used = if budget == usize::MAX {
                 cur.saturating_sub(120)

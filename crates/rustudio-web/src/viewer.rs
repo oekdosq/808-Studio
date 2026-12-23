@@ -17,7 +17,7 @@ use rustudio_render::render::{Frame, LineVertex, Renderer};
 use rustudio_render::scene::{self, Scene};
 use rustudio_render::{clouds, sun_shadow, water};
 
-/// Build the iconic STUDIO 808 demo scene (matching desktop `rustudio --demo`).
+/// Build the iconic Rustudio demo scene (matching desktop `rustudio --demo`).
 pub fn build_demo_place() -> Document {
     let mut doc = Document::new_place();
     doc.title = "Demo Place".to_owned();

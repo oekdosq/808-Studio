@@ -104,7 +104,7 @@ fn mix(base: u64, n: u64) -> u64 {
     z ^ (z >> 31)
 }
 
-/// Under STUDIO 808_DETERMINISTIC or --fixed-dt: gives this VM its seed base (one per Play side) and
+/// Under RUSTUDIO_DETERMINISTIC or --fixed-dt: gives this VM its seed base (one per Play side) and
 /// seeds its math.random from it. No-op on the wall clock.
 pub fn seed_vm(lua: &mlua::Lua, base: u64) {
     if !(rustudio_core::deterministic() || sim_clock::on()) {
@@ -117,7 +117,7 @@ pub fn seed_vm(lua: &mlua::Lua, base: u64) {
 
 /// A seed for randomness that would come from the time (Random.new(),
 /// BrickColor.Random()): `fallback` on the wall clock, this VM's next seed
-/// under STUDIO 808_DETERMINISTIC or --fixed-dt.
+/// under RUSTUDIO_DETERMINISTIC or --fixed-dt.
 pub fn seed(lua: &mlua::Lua, fallback: u64) -> u64 {
     if !(rustudio_core::deterministic() || sim_clock::on()) {
         return fallback;

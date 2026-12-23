@@ -1,4 +1,4 @@
-//! `STUDIO 808_DRAG_PARITY_REGRESSION=1 rustudio --self-test OUT.json`: the
+//! `RUSTUDIO_DRAG_PARITY_REGRESSION=1 rustudio --self-test OUT.json`: the
 //! drags measured in Studio (part_drag::studio_cases) replayed through the
 //! editor itself — viewport pick, selection, the box basis, model pivots,
 //! R / T, undo and Join Surfaces — on a 862x675 view with Studio's camera.

@@ -1,7 +1,7 @@
 //! Roblox Studio's built-in content, downloaded on demand.
 //!
 //! rustudio ships no Roblox files. When this machine has no Studio install
-//! (no `STUDIO 808_STUDIO_DIR`, no `~/.local/share/rustudio/content` link),
+//! (no `RUSTUDIO_STUDIO_DIR`, no `~/.local/share/rustudio/content` link),
 //! rustudio downloads the parts of Studio it reads from Roblox's own
 //! deployment CDN (`setup.rbxcdn.com`), the same packages the Studio
 //! installer and Linux launchers such as Vinegar fetch, and unpacks them in
@@ -17,7 +17,7 @@
 //!
 //! About 60 MB to download. `rustudio --install-studio-content` does it in
 //! the terminal; a normal launch does it in the background the first time
-//! (`STUDIO 808_NO_STUDIO_FETCH=1` turns that off).
+//! (`RUSTUDIO_NO_STUDIO_FETCH=1` turns that off).
 
 #[cfg(not(target_arch = "wasm32"))]
 use std::io::{Read, Seek, SeekFrom};
@@ -515,7 +515,7 @@ pub fn fetch_classic_oof_once() {}
 #[cfg(not(target_arch = "wasm32"))]
 pub fn fetch_classic_oof_once() {
     static STARTED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
-    // (STUDIO 808_NO_STUDIO_FETCH or the rustudio option turns it off)
+    // (RUSTUDIO_NO_STUDIO_FETCH or the rustudio option turns it off)
     if cfg!(test)
         || !crate::rustudio_settings::classic_death_sound_fetch()
         || classic_oof().is_file()

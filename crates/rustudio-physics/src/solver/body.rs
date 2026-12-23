@@ -520,7 +520,7 @@ impl BodySet {
     }
 }
 
-/// `STUDIO 808_SOLVER_CODEC=1`: part poses written through Studio's pose codec (codec.rs).
+/// `RUSTUDIO_SOLVER_CODEC=1`: part poses written through Studio's pose codec (codec.rs).
 /// Off by default: write-back Studio applies it only when cfg is set (Studio:
 /// solver, written by the solver dispatch Studio, a server-authority switch),
 /// and 8 of 2285 rows of wedge_drop / hinge_free / stack3 are codec fixed points (tick 0).

@@ -863,7 +863,7 @@ fn lookup(pack: u64, color: u32, keep: bool) -> Lookup {
 
 static PACKS_OFF: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
-/// STUDIO 808_MATPACKS=0 turns material packs (parts and terrain) off for the
+/// RUSTUDIO_MATPACKS=0 turns material packs (parts and terrain) off for the
 /// run: test runs compared with the offline Studio, which can't load them.
 pub fn init_from_env() {
     if std::env::var("STUDIO 808_MATPACKS").is_ok_and(|v| v == "0") {
@@ -880,7 +880,7 @@ pub fn set_enabled(on: bool) {
     }
 }
 
-/// Material packs are on (STUDIO 808_MATPACKS isn't 0).
+/// Material packs are on (RUSTUDIO_MATPACKS isn't 0).
 pub fn enabled() -> bool {
     !PACKS_OFF.load(Ordering::Relaxed)
 }
@@ -1414,7 +1414,7 @@ fn top_level_mean(albedo: &[u8]) -> [f32; 3] {
 // - fidelity QkA= (42 40): G roughness, B emissive mask, A height.
 // Their albedo is not the pack's colour map: ~7 levels darker on Brick.
 // The raw maps stay the fallback (offline without a cache, or
-// STUDIO 808_TERRAIN_ACR=0).
+// RUSTUDIO_TERRAIN_ACR=0).
 
 
 /// The three representations: (priority list, base64 of

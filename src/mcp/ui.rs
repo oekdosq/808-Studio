@@ -1483,7 +1483,7 @@ mod tests {
     fn mcp_panel_fits_and_clicks_copy_url_on_iphone_portrait_and_landscape() {
         for (w, h) in [(390.0_f32, 844.0_f32), (852.0_f32, 393.0_f32)] {
             let ctx = egui::Context::default();
-            let mut app = crate::app::STUDIO 808App::new_in(&ctx, None, None, None, crate::app::Harness::test_empty(), false);
+            let mut app = crate::app::RustudioApp::new_in(&ctx, None, None, None, crate::app::Harness::test_empty(), false);
             let ed = &mut app.ed;
             ed.mcp.panel_open = true;
             ed.mcp.error = Some("A very long connection error message that must never push footer buttons off-screen".into());

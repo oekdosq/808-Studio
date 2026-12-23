@@ -1,5 +1,5 @@
 //! Offline: the property values the server's own records carried for every
-//! instance of some classes in a captured join stream (STUDIO 808_TC_STREAM_OUT
+//! instance of some classes in a captured join stream (RUSTUDIO_TC_STREAM_OUT
 //! format), and the schema properties those records left out (sent at the
 //! class's default). Reads a file; sends nothing.
 //!

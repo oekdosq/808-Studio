@@ -143,7 +143,7 @@ impl PluginManager {
 
     /// Plugins load in this process (the runtime's switch).
     pub fn loading_on(&self) -> bool {
-        // STUDIO 808_NO_INSTALLED_PLUGINS=1 (checks): the account's installed
+        // RUSTUDIO_NO_INSTALLED_PLUGINS=1 (checks): the account's installed
         // plugins and the Plugins folder stay out; --plugin / --plugins-dir
         // still load, the session still serves assets.
         self.runtime.enabled() && std::env::var_os("STUDIO 808_NO_INSTALLED_PLUGINS").is_none_or(|v| v.is_empty() || v == "0")
@@ -195,7 +195,7 @@ impl PluginManager {
         if user_id == self.store.user_id {
             return;
         }
-        // STUDIO 808_PLUGIN_USER names the account whose installed plugins
+        // RUSTUDIO_PLUGIN_USER names the account whose installed plugins
         // load: signing in doesn't swap them for the session's.
         if std::env::var("STUDIO 808_PLUGIN_USER").ok().and_then(|v| v.parse::<u64>().ok()).is_some() {
             return;

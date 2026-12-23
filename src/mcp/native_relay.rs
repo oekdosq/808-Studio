@@ -1,9 +1,9 @@
 //! Native Cloud MCP relay transport (`ios` / `android`, and testable on desktop):
-//! outbound TLS WebSocket (`tungstenite`) to the STUDIO 808 MCP relay
+//! outbound TLS WebSocket (`tungstenite`) to the Rustudio MCP relay
 //! (`wss://web.rustudio.org/__mcp_ws`), exposing a public HTTPS endpoint
 //! (`https://web.rustudio.org/__mcp/<session_id>`) with OAuth 2.1 approval so
 //! mobile AI apps and remote MCP clients can connect to native mobile
-//! builds the same way they connect to STUDIO 808 Web.
+//! builds the same way they connect to Rustudio Web.
 
 #![cfg(not(target_arch = "wasm32"))]
 
@@ -81,7 +81,7 @@ impl SharedState {
     }
 }
 
-/// Computes the relay WebSocket URL, honoring `STUDIO 808_MCP_RELAY_URL`.
+/// Computes the relay WebSocket URL, honoring `RUSTUDIO_MCP_RELAY_URL`.
 pub fn relay_ws_url() -> String {
     std::env::var("STUDIO 808_MCP_RELAY_URL")
         .ok()
@@ -91,7 +91,7 @@ pub fn relay_ws_url() -> String {
 }
 
 /// Computes the expected HTTPS MCP endpoint URL for `session_id` before the
-/// WebSocket finishes registering, honoring `STUDIO 808_MCP_PUBLIC_ORIGIN`.
+/// WebSocket finishes registering, honoring `RUSTUDIO_MCP_PUBLIC_ORIGIN`.
 pub fn fallback_mcp_url(session_id: &str) -> String {
     let origin = std::env::var("STUDIO 808_MCP_PUBLIC_ORIGIN")
         .ok()

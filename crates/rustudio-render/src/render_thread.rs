@@ -14,7 +14,7 @@
 //! first). Between the hand-over and the join the main thread records the
 //! rest of the frame and builds egui's.
 //!
-//! STUDIO 808_RENDER_THREAD=0 performs on the calling thread.
+//! RUSTUDIO_RENDER_THREAD=0 performs on the calling thread.
 
 use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::{Condvar, LazyLock, Mutex};

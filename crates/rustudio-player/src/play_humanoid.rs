@@ -697,7 +697,7 @@ impl Game {
     /// frame, every drawn frame showed the root one frame of camera turn behind,
     /// plus whatever the world steps turned it by, e.g. Freefall's air yaw toward
     /// a strafe: 0.13 rad a 60 Hz frame, probe T24_shiftlock_strafe_*).
-    /// STUDIO 808_SOLVER=studio: called right after the client's RenderStepped /
+    /// RUSTUDIO_SOLVER=studio: called right after the client's RenderStepped /
     /// PreRender (play.rs), with the Focus heading; the rapier path keeps the old
     /// call at the start of the next frame with the view camera's look.
     pub(super) fn hum_face_camera(&mut self) {

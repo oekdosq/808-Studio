@@ -32,7 +32,7 @@ fn first_play_hydrates_persisted_saved_quality_level() {
     .unwrap();
     let _guard = Guard(path.clone());
     services::set_test_ugs_settings_file(Some(path.clone()));
-    // Simulate a fresh STUDIO 808 launch where KEEP_UGS_PERSIST starts false.
+    // Simulate a fresh Rustudio launch where KEEP_UGS_PERSIST starts false.
     services::set_keep_game_settings(false);
 
     let mut game = Game::new(None);

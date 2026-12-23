@@ -395,7 +395,7 @@ fn per_frame_stats_gpu_passes_and_categories() {
     assert_eq!(lane_info("main").2, 0);
 }
 
-/// Analysis speed on a real capture: STUDIO 808_PROFILE_FILE=X.rsprof
+/// Analysis speed on a real capture: RUSTUDIO_PROFILE_FILE=X.rsprof
 /// `cargo test --profile agent -p rustudio-core --lib profiler::tests::analysis_speed -- --ignored --nocapture`
 #[test]
 #[ignore]

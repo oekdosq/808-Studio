@@ -597,7 +597,7 @@ mod tests {
         })
     }
 
-    /// STUDIO 808_PROJECTS=dir1:dir2…: each opened, re-read from disk and
+    /// RUSTUDIO_PROJECTS=dir1:dir2…: each opened, re-read from disk and
     /// written back without edits — every file must stay byte-identical
     /// (run on /tmp copies of real projects).
     #[test]

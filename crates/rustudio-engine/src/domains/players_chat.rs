@@ -1847,7 +1847,7 @@ pub fn install(lua: &Lua) -> mlua::Result<()> {
         })?,
     )?;
     r.set("side", lua.create_function(|lua, ()| side_name(lua))?)?;
-    // The web unreachable (STUDIO 808_OFFLINE=1): how long a web read takes to
+    // The web unreachable (RUSTUDIO_OFFLINE=1): how long a web read takes to
     // fail and how many frames a LoadCharacter waits for the appearance (mech.rs).
     r.set(
         "no_web",

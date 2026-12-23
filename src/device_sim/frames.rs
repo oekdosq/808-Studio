@@ -1,4 +1,4 @@
-//! The device frame round the simulated screen, drawn by STUDIO 808 from the
+//! The device frame round the simulated screen, drawn by Rustudio from the
 //! measurements in `devices::frame_art` (Studio's own frame images are
 //! Roblox's art and aren't ), and the letterbox round it.
 

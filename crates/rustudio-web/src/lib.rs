@@ -1,4 +1,4 @@
-//! STUDIO 808 Web (`eframe` + `egui-wgpu` + `rustudio-core` + `rustudio-render`).
+//! Rustudio Web (`eframe` + `egui-wgpu` + `rustudio-core` + `rustudio-render`).
 //!
 //! Milestone 1: Live 3D Roblox place/model viewer in the browser over WebGPU
 //! (with automatic WebGL2 fallback), Explorer/Inspector panel, fly/orbit

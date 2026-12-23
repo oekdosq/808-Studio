@@ -68,7 +68,7 @@ mod rollback_tests;
 mod multi_client_tests;
 
 /// Resolves simulated `(s2c_lag_s, c2s_lag_s)` one-way latency in seconds.
-/// `--rtt MS` / `STUDIO 808_RTT_MS` takes precedence (symmetric `RTT / 2`);
+/// `--rtt MS` / `RUSTUDIO_RTT_MS` takes precedence (symmetric `RTT / 2`);
 /// otherwise Studio's `NetworkSettings` (`IncomingReplicationLag` plus
 /// `InboundNetworkMinDelayMs` / `OutboundNetworkMinDelayMs`) apply.
 fn configured_network_lag() -> (f64, f64) {
@@ -1094,7 +1094,7 @@ pub struct PlaySession {
     pub fixed: Option<rustudio_core::fixed_sim::FixedSim>,
     /// Server Authority simulated network latency in 60 Hz simulation frames
     /// (default 0 in Play Solo; configurable via `Game::set_sa_latency_frames`
-    /// or `STUDIO 808_SA_LATENCY_FRAMES` env var).
+    /// or `RUSTUDIO_SA_LATENCY_FRAMES` env var).
     pub sa_latency_frames: u32,
     /// Delayed client-to-server input frames when `sa_latency_frames > 0`:
     /// `(deliver_at_frame, InputFrame)`.
@@ -1203,7 +1203,7 @@ pub struct PlaySession {
     /// The last pass stopped at mech::GC_PASS_MS with candidates left.
     gc_more: bool,
     engine_orphans: Vec<Ref>,
-    /// STUDIO 808_MEMSTATS: when the last line was printed, and frames since.
+    /// RUSTUDIO_MEMSTATS: when the last line was printed, and frames since.
     memstats_at: f64,
     memstats_frames: u32,
     memstats_worst: f32,
@@ -2396,7 +2396,7 @@ impl Game {
         host.document_changed(&self.doc);
     }
 
-    /// In non-threaded Play (`STUDIO 808_PLAY_WORKER=0` / `--fixed-dt`), the
+    /// In non-threaded Play (`RUSTUDIO_PLAY_WORKER=0` / `--fixed-dt`), the
     /// editor mutates `self.doc` directly between frames. Forward those marks
     /// into replication and Luau `.Changed` signals so Server/Client edits
     /// behave identically to threaded Play.
@@ -2699,7 +2699,7 @@ impl Game {
             }
         };
         // rustudio's per-session physics options (solver, spin guard, client
-        // link): STUDIO 808_* env, else the saved option, read once per Play.
+        // link): RUSTUDIO_* env, else the saved option, read once per Play.
         let solver = rustudio_core::rustudio_settings::latch_for_play();
         // Studio Settings > Output > Clear Output On Start, for runs a person
         // drives (harness logs and --log keep everything).
@@ -5687,7 +5687,7 @@ impl Game {
                 None => to_server,
             };
             rustudio_engine::runtime::domains::services::perf::remotes(false, &to_server);
-            if std::env::var_os("STUDIO 808_GUI_DEBUG").is_some() {
+            if std::env::var_os("RUSTUDIO_GUI_DEBUG").is_some() {
                 for m in &to_server {
                     let name = self
                         .play_other_doc()
@@ -8865,7 +8865,7 @@ impl Game {
         ready_to_publish
     }
 
-    /// STUDIO 808_MOTION_TRACE: the world steps a published batch ran and
+    /// RUSTUDIO_MOTION_TRACE: the world steps a published batch ran and
     /// where the player's character root ended up (motion_trace.rs `S`).
     fn trace_step_motion(&self) {
         if !rustudio_core::motion_trace::on() {
@@ -10130,7 +10130,7 @@ impl Game {
             self.cam.stretch = 1.0;
             self.cam.fov_mode = 0;
         }
-        // STUDIO 808_FEEL_TRACE: what this frame draws (the view's camera and
+        // RUSTUDIO_FEEL_TRACE: what this frame draws (the view's camera and
         // the character's root as they are when the tick ends), for
         //
         if feel_trace() {
@@ -11487,7 +11487,7 @@ impl Game {
     }
 }
 
-/// `STUDIO 808_FEEL_TRACE` is set (the per-frame FEELR lines, with STUDIO 808_LOG_TEE).
+/// `RUSTUDIO_FEEL_TRACE` is set (the per-frame FEELR lines, with RUSTUDIO_LOG_TEE).
 fn feel_trace() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *ON.get_or_init(|| std::env::var_os("STUDIO 808_FEEL_TRACE").is_some())
@@ -11774,7 +11774,7 @@ fn hum_shape(doc: &Document, model: Ref, root_lift: f32) -> rustudio_physics::ph
     rustudio_physics::physics::HumShape { hip, root_size: size, box_lo: lo, box_hi: hi, root_lift, mass, parts, r6 }
 }
 
-/// STUDIO 808_SOLVER=studio (or studio-nextgen): the Play-side changes that came with the
+/// RUSTUDIO_SOLVER=studio (or studio-nextgen): the Play-side changes that came with the
 /// Studio solver port (client-owned assemblies' script velocities, shift lock's turn
 /// before the frame is drawn) apply; the default rapier path keeps its old behaviour.
 fn studio_path() -> bool {
@@ -17099,7 +17099,7 @@ mod autoplay_sound_tests {
         game.stop_play(&mut ());
     }
 
-    /// Direct realtime Play (`fixed_dt = None`, as on iOS or `STUDIO 808_PLAY_WORKER=0`)
+    /// Direct realtime Play (`fixed_dt = None`, as on iOS or `RUSTUDIO_PLAY_WORKER=0`)
     /// must keep `server_front()` / `shown_front()` balanced around
     /// `before_async_physics`; otherwise `self.doc` and `other_doc` swap
     /// backwards on frame 1 and panic in `Physics::set_client_movers`.

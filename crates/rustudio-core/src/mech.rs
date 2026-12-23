@@ -419,7 +419,7 @@ pub const PLAYER_NAME: &str = "Player"; // offline Studio names the Play player 
 pub const NO_SPAWN_BASE_Y: f32 = 100.0; // with no SpawnLocation a character's spawn point is (0, 100, 0) (REE server.luau Place, measured 0.747: loopback/character_r15 "root at 0.000 103.010")
 pub const SPAWN_LIFT: f32 = 0.01; // a spawned character's lowest point is this far above its spawn point (REE server.luau Place, measured 0.747: character_spawn, character_placement)
 pub const R15_SPAWN_HEIGHT: f32 = 3.0000112056732178; // the default R15 body's root above its lowest point as a server places it (measured 0.747 at spawns of 0, 10, 50, 100, 500 and none: REE server.luau R15_HEIGHT); another model's from its parts' boxes
-// With the web unreachable (STUDIO 808_OFFLINE=1), as a Roblox 0.747 server and
+// With the web unreachable (RUSTUDIO_OFFLINE=1), as a Roblox 0.747 server and
 // client measured with every web request sent to a closed port (REE
 // loopback/character_appearance_offline, character_join; server.luau
 // R.AppearanceWait): a load that takes the avatar's appearance waits for the

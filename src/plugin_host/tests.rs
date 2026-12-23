@@ -9,7 +9,7 @@ use rbx_dom_weak::{ustr, InstanceBuilder, WeakDom};
 use super::*;
 
 /// Settings go to a per-process temp folder (one for every test module:
-/// STUDIO 808_PLUGIN_DATA is process-wide, so a second folder set by another
+/// RUSTUDIO_PLUGIN_DATA is process-wide, so a second folder set by another
 /// module's tests would move the files under a running test).
 pub(crate) fn temp_data() {
     // (the engine's `__rs_…` internals are hidden in the shipped binary and

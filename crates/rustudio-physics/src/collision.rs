@@ -480,7 +480,7 @@ pub fn wait_ready(id: &str, fidelity: u32, timeout: std::time::Duration) -> Look
             }
             // The mesh's bytes are not here yet (still downloading): fetch them now rather
             // than taking the box and asking again 500 ms of wall clock later — that made a
-            // part change shape on a load-dependent tick (STUDIO 808_DETERMINISTIC runs,
+            // part change shape on a load-dependent tick (RUSTUDIO_DETERMINISTIC runs,
             // CHAR-NOTES round CHAR-5 §4).
             Lookup::Unavailable if !fetched && rustudio_core::assets::mesh_triangles(id).is_none() => {
                 fetched = true;

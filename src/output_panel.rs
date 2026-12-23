@@ -1507,11 +1507,11 @@ pub fn log_view(ui: &mut egui::Ui, st: &mut OutputState, log: &[LogLine]) -> usi
         // mapped back through the previous frame's visible line map.
         if ui.memory(|m| m.has_focus(id)) {
             let my_raw_id = id.value();
-            let cmds: Vec<egui::widgets::text_edit::STUDIO 808NativeTextCommand> =
+            let cmds: Vec<egui::widgets::text_edit::RustudioNativeTextCommand> =
                 ui.ctx().data_mut(|d| {
-                    let key = egui::Id::new(egui::widgets::text_edit::STUDIO 808_NATIVE_TEXT_CMDS_KEY);
+                    let key = egui::Id::new(egui::widgets::text_edit::RUSTUDIO_NATIVE_TEXT_CMDS_KEY);
                     let Some(mut all) = d
-                        .get_temp::<Vec<egui::widgets::text_edit::STUDIO 808NativeTextCommand>>(key)
+                        .get_temp::<Vec<egui::widgets::text_edit::RustudioNativeTextCommand>>(key)
                     else {
                         return Vec::new();
                     };
@@ -1519,11 +1519,11 @@ pub fn log_view(ui: &mut egui::Ui, st: &mut OutputState, log: &[LogLine]) -> usi
                     let mut rest = Vec::new();
                     for cmd in all.drain(..) {
                         let target = match &cmd {
-                            egui::widgets::text_edit::STUDIO 808NativeTextCommand::SetSelection {
+                            egui::widgets::text_edit::RustudioNativeTextCommand::SetSelection {
                                 widget_id_raw,
                                 ..
                             }
-                            | egui::widgets::text_edit::STUDIO 808NativeTextCommand::ReplaceRange {
+                            | egui::widgets::text_edit::RustudioNativeTextCommand::ReplaceRange {
                                 widget_id_raw,
                                 ..
                             } => *widget_id_raw,
@@ -1535,7 +1535,7 @@ pub fn log_view(ui: &mut egui::Ui, st: &mut OutputState, log: &[LogLine]) -> usi
                         }
                     }
                     if rest.is_empty() {
-                        d.remove_temp::<Vec<egui::widgets::text_edit::STUDIO 808NativeTextCommand>>(
+                        d.remove_temp::<Vec<egui::widgets::text_edit::RustudioNativeTextCommand>>(
                             key,
                         );
                     } else {
@@ -1548,7 +1548,7 @@ pub fn log_view(ui: &mut egui::Ui, st: &mut OutputState, log: &[LogLine]) -> usi
                     d.get_temp::<Vec<(usize, usize, usize)>>(id.with("rustudio_output_line_map"))
                 }) {
                     for cmd in cmds {
-                        if let egui::widgets::text_edit::STUDIO 808NativeTextCommand::SetSelection {
+                        if let egui::widgets::text_edit::RustudioNativeTextCommand::SetSelection {
                             start_char,
                             end_char,
                             ..
@@ -1660,7 +1660,7 @@ pub fn log_view(ui: &mut egui::Ui, st: &mut OutputState, log: &[LogLine]) -> usi
                 };
                 if !line_map.is_empty() {
                     if let Some(prev) = snap_rows.last_mut() {
-                        let prev: &mut egui::widgets::text_edit::STUDIO 808FocusedTextRow = prev;
+                        let prev: &mut egui::widgets::text_edit::RustudioFocusedTextRow = prev;
                         prev.ends_with_newline = true;
                     }
                     text.push('\n');
@@ -1715,7 +1715,7 @@ pub fn log_view(ui: &mut egui::Ui, st: &mut OutputState, log: &[LogLine]) -> usi
                         sel_end_char = Some(cur_char);
                     }
                     x_offsets.push(row_origin.x + row_w);
-                    snap_rows.push(egui::widgets::text_edit::STUDIO 808FocusedTextRow {
+                    snap_rows.push(egui::widgets::text_edit::RustudioFocusedTextRow {
                         rect: egui::Rect::from_min_size(row_origin, egui::vec2(row_w, row_h)),
                         start_utf16: row_start_utf16,
                         end_utf16: row_end_utf16,
@@ -1742,7 +1742,7 @@ pub fn log_view(ui: &mut egui::Ui, st: &mut OutputState, log: &[LogLine]) -> usi
                 (0, 0, 0, 0)
             };
 
-            let snap = egui::widgets::text_edit::STUDIO 808FocusedTextSnapshot {
+            let snap = egui::widgets::text_edit::RustudioFocusedTextSnapshot {
                 frame: ui.ctx().cumulative_frame_nr(),
                 widget_id: id,
                 layer_id: ui.layer_id(),
@@ -1764,7 +1764,7 @@ pub fn log_view(ui: &mut egui::Ui, st: &mut OutputState, log: &[LogLine]) -> usi
             ui.ctx().data_mut(|d| {
                 d.insert_temp(id.with("rustudio_output_line_map"), line_map);
                 d.insert_temp(
-                    egui::Id::new(egui::widgets::text_edit::STUDIO 808_FOCUSED_TEXT_SNAPSHOT_KEY),
+                    egui::Id::new(egui::widgets::text_edit::RUSTUDIO_FOCUSED_TEXT_SNAPSHOT_KEY),
                     snap,
                 );
             });
@@ -2519,8 +2519,8 @@ mod tests {
     #[test]
     fn output_panel_publishes_native_snapshot_and_applies_selection_command() {
         use egui::widgets::text_edit::{
-            STUDIO 808_FOCUSED_TEXT_SNAPSHOT_KEY, STUDIO 808_NATIVE_TEXT_CMDS_KEY,
-            STUDIO 808FocusedTextSnapshot, STUDIO 808NativeTextCommand,
+            RUSTUDIO_FOCUSED_TEXT_SNAPSHOT_KEY, RUSTUDIO_NATIVE_TEXT_CMDS_KEY,
+            RustudioFocusedTextSnapshot, RustudioNativeTextCommand,
         };
 
         let ctx = egui::Context::default();
@@ -2553,8 +2553,8 @@ mod tests {
 
         let snap = ctx
             .data(|d| {
-                d.get_temp::<STUDIO 808FocusedTextSnapshot>(egui::Id::new(
-                    STUDIO 808_FOCUSED_TEXT_SNAPSHOT_KEY,
+                d.get_temp::<RustudioFocusedTextSnapshot>(egui::Id::new(
+                    RUSTUDIO_FOCUSED_TEXT_SNAPSHOT_KEY,
                 ))
             })
             .expect("focused Output Panel must publish native text snapshot");
@@ -2567,8 +2567,8 @@ mod tests {
         // Select "world\nsec" (chars 6..15 in "hello world\nsecond line").
         ctx.data_mut(|d| {
             d.insert_temp(
-                egui::Id::new(STUDIO 808_NATIVE_TEXT_CMDS_KEY),
-                vec![STUDIO 808NativeTextCommand::SetSelection {
+                egui::Id::new(RUSTUDIO_NATIVE_TEXT_CMDS_KEY),
+                vec![RustudioNativeTextCommand::SetSelection {
                     widget_id_raw: out_id.value(),
                     start_char: 6,
                     end_char: 15,

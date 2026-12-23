@@ -685,7 +685,7 @@ fn sane_size(s: [f32; 2]) -> [f32; 2] {
 }
 
 /// A move between the main window and the panel windows (the tab
-/// buttons and menus ask; STUDIO 808App does it at the end of the frame).
+/// buttons and menus ask; RustudioApp does it at the end of the frame).
 #[derive(Debug, Clone, PartialEq)]
 pub enum DockMove {
     /// Into a new window of its own.
@@ -1231,7 +1231,7 @@ impl Panels {
                     }
                 }
             }
-            // (STUDIO 808App floats and unfloats with the tab's on-screen rect.)
+            // (RustudioApp floats and unfloats with the tab's on-screen rect.)
             DockMove::Float(_) | DockMove::Unfloat(_) => {}
             DockMove::MoveTo(tab, key) => {
                 let Some(dest) = self.popped.iter().position(|w| w.key == key) else { return };

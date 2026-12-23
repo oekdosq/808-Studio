@@ -980,7 +980,7 @@ fn open_session() -> Result<Session, String> {
     }
     #[cfg(not(target_arch = "wasm32"))]
     {
-        if std::env::var_os("STUDIO 808_NO_SESSION").is_some() {
+        if std::env::var_os("RUSTUDIO_NO_SESSION").is_some() {
             return Err("Sign in to your Roblox account to save assets to Roblox.".into());
         }
         let config = AccountConfig::load().map_err(|e| e.0)?;
@@ -1523,7 +1523,7 @@ mod tests {
             &api,
             &crate::anim_editor::publish::PublishRequest {
                 title: "rustudio_live_anim".into(),
-                description: "Live test animation from STUDIO 808".into(),
+                description: "Live test animation from Rustudio".into(),
                 group_id: None,
                 overwrite_asset_id: None,
                 rbxm_bytes: anim_bytes.clone(),
@@ -1535,7 +1535,7 @@ mod tests {
             &api,
             &crate::anim_editor::publish::PublishRequest {
                 title: "rustudio_live_anim".into(),
-                description: "Live test animation v2 from STUDIO 808".into(),
+                description: "Live test animation v2 from Rustudio".into(),
                 group_id: None,
                 overwrite_asset_id: Some(anim_created.asset_id),
                 rbxm_bytes: anim_bytes,
@@ -1555,7 +1555,7 @@ mod tests {
             &UploadJob {
                 kind: SaveAssetKind::Model,
                 title: "rustudio_live_model".into(),
-                description: "Live test model from STUDIO 808".into(),
+                description: "Live test model from Rustudio".into(),
                 group_id: None,
                 overwrite_asset_id: None,
                 rbxm_bytes: model_bytes.clone(),
@@ -1568,7 +1568,7 @@ mod tests {
             &UploadJob {
                 kind: SaveAssetKind::Model,
                 title: "rustudio_live_model".into(),
-                description: "Live test model v2 from STUDIO 808".into(),
+                description: "Live test model v2 from Rustudio".into(),
                 group_id: None,
                 overwrite_asset_id: Some(model_created.asset_id),
                 rbxm_bytes: model_bytes,

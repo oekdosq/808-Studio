@@ -27,7 +27,7 @@ use rustudio_engine::runtime;
 use rustudio_engine::theme;
 use vim_command::{Command as VimCommand, Prompt as VimPrompt};
 
-/// Frame-keyed temp flag in `egui::Context::data` set whenever STUDIO 808 renders
+/// Frame-keyed temp flag in `egui::Context::data` set whenever Rustudio renders
 /// its own script-editor bottom toolbar above the soft keyboard (so iOS/iPadOS
 /// hides its native `inputAccessoryView` / `inputAssistantItem`).
 pub(crate) const SCRIPT_CUSTOM_ACCESSORY_FRAME_KEY: &str = "script_custom_accessory_frame";
@@ -4033,9 +4033,9 @@ impl Editor {
                             d.insert_temp(egui::Id::new(SCRIPT_IME_SUPPRESSED_FRAME_KEY), frame_nr);
                             if touch_editor && self.mobile_ui.script_touch_select {
                                 let snap_key = egui::Id::new(
-                                    egui::widgets::text_edit::STUDIO 808_FOCUSED_TEXT_SNAPSHOT_KEY,
+                                    egui::widgets::text_edit::RUSTUDIO_FOCUSED_TEXT_SNAPSHOT_KEY,
                                 );
-                                if let Some(mut snap) = d.get_temp::<egui::widgets::text_edit::STUDIO 808FocusedTextSnapshot>(snap_key) {
+                                if let Some(mut snap) = d.get_temp::<egui::widgets::text_edit::RustudioFocusedTextSnapshot>(snap_key) {
                                     if snap.frame == frame_nr && snap.widget_id == editor_id {
                                         snap.keep_selection_responder = true;
                                         d.insert_temp(snap_key, snap);
@@ -6774,7 +6774,7 @@ mod tests {
     #[test]
     fn vim_mode_consumes_insert_command_before_text_edit() {
         let ctx = egui::Context::default();
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx, None, None, None, crate::app::Harness::test_empty(), false,
         );
         let registry = rustudio_addons::AddonRegistry::discover(
@@ -6789,7 +6789,7 @@ mod tests {
             ws,
             rbx_dom_weak::InstanceBuilder::new("Script").with_property("Source", ""),
         );
-        let frame = |app: &mut crate::app::STUDIO 808App, events| {
+        let frame = |app: &mut crate::app::RustudioApp, events| {
             let input = egui::RawInput {
                 time: Some(ctx.cumulative_frame_nr() as f64),
                 events,
@@ -6865,7 +6865,7 @@ mod tests {
         let shift = |key| egui::Event::Key {
             key, physical_key: Some(key), pressed: true, repeat: false, modifiers: egui::Modifiers::SHIFT,
         };
-        let selection = |app: &crate::app::STUDIO 808App| {
+        let selection = |app: &crate::app::RustudioApp| {
             load_cursor_bytes(&ctx, egui::Id::new(("script_text", script)), &app.ed.scripts.bufs[&script].text)
         };
         frame(&mut app, vec![text("0")]);
@@ -7005,7 +7005,7 @@ mod tests {
         assert_eq!(app.ed.scripts.bufs[&script].text, "fox fox longer lastpriname!z");
 
         // A command is a separate text field, even when all its keys land in one frame.
-        let command = |app: &mut crate::app::STUDIO 808App, cmd: &str| {
+        let command = |app: &mut crate::app::RustudioApp, cmd: &str| {
             frame(app, vec![text(":"), text(cmd), press(egui::Key::Enter)]);
         };
         let original = app.ed.scripts.bufs[&script].text.clone();
@@ -7077,7 +7077,7 @@ mod tests {
         let mut harness = crate::app::Harness::test_empty();
         harness.no_plugins = true;
         harness.no_addons = true;
-        let mut app = crate::app::STUDIO 808App::new_in(&ctx, None, None, None, harness, false);
+        let mut app = crate::app::RustudioApp::new_in(&ctx, None, None, None, harness, false);
         assert!(!app.ed.ui.addon_host.vim_active());
         let doc = &mut app.ed.game.doc;
         let ws = doc.find_child(doc.dom.root_ref(), "Workspace").unwrap();
@@ -7088,7 +7088,7 @@ mod tests {
         );
         let editor_id = egui::Id::new(("script_text", script));
         let mut time = 0.0;
-        let mut frame = |app: &mut crate::app::STUDIO 808App, events| {
+        let mut frame = |app: &mut crate::app::RustudioApp, events| {
             time += 0.1;
             let input = egui::RawInput {
                 time: Some(time),
@@ -7101,7 +7101,7 @@ mod tests {
             });
             output.textures_delta.clear();
         };
-        let selection = |app: &crate::app::STUDIO 808App| {
+        let selection = |app: &crate::app::RustudioApp| {
             load_cursor_bytes(&ctx, editor_id, &app.ed.scripts.bufs[&script].text)
         };
         let key_ev = |key, modifiers| egui::Event::Key {
@@ -7162,7 +7162,7 @@ mod tests {
         let mut harness = crate::app::Harness::test_empty();
         harness.no_plugins = true;
         harness.no_addons = true;
-        let mut app = crate::app::STUDIO 808App::new_in(&ctx, None, None, None, harness, false);
+        let mut app = crate::app::RustudioApp::new_in(&ctx, None, None, None, harness, false);
         let doc = &mut app.ed.game.doc;
         let script = doc.insert(doc.workspace().unwrap(),
             rbx_dom_weak::InstanceBuilder::new("Script").with_property("Source", ""));
@@ -7198,7 +7198,7 @@ mod tests {
     #[test]
     fn font_atlas_rebuild_invalidates_cached_script_galleys() {
         let ctx = egui::Context::default();
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx,
             None,
             None,
@@ -7219,7 +7219,7 @@ mod tests {
                 .with_property("Source", "local x = 1\nprint(x)\n"),
         );
 
-        let draw_frame = |app: &mut crate::app::STUDIO 808App| {
+        let draw_frame = |app: &mut crate::app::RustudioApp| {
             let mut full = ctx.run_ui(egui::RawInput::default(), |ui| {
                 egui::CentralPanel::default().show(ui, |ui| {
                     app.ed.script_tab_ui(ui, script);
@@ -7436,7 +7436,7 @@ mod tests {
     #[test]
     fn disabling_script_touch_select_preserves_selection_and_focus() {
         let ctx = egui::Context::default();
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx,
             None,
             None,
@@ -7525,7 +7525,7 @@ mod tests {
     #[test]
     fn apply_live_script_text_shifts_caret_without_scrambling_subsequent_typing() {
         let ctx = egui::Context::default();
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx,
             None,
             None,

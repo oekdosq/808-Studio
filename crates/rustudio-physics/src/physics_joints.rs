@@ -223,7 +223,7 @@ impl Physics {
                 self.joint_cons.remove(&r);
                 continue;
             };
-            // STUDIO 808_SOLVER=studio: only NoCollisionConstraints are read here; the other
+            // RUSTUDIO_SOLVER=studio: only NoCollisionConstraints are read here; the other
             // classes are the solver's connectors (studio_constraints, which checks them
             // itself), so they skip the ancestor walk every frame (CHAR-3, ph_joints).
             if self.studio.is_some() && class != "NoCollisionConstraint" && is_joint_constraint(&class) {
@@ -236,7 +236,7 @@ impl Physics {
             if matches!(class.as_str(), "SpringConstraint" | "TorsionSpringConstraint" | "LineForce") {
                 continue; // apply_springs
             }
-            // STUDIO 808_SOLVER=studio: the constraints are the solver's connectors
+            // RUSTUDIO_SOLVER=studio: the constraints are the solver's connectors
             // (studio_constraints); rapier keeps only NoCollisionConstraint's joint, as
             // the narrow phase's contact filter.
             if self.studio.is_some() && class != "NoCollisionConstraint" {
@@ -580,7 +580,7 @@ impl Physics {
     }
 }
 
-/// Studio solver path (STUDIO 808_SOLVER=studio): the constraint Instances as
+/// Studio solver path (RUSTUDIO_SOLVER=studio): the constraint Instances as
 /// Studio's connectors (crates/rustudio-physics/src/solver/joints, JOINT I). Every frame each tracked
 /// constraint's properties and attachments are read into a `Desc`; the solver keeps
 /// one connector set per Instance (kept impulses survive property changes).

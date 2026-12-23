@@ -1,4 +1,4 @@
-//! STUDIO 808_MOTION_TRACE=FILE: how the player's own character moves from
+//! RUSTUDIO_MOTION_TRACE=FILE: how the player's own character moves from
 //! one displayed frame to the next, for finding stutter. One line a record,
 //! space-separated, times in seconds since the trace opened:
 //!

@@ -49,7 +49,7 @@ mod viewer;
 pub use rbx_types as types;
 
 /// A ref's value as a number (0 for none), for ordering: under
-/// `STUDIO 808_DETERMINISTIC=1` ref order is creation order.
+/// `RUSTUDIO_DETERMINISTIC=1` ref order is creation order.
 pub fn ref_order(r: types::Ref) -> u128 {
     // (Ref is a one-field struct around Option<NonZeroU128>: 0 = none.)
     const _: () = assert!(std::mem::size_of::<types::Ref>() == 16);
@@ -57,7 +57,7 @@ pub fn ref_order(r: types::Ref) -> u128 {
 }
 
 /// A new referent for an instance. Random (`Ref::new`), except under
-/// `STUDIO 808_DETERMINISTIC=1` (test runs): then a process-wide counter, so
+/// `RUSTUDIO_DETERMINISTIC=1` (test runs): then a process-wide counter, so
 /// refs follow creation order and are the same on every run of the same place.
 pub fn deterministic() -> bool {
     use std::sync::OnceLock;
@@ -70,7 +70,7 @@ thread_local! {
 }
 
 /// Runs `f` with refs that do not come from the counter (random, as without
-/// `STUDIO 808_DETERMINISTIC`): for throwaway documents, so how many of them a
+/// `RUSTUDIO_DETERMINISTIC`): for throwaway documents, so how many of them a
 /// frame makes does not shift the refs of the instances that follow.
 pub fn with_scratch_refs<T>(f: impl FnOnce() -> T) -> T {
     SCRATCH.with(|c| c.set(c.get() + 1));

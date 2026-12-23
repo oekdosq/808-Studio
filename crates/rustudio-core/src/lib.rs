@@ -22,7 +22,7 @@ macro_rules! ukey {
 #[doc(hidden)]
 pub use rbx_dom_weak as __rbx;
 
-/// Whether `STUDIO 808_DETERMINISTIC=1` is set: fixed Play seeds, creation-order
+/// Whether `RUSTUDIO_DETERMINISTIC=1` is set: fixed Play seeds, creation-order
 /// ids and no settings files (docs/DEVELOPING.md). Read once.
 pub fn deterministic() -> bool {
     rbx_dom_weak::deterministic()

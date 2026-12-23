@@ -12,8 +12,8 @@
 //! - `--show A-B`: prints messages A..=B (index in each stream): packet,
 //!   length, decoded ops, the item kinds inside, the first bytes.
 //!
-//! - STREAM: a primary-lane capture (`STUDIO 808_TC_STREAM_OUT`), a
-//!   `STUDIO 808_TC_BAD_FRAME` file or a saved `tc-unknown/*.stream` (schema
+//! - STREAM: a primary-lane capture (`RUSTUDIO_TC_STREAM_OUT`), a
+//!   `RUSTUDIO_TC_BAD_FRAME` file or a saved `tc-unknown/*.stream` (schema
 //!   message + the message). Each file is its own session (own decoder).
 //! - Battery steps: the harness sets the attribute `tcmass_step` (a string)
 //!   before each step, so every message after it belongs to that step.
@@ -22,10 +22,10 @@
 //!   the message (byte 0 = the packet id). The item boundary is found by
 //!   decoding one item at a time (the shortest prefix that decodes cleanly is
 //!   one item), so it is exact for well-formed items before it.
-//! - `--lanes DIR` (a `STUDIO 808_TC_LANES_OUT` folder): its other channel-4
+//! - `--lanes DIR` (a `RUSTUDIO_TC_LANES_OUT` folder): its other channel-4
 //!   lanes and `datagrams.bin` are decoded too, with the first STREAM's schema.
 //! - `--corpus DIR`: writes each problem message as a fixture in the
-//!   `STUDIO 808_TC_BAD_FRAME` format (header, schema message, the message).
+//!   `RUSTUDIO_TC_BAD_FRAME` format (header, schema message, the message).
 use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 

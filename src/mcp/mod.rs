@@ -1,4 +1,4 @@
-//! STUDIO 808's built-in MCP server (round 19): an AI agent drives a window
+//! Rustudio's built-in MCP server (round 19): an AI agent drives a window
 //! that is already open — edit mode, Play, a live Team Create session —
 //! without restarting it.
 //!
@@ -341,7 +341,7 @@ pub struct Mcp {
     /// The person allowed every call until the window closes.
     pub allow_all: bool,
     started: bool,
-    /// `STUDIO 808_MCP=<port>`: on for this run whatever the settings say.
+    /// `RUSTUDIO_MCP=<port>`: on for this run whatever the settings say.
     pub(crate) env_port: Option<u16>,
     #[cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "android")))]
     session_file: Option<PathBuf>,
@@ -424,7 +424,7 @@ impl Mcp {
                 "1" => Some(self.settings.port),
                 p => p.parse().ok(),
             });
-            // STUDIO 808_MCP_PANEL=1 | settings | connect | activity: the panel
+            // RUSTUDIO_MCP_PANEL=1 | settings | connect | activity: the panel
             // open from the start, on that page (screenshots).
             if let Ok(v) = std::env::var("STUDIO 808_MCP_PANEL") {
                 self.panel_open = !v.is_empty() && v != "0";
@@ -1039,7 +1039,7 @@ mod tests {
     #[test]
     fn ui_action_dispatches_menu_and_publish_actions() {
         let ctx = egui::Context::default();
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx, None, None, None, crate::app::Harness::test_empty(), false,
         );
         let ed = &mut app.ed;

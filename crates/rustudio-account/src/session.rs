@@ -450,7 +450,7 @@ fn read_cookie_file(path: &Path) -> Result<Option<Cookie>> {
 /// A cookie file that differs from the keyring copy wins once: it is the
 /// person pasting a fresh session after the old one expired.
 ///
-/// A file named by `STUDIO 808_COOKIE_FILE` is a choice for this one run: it
+/// A file named by `RUSTUDIO_COOKIE_FILE` is a choice for this one run: it
 /// is used as-is and never imported or marked seen. Imported, a second run
 /// with the same file lost to whatever the keyring held (the file was seen),
 /// and silently signed in as the keyring's account instead.
@@ -1754,7 +1754,7 @@ mod tests {
         assert!(Cookie::new(".ROBLOSECURITY=").is_none());
     }
 
-    /// A run that names its cookie file (STUDIO 808_COOKIE_FILE) signs in as
+    /// A run that names its cookie file (RUSTUDIO_COOKIE_FILE) signs in as
     /// that file's account, every time, and leaves the keyring's session
     /// alone. Imported, the file took over the keyring on its first run,
     /// and once seen it lost to whatever the keyring held: a later run with
@@ -1913,7 +1913,7 @@ mod live {
 mod live_assets {
     use super::*;
 
-    /// Saves login-only assets to /tmp/rs-auth (STUDIO 808_FETCH=id,id,…) and
+    /// Saves login-only assets to /tmp/rs-auth (RUSTUDIO_FETCH=id,id,…) and
     /// prints the avatar JSON's top-level keys.
     #[test]
     #[ignore]

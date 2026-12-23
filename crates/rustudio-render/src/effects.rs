@@ -9,7 +9,7 @@
 //! for beams and trails (TrailVSLightUnified); the GPU projects and lights
 //! them (world_gui.rs `fx_scene`: the light grid, the local lights and the
 //! sun, the terms of `SceneLight::at`, which stays as the reference and for
-//! STUDIO 808_FX_LIGHT_CHECK). Colours are premultiplied and gamma-space like
+//! RUSTUDIO_FX_LIGHT_CHECK). Colours are premultiplied and gamma-space like
 //! egui's; LightEmission keeps the colour and scales the alpha by
 //! (1 − LightEmission), which under premultiplied blending is Studio's
 //! "additive" blend.
@@ -153,7 +153,7 @@ pub fn set_texture_offset(doc_id: u64, beam: Ref, offset: f32) {
 /// pixel at the point (trail lighting: the same, the sun also × the shadow
 /// map). rustudio reads the same terms on the GPU (world_gui.rs fx_scene,
 /// from these values, the light-grid texture and the lights buffer; this
-/// CPU copy is the reference for tests and STUDIO 808_FX_LIGHT_CHECK), per
+/// CPU copy is the reference for tests and RUSTUDIO_FX_LIGHT_CHECK), per
 /// particle and per strip row: Ambient, OutdoorAmbient × the roof map × the terrain's
 /// light grid, the sun × the roof map × the light grid (the voxel sun
 /// visibility Studio keeps in LightGridSkylight.y, estimated by the roof
@@ -679,7 +679,7 @@ impl Pose {
     }
 }
 
-/// STUDIO 808_FX_POSE_CHECK: every kept pose is read again and compared.
+/// RUSTUDIO_FX_POSE_CHECK: every kept pose is read again and compared.
 fn pose_check() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *ON.get_or_init(|| std::env::var_os("STUDIO 808_FX_POSE_CHECK").is_some())
@@ -2012,7 +2012,7 @@ struct View<'a> {
     light: &'a SceneLight,
     /// See-through parts this frame (dimming what's behind them).
     glass: &'a [Glass],
-    /// STUDIO 808_FX_LIGHT_CHECK: the CPU's light goes along for comparison.
+    /// RUSTUDIO_FX_LIGHT_CHECK: the CPU's light goes along for comparison.
     check: bool,
     /// The frame's lists of glass in front of each effect (indices into
     /// `glass`), for the GPU (FxFrame::glass_idx).
@@ -2077,7 +2077,7 @@ impl<'a> View<'a> {
         [first as u32, n as u32]
     }
 
-    /// STUDIO 808_FX_LIGHT_CHECK: the CPU's light × what shows through the
+    /// RUSTUDIO_FX_LIGHT_CHECK: the CPU's light × what shows through the
     /// glass in `list` (`glass_ids`), as the GPU should have it.
     fn check(&self, light: [f32; 3], list: [u32; 2], p: Vec3) -> [f32; 3] {
         let idx = self.glass_idx.borrow();
@@ -2472,7 +2472,7 @@ fn particles_build(
     let max_size = max_size_x.max(max_size_y);
     let centre = (lo + hi) * 0.5;
     let radius = (hi - lo).length() * 0.5 + max_size;
-    // (STUDIO 808_FX_LIGHT_CHECK: the lights the CPU reference reads)
+    // (RUSTUDIO_FX_LIGHT_CHECK: the lights the CPU reference reads)
     let lights = if view.check && c.look.lit() {
         view.light.near(centre, radius + mech::FX_LIGHT_TOWARD_CAMERA)
     } else {
@@ -3029,14 +3029,14 @@ fn is_effect(d: &Document, r: Ref) -> bool {
     d.dom.get_by_ref(r).is_some_and(|i| CLASSES.contains(&i.class.as_str()))
 }
 
-/// STUDIO 808_FX_LIGHT_CHECK: the CPU lights the effects too and the GPU
+/// RUSTUDIO_FX_LIGHT_CHECK: the CPU lights the effects too and the GPU
 /// paints magenta where its light differs (world_gui.rs fx_checked).
 fn light_check() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     *ON.get_or_init(|| std::env::var_os("STUDIO 808_FX_LIGHT_CHECK").is_some())
 }
 
-/// Optional env override (`STUDIO 808_FX_OVERDRAW_BUDGET`) for testing or tuning
+/// Optional env override (`RUSTUDIO_FX_OVERDRAW_BUDGET`) for testing or tuning
 /// the per-frame particle screen-area overdraw cap (in viewport areas).
 fn overdraw_budget_override() -> Option<f32> {
     static VAL: std::sync::OnceLock<Option<f32>> = std::sync::OnceLock::new();
@@ -3156,7 +3156,7 @@ impl Effects {
     fn pose(poses: &mut FxHashMap<Ref, Pose>, pose_deps: &mut FxHashMap<Ref, FxHashSet<Ref>>, d: &Document, r: Ref, cfg: &Cfg) -> Pose {
         if let Some(p) = poses.get(&r) {
             if pose_check() {
-                // (STUDIO 808_FX_POSE_CHECK: the kept pose against a fresh read)
+                // (RUSTUDIO_FX_POSE_CHECK: the kept pose against a fresh read)
                 let kept = *p;
                 poses.remove(&r);
                 let fresh = Self::pose(poses, pose_deps, d, r, cfg);

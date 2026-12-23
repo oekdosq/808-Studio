@@ -1327,7 +1327,7 @@ pub fn open_addons_folder() -> Result<PathBuf, String> {
     let dir = state().read().unwrap().registry.addons_dir().to_path_buf();
     std::fs::create_dir_all(&dir)
         .map_err(|e| format!("could not create {}: {e}", dir.display()))?;
-    if std::env::var_os("STUDIO 808_NO_OPEN").is_none() {
+    if std::env::var_os("RUSTUDIO_NO_OPEN").is_none() {
         rustudio_core::platform::open_path(&dir)
             .map_err(|e| format!("could not open {}: {e}", dir.display()))?;
     }

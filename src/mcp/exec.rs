@@ -2739,7 +2739,7 @@ mod tests {
     #[test]
     fn mcp_get_bytecode_inline_filter_and_error() {
         let ctx = egui::Context::default();
-        let app = crate::app::STUDIO 808App::new_in(
+        let app = crate::app::RustudioApp::new_in(
             &ctx,
             None,
             None,
@@ -2804,7 +2804,7 @@ mod tests {
     fn frame_shot_rejects_relative_path_and_frames_point() {
         use crate::mcp::{Op, Step};
         let ctx = egui::Context::default();
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx,
             None,
             None,
@@ -2835,7 +2835,7 @@ mod tests {
     fn shot_path_refuses_overwrite_by_default() {
         use crate::mcp::{Op, Step};
         let ctx = egui::Context::default();
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx,
             None,
             None,

@@ -170,7 +170,7 @@ impl TextEditState {
         ctx.data_mut(|d| d.insert_persisted(id, self));
     }
 
-    /// STUDIO 808: keep the last checkpoint through a compound edit, even across typing pauses.
+    /// Rustudio: keep the last checkpoint through a compound edit, even across typing pauses.
     pub fn set_undo_grouped(&self, grouped: bool) {
         self.undoer.lock().grouped = grouped;
     }

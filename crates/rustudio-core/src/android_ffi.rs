@@ -1,4 +1,4 @@
-//! JNI bridge to the Android host activity (`io.github.oekdosq.studio808.STUDIO 808Activity`).
+//! JNI bridge to the Android host activity (`io.github.rippelz.rustudio.RustudioActivity`).
 //!
 //! Only compiled for `target_os = "android"`. Initialized once in
 //! `crates/rustudio-android/src/lib.rs` (`android_main`) with the JVM and
@@ -14,7 +14,7 @@ use jni_sys::{jclass, jfloatArray, jint, jobject, jstring, JNIEnv, JavaVM, JNI_E
 struct AndroidRuntime {
     vm: *mut JavaVM,
     activity: jobject,
-    /// Cached global reference to `STUDIO 808Activity`'s `jclass` so JNI calls
+    /// Cached global reference to `RustudioActivity`'s `jclass` so JNI calls
     /// never repeat `GetObjectClass` + `DeleteLocalRef`.
     class: jclass,
     files_dir: PathBuf,
@@ -50,7 +50,7 @@ unsafe impl Sync for AndroidRuntime {}
 static RUNTIME: RwLock<Option<Arc<AndroidRuntime>>> = RwLock::new(None);
 static SMALLEST_WIDTH_DP_BITS: AtomicU32 = AtomicU32::new(0);
 static LOW_MEMORY: AtomicBool = AtomicBool::new(false);
-/// Push-updated from `STUDIO 808Activity`'s `OnApplyWindowInsetsListener` /
+/// Push-updated from `RustudioActivity`'s `OnApplyWindowInsetsListener` /
 /// `OnGlobalLayoutListener` (and seeded on `init`/`resumed`) so per-frame
 /// inset/IME queries are pure atomic loads with zero JNI overhead.
 static SAFE_INSETS_DP_BITS: [AtomicU32; 4] = [
@@ -73,7 +73,7 @@ static DISPLAY_REFRESH_HZ_BITS: AtomicU32 = AtomicU32::new(60.0_f32.to_bits());
 ///
 /// # Safety
 /// `vm` must be a valid `*mut JavaVM` and `activity` must be a valid JNI object
-/// reference (local or global) to `STUDIO 808Activity`.
+/// reference (local or global) to `RustudioActivity`.
 pub unsafe fn init(
     vm: *mut c_void,
     activity: *mut c_void,
@@ -148,7 +148,7 @@ pub fn set_low_memory(low: bool) {
     LOW_MEMORY.store(low, Ordering::Relaxed);
 }
 
-/// Push-updated by `STUDIO 808Activity.applyPreferredRefreshRate` whenever the
+/// Push-updated by `RustudioActivity.applyPreferredRefreshRate` whenever the
 /// active display mode changes.
 pub fn on_display_refresh_hz(hz: f32) {
     if hz.is_finite() && (24.0..=240.0).contains(&hz) {
@@ -403,7 +403,7 @@ fn call_string(method: &str) -> Option<String> {
     .flatten()
 }
 
-/// Called from `STUDIO 808Activity` via JNI whenever safe cutouts or IME height change.
+/// Called from `RustudioActivity` via JNI whenever safe cutouts or IME height change.
 pub fn on_window_metrics(l: f32, t: f32, r: f32, b: f32, ime_h: f32) {
     SAFE_INSETS_DP_BITS[0].store(l.max(0.0).to_bits(), Ordering::Relaxed);
     SAFE_INSETS_DP_BITS[1].store(t.max(0.0).to_bits(), Ordering::Relaxed);
@@ -412,28 +412,28 @@ pub fn on_window_metrics(l: f32, t: f32, r: f32, b: f32, ime_h: f32) {
     IME_HEIGHT_DP_BITS.store(ime_h.max(0.0).to_bits(), Ordering::Relaxed);
 }
 
-/// Called from `STUDIO 808Activity` via JNI when the OS soft keyboard closes externally.
+/// Called from `RustudioActivity` via JNI when the OS soft keyboard closes externally.
 pub fn on_input_blurred() {
     INPUT_BLURRED.store(true, Ordering::Release);
 }
 
-/// Called from `STUDIO 808Activity` via JNI when an IME event is enqueued.
+/// Called from `RustudioActivity` via JNI when an IME event is enqueued.
 pub fn on_ime_events_dirty() {
     HAS_IME_EVENTS.store(true, Ordering::Release);
 }
 
-/// Called from `STUDIO 808Activity` via JNI when an incoming `ACTION_VIEW` file arrives.
+/// Called from `RustudioActivity` via JNI when an incoming `ACTION_VIEW` file arrives.
 pub fn on_pending_open_dirty() {
     HAS_PENDING_OPEN.store(true, Ordering::Release);
 }
 
-/// Called from `STUDIO 808Activity` via JNI when hardware keyboard state changes.
+/// Called from `RustudioActivity` via JNI when hardware keyboard state changes.
 pub fn on_hardware_keyboard_changed(active: bool) {
     HAS_HARDWARE_KEYBOARD.store(active, Ordering::Relaxed);
     HARDWARE_KEYBOARD_CHECKED.store(true, Ordering::Release);
 }
 
-/// Called from `STUDIO 808Activity` via JNI when primary clipboard availability
+/// Called from `RustudioActivity` via JNI when primary clipboard availability
 /// changes (from `OnPrimaryClipChangedListener`, `onWindowFocusChanged(true)`,
 /// or `clipboardSet`). Avoids blocking `android_main` or triggering Android 12+
 /// clipboard-read toast notifications just to check whether Paste is enabled.
@@ -520,7 +520,7 @@ pub fn set_keyboard_autocorrect(enabled: bool) {
     call_void_bool("setKeyboardAutocorrect", enabled);
 }
 
-/// Engages or releases Android API 26+ hardware pointer capture on `STUDIO 808Activity`.
+/// Engages or releases Android API 26+ hardware pointer capture on `RustudioActivity`.
 pub fn set_pointer_capture(capture: bool) {
     let _ = with_activity(|env, act, cls| unsafe {
         let (Some(get_mid), Some(call)) = ((**env).GetMethodID, (**env).CallVoidMethod) else {
@@ -535,7 +535,7 @@ pub fn set_pointer_capture(capture: bool) {
     });
 }
 
-/// Drains queued IME events from `STUDIO 808Activity`'s `ImeBridgeView`.
+/// Drains queued IME events from `RustudioActivity`'s `ImeBridgeView`.
 /// Zero-JNI fast path when no IME events were enqueued since the last frame.
 pub fn take_ime_events() -> Vec<String> {
     if !HAS_IME_EVENTS.swap(false, Ordering::AcqRel) {
@@ -754,7 +754,7 @@ pub fn finish_activity() {
 }
 
 /// Returns the user-accessible external logs directory
-/// (`Android/data/io.github.oekdosq.studio808/files/Logs`).
+/// (`Android/data/io.github.rippelz.rustudio/files/Logs`).
 pub fn logs_dir() -> Option<PathBuf> {
     static DIR: OnceLock<Option<PathBuf>> = OnceLock::new();
     DIR.get_or_init(|| call_string("getExternalLogsDir").map(PathBuf::from))
@@ -792,13 +792,13 @@ pub fn primary_abi() -> String {
     call_string("getPrimaryAbi").unwrap_or_else(|| "arm64-v8a".to_string())
 }
 
-/// Returns `true` if the user has enabled "Install unknown apps" for STUDIO 808.
+/// Returns `true` if the user has enabled "Install unknown apps" for Rustudio.
 pub fn can_install_packages() -> bool {
     call_bool("canInstallPackages")
 }
 
 /// Streams a verified APK file into Android's `PackageInstaller` so the OS
-/// prompts the user to update STUDIO 808 in place.
+/// prompts the user to update Rustudio in place.
 ///
 /// Returns `Err("PERMISSION_REQUIRED")` after opening Android's
 /// "Install unknown apps" settings screen when permission is not yet granted.
@@ -844,7 +844,7 @@ pub fn install_apk(apk_path: &std::path::Path) -> Result<(), String> {
     }
 }
 
-/// Calls a `String -> String` method on `STUDIO 808Activity`.
+/// Calls a `String -> String` method on `RustudioActivity`.
 fn call_string_with_string(method: &str, arg: &str) -> Option<String> {
     let Ok(m) = CString::new(method) else {
         return None;
@@ -879,8 +879,8 @@ fn call_string_with_string(method: &str, arg: &str) -> Option<String> {
     .flatten()
 }
 
-/// Opens an exposed STUDIO 808 folder or file in Android's Files app via
-/// `STUDIO 808DocumentsProvider`.
+/// Opens an exposed Rustudio folder or file in Android's Files app via
+/// `RustudioDocumentsProvider`.
 pub fn open_path(path: &std::path::Path) -> Result<(), String> {
     let Some(path_str) = path.to_str() else {
         return Err("invalid path".into());
@@ -893,7 +893,7 @@ pub fn open_path(path: &std::path::Path) -> Result<(), String> {
     }
 }
 
-/// Copies a saved PNG screenshot into Android's shared `Pictures/STUDIO 808`
+/// Copies a saved PNG screenshot into Android's shared `Pictures/Rustudio`
 /// gallery via `MediaStore` (API 29+). Returns the gallery path when published.
 pub fn save_screenshot_to_gallery(path: &std::path::Path) -> Option<String> {
     let path_str = path.to_str()?;

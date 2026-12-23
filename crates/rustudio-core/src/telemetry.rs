@@ -1,7 +1,7 @@
 //! API-gap telemetry: every touch of a Studio API member (from the API dump)
 //! that rustudio doesn't implement, with the script that touched it.
 //!
-//! On with `STUDIO 808_GAPS=FILE` (or the coverage probe). Kinds:
+//! On with `RUSTUDIO_GAPS=FILE` (or the coverage probe). Kinds:
 //! - `missing`: a real member (in the dump) that indexing doesn't know.
 //! - `call-unimplemented`: a known method whose call has no implementation.
 //! - `default-only`: a property the engine computes at run time in Roblox
@@ -52,7 +52,7 @@ struct State {
     touches: HashMap<(&'static str, &'static str), u64>,
 }
 
-/// Whether `touch` has read STUDIO 808_GAPS yet.
+/// Whether `touch` has read RUSTUDIO_GAPS yet.
 static CHECKED: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 /// Mirror of `State.on` for the hottest path (every member access).
@@ -97,7 +97,7 @@ pub fn enable() {
 /// the API dump has that member.
 pub fn touch(class: &str, member: &str) {
     if !ON.load(std::sync::atomic::Ordering::Relaxed) {
-        // (The first call reads STUDIO 808_GAPS; after that, off costs one
+        // (The first call reads RUSTUDIO_GAPS; after that, off costs one
         // atomic load per member access.)
         if CHECKED.load(std::sync::atomic::Ordering::Relaxed)
             || CHECKED.swap(true, std::sync::atomic::Ordering::Relaxed)
@@ -254,7 +254,7 @@ pub fn snapshot() -> serde_json::Value {
     .unwrap_or_default()
 }
 
-/// Rewrites STUDIO 808_GAPS's file with everything so far.
+/// Rewrites RUSTUDIO_GAPS's file with everything so far.
 pub fn flush() {
     let Some(path) = with(|s| s.path.clone()).flatten() else {
         return;

@@ -4785,7 +4785,7 @@ pub fn set_keep_game_settings(on: bool) {
 }
 
 /// Test-only thread-local override for `user-game-settings.json`. Unlike
-/// `STUDIO 808_GAME_SETTINGS_FILE`, this still honors `KEEP_UGS_PERSIST` so tests
+/// `RUSTUDIO_GAME_SETTINGS_FILE`, this still honors `KEEP_UGS_PERSIST` so tests
 /// can verify the exact `set_keep_game_settings` + hydration lifecycle without
 /// touching the user's real config directory.
 #[doc(hidden)]

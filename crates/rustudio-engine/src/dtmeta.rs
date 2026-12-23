@@ -970,7 +970,7 @@ specialized_namecall!(namecall_udim2, udim2_method_fast);
 // implementation as before. The arithmetic is the implementation's own
 // (ltypes cf_mul / cf_inv / look_at_legacy, glam's euler / slerp).
 
-/// Whether the fast paths are on (STUDIO 808_NO_DT_FAST=1 turns them off: the
+/// Whether the fast paths are on (RUSTUDIO_NO_DT_FAST=1 turns them off: the
 /// implementation answers everything, for comparisons).
 static DT_FAST: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(true);
 

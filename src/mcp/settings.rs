@@ -2,9 +2,9 @@
 //! may use and which calls wait for the person's OK. Kept in
 //! `$XDG_CONFIG_HOME/rustudio/mcp.json` (mode 0600: it holds the token) for
 //! runs a person drives, like the Studio settings (`layout_store::enabled`);
-//! `STUDIO 808_MCP_SETTINGS=<file>` picks the file for any run. Test and
+//! `RUSTUDIO_MCP_SETTINGS=<file>` picks the file for any run. Test and
 //! harness runs start from the defaults and only listen when
-//! `STUDIO 808_MCP=<port>` asks them to.
+//! `RUSTUDIO_MCP=<port>` asks them to.
 
 use std::path::PathBuf;
 

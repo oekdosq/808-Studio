@@ -24,14 +24,14 @@ pub struct InlineEditResult {
 /// The GUI's debugging switches (read once).
 #[derive(Clone, Copy)]
 enum DebugEnv {
-    /// STUDIO 808_GUI_CACHE_WHY: say why each GUI was walked.
+    /// RUSTUDIO_GUI_CACHE_WHY: say why each GUI was walked.
     Why,
-    /// STUDIO 808_GUI_CACHE_VERIFY: walk kept GUIs anyway (and once more
+    /// RUSTUDIO_GUI_CACHE_VERIFY: walk kept GUIs anyway (and once more
     /// without memos) and compare.
     Verify,
-    /// STUDIO 808_GUI_LAYOUT_VERIFY: compare the kept layout with a fresh one.
+    /// RUSTUDIO_GUI_LAYOUT_VERIFY: compare the kept layout with a fresh one.
     LayoutVerify,
-    /// STUDIO 808_GUI_BLACK_BG: ScreenGuis over black (GUI-only captures).
+    /// RUSTUDIO_GUI_BLACK_BG: ScreenGuis over black (GUI-only captures).
     BlackBg,
 }
 
@@ -1208,7 +1208,7 @@ impl Gui {
         }
     }
 
-    /// STUDIO 808_GUI_CACHE_VERIFY: GUI `g` walked again (`shapes` / `hits` on
+    /// RUSTUDIO_GUI_CACHE_VERIFY: GUI `g` walked again (`shapes` / `hits` on
     /// the screen, `citems` / `lhits` in its canvas) against what was kept.
     #[allow(clippy::too_many_arguments)]
     fn cache_verify(
@@ -2553,7 +2553,7 @@ impl Gui {
         let mut cached_roots = 0;
         let mut triangle_counts = [0, 0, 0];
         let mut drawn_roots: Vec<Ref> = Vec::with_capacity(roots.len());
-        // (STUDIO 808_GUI_CACHE_WHY: say why each GUI was walked)
+        // (RUSTUDIO_GUI_CACHE_WHY: say why each GUI was walked)
         let why_on = debug_env(DebugEnv::Why);
         // Insertion index in `out` where ScreenGuis (layer >= 2) begin, so
         // AlwaysOnTop Humanoid overhead nameplates render over 3D geometry and
@@ -2673,7 +2673,7 @@ impl Gui {
                 ]
                 .map(f32::to_bits)
             };
-            // (STUDIO 808_GUI_CACHE_VERIFY: walk it anyway and compare)
+            // (RUSTUDIO_GUI_CACHE_VERIFY: walk it anyway and compare)
             if !verify && matches!(root.target, Target::Billboard(..)) {
                 self.reuse_billboard_canvas(g, key);
             }
@@ -3812,7 +3812,7 @@ impl Gui {
                 }
             }
         }
-        // (STUDIO 808_GUI_BATCH_HASH: print a hash of the frame's world GUI
+        // (RUSTUDIO_GUI_BATCH_HASH: print a hash of the frame's world GUI
         // triangles, to compare builds frame by frame without the 3D view)
         static BATCH_HASH: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
         if *BATCH_HASH.get_or_init(|| std::env::var_os("STUDIO 808_GUI_BATCH_HASH").is_some()) {
@@ -3910,7 +3910,7 @@ impl Gui {
         }
         let _paint = rustudio_core::bench::scope("gui_paint");
         let clipped = painter.with_clip_rect(screen);
-        // (STUDIO 808_GUI_BLACK_BG: ScreenGuis over black, to compare GUI
+        // (RUSTUDIO_GUI_BLACK_BG: ScreenGuis over black, to compare GUI
         // captures without the 3D view's frame-to-frame differences)
         if debug_env(DebugEnv::BlackBg) {
             clipped.rect_filled(screen, 0.0, Color32::BLACK);
@@ -6052,11 +6052,11 @@ impl Gui {
         // and `replace(_:withText:)`).
         {
             let my_raw_id = tb_widget_id.value();
-            let cmds: Vec<egui::widgets::text_edit::STUDIO 808NativeTextCommand> =
+            let cmds: Vec<egui::widgets::text_edit::RustudioNativeTextCommand> =
                 ctx.data_mut(|d| {
-                    let key = egui::Id::new(egui::widgets::text_edit::STUDIO 808_NATIVE_TEXT_CMDS_KEY);
+                    let key = egui::Id::new(egui::widgets::text_edit::RUSTUDIO_NATIVE_TEXT_CMDS_KEY);
                     let Some(mut all) = d
-                        .get_temp::<Vec<egui::widgets::text_edit::STUDIO 808NativeTextCommand>>(key)
+                        .get_temp::<Vec<egui::widgets::text_edit::RustudioNativeTextCommand>>(key)
                     else {
                         return Vec::new();
                     };
@@ -6064,11 +6064,11 @@ impl Gui {
                     let mut rest = Vec::new();
                     for cmd in all.drain(..) {
                         let target = match &cmd {
-                            egui::widgets::text_edit::STUDIO 808NativeTextCommand::SetSelection {
+                            egui::widgets::text_edit::RustudioNativeTextCommand::SetSelection {
                                 widget_id_raw,
                                 ..
                             }
-                            | egui::widgets::text_edit::STUDIO 808NativeTextCommand::ReplaceRange {
+                            | egui::widgets::text_edit::RustudioNativeTextCommand::ReplaceRange {
                                 widget_id_raw,
                                 ..
                             } => *widget_id_raw,
@@ -6080,7 +6080,7 @@ impl Gui {
                         }
                     }
                     if rest.is_empty() {
-                        d.remove_temp::<Vec<egui::widgets::text_edit::STUDIO 808NativeTextCommand>>(
+                        d.remove_temp::<Vec<egui::widgets::text_edit::RustudioNativeTextCommand>>(
                             key,
                         );
                     } else {
@@ -6093,7 +6093,7 @@ impl Gui {
                 let mut changed_cursor = false;
                 let mut changed_selection = false;
                 match cmd {
-                    egui::widgets::text_edit::STUDIO 808NativeTextCommand::SetSelection {
+                    egui::widgets::text_edit::RustudioNativeTextCommand::SetSelection {
                         start_char,
                         end_char,
                         ..
@@ -6118,7 +6118,7 @@ impl Gui {
                             changed_selection = true;
                         }
                     }
-                    egui::widgets::text_edit::STUDIO 808NativeTextCommand::ReplaceRange {
+                    egui::widgets::text_edit::RustudioNativeTextCommand::ReplaceRange {
                         start_char,
                         end_char,
                         text: replacement,
@@ -6306,7 +6306,7 @@ impl Gui {
             .first()
             .map_or(16.0, |r| r.row.size.y.max(12.0));
         let mut snap = if layout.is_placeholder || text.is_empty() {
-            egui::widgets::text_edit::STUDIO 808FocusedTextSnapshot {
+            egui::widgets::text_edit::RustudioFocusedTextSnapshot {
                 frame: ctx.cumulative_frame_nr(),
                 widget_id,
                 layer_id: egui::LayerId::background(),
@@ -6321,7 +6321,7 @@ impl Gui {
                 sel_end_utf16: 0,
                 sel_start_char: 0,
                 sel_end_char: 0,
-                rows: vec![egui::widgets::text_edit::STUDIO 808FocusedTextRow {
+                rows: vec![egui::widgets::text_edit::RustudioFocusedTextRow {
                     rect: Rect::from_min_size(galley_pos, egui::vec2(0.0, row_h)),
                     start_utf16: 0,
                     end_utf16: 0,
@@ -6354,7 +6354,7 @@ impl Gui {
         snap.requires_egui_focus = false;
         ctx.data_mut(|d| {
             d.insert_temp(
-                egui::Id::new(egui::widgets::text_edit::STUDIO 808_FOCUSED_TEXT_SNAPSHOT_KEY),
+                egui::Id::new(egui::widgets::text_edit::RUSTUDIO_FOCUSED_TEXT_SNAPSHOT_KEY),
                 snap,
             );
         });
@@ -10677,8 +10677,8 @@ mod image_waiter_tests {
     #[test]
     fn play_textbox_native_selection_snapshot_and_commands_roundtrip() {
         use egui::widgets::text_edit::{
-            STUDIO 808_FOCUSED_TEXT_SNAPSHOT_KEY, STUDIO 808_NATIVE_TEXT_CMDS_KEY,
-            STUDIO 808FocusedTextSnapshot, STUDIO 808NativeTextCommand,
+            RUSTUDIO_FOCUSED_TEXT_SNAPSHOT_KEY, RUSTUDIO_NATIVE_TEXT_CMDS_KEY,
+            RustudioFocusedTextSnapshot, RustudioNativeTextCommand,
         };
         use rbx_dom_weak::types::{UDim, UDim2};
 
@@ -10751,8 +10751,8 @@ mod image_waiter_tests {
         run_frame(&mut d, &mut gui);
         let snap0 = ctx
             .data(|dt| {
-                dt.get_temp::<STUDIO 808FocusedTextSnapshot>(egui::Id::new(
-                    STUDIO 808_FOCUSED_TEXT_SNAPSHOT_KEY,
+                dt.get_temp::<RustudioFocusedTextSnapshot>(egui::Id::new(
+                    RUSTUDIO_FOCUSED_TEXT_SNAPSHOT_KEY,
                 ))
             })
             .expect("focused Play-mode TextBox must publish native snapshot");
@@ -10764,8 +10764,8 @@ mod image_waiter_tests {
         // Select "😀 world" (chars 3..10) via native UIKit command.
         ctx.data_mut(|dt| {
             dt.insert_temp(
-                egui::Id::new(STUDIO 808_NATIVE_TEXT_CMDS_KEY),
-                vec![STUDIO 808NativeTextCommand::SetSelection {
+                egui::Id::new(RUSTUDIO_NATIVE_TEXT_CMDS_KEY),
+                vec![RustudioNativeTextCommand::SetSelection {
                     widget_id_raw: tb_widget_id.value(),
                     start_char: 3,
                     end_char: 10,
@@ -10779,8 +10779,8 @@ mod image_waiter_tests {
 
         let snap1 = ctx
             .data(|dt| {
-                dt.get_temp::<STUDIO 808FocusedTextSnapshot>(egui::Id::new(
-                    STUDIO 808_FOCUSED_TEXT_SNAPSHOT_KEY,
+                dt.get_temp::<RustudioFocusedTextSnapshot>(egui::Id::new(
+                    RUSTUDIO_FOCUSED_TEXT_SNAPSHOT_KEY,
                 ))
             })
             .expect("snapshot updated after selection");
@@ -10790,8 +10790,8 @@ mod image_waiter_tests {
         // Replace "😀 world" with "luau" via native UIKit command.
         ctx.data_mut(|dt| {
             dt.insert_temp(
-                egui::Id::new(STUDIO 808_NATIVE_TEXT_CMDS_KEY),
-                vec![STUDIO 808NativeTextCommand::ReplaceRange {
+                egui::Id::new(RUSTUDIO_NATIVE_TEXT_CMDS_KEY),
+                vec![RustudioNativeTextCommand::ReplaceRange {
                     widget_id_raw: tb_widget_id.value(),
                     start_char: 3,
                     end_char: 10,

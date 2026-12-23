@@ -667,7 +667,7 @@ impl Editor {
     }
 
     /// Restores all parts that were live-previewing an un-uploaded swatch and
-    /// removes the temporary `__STUDIO 808MaterialGeneratorPreview` MaterialVariant.
+    /// removes the temporary `__RustudioMaterialGeneratorPreview` MaterialVariant.
     pub fn clear_material_live_preview(&mut self) {
         let saved = std::mem::take(&mut self.generator.mat_live_preview.saved_parts);
         let var_ref = self.generator.mat_live_preview.variant_ref.take();
@@ -1264,7 +1264,7 @@ impl Editor {
     // -----------------------------------------------------------------------
 
     /// Renders the standalone **Material Generator** dock panel (`Tab::Generator`),
-    /// matching Roblox Studio's `MaterialGenerator.rbxm` layout 1:1 in STUDIO 808 chrome.
+    /// matching Roblox Studio's `MaterialGenerator.rbxm` layout 1:1 in Rustudio chrome.
     pub fn generator_panel_ui(&mut self, ui: &mut egui::Ui) {
         let ctx = ui.ctx().clone();
         self.generator_poll_events(&ctx);

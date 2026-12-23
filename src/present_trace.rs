@@ -1,4 +1,4 @@
-//! `STUDIO 808_PRESENT_TRACE=<file>`: the window's frame timeline, one line
+//! `RUSTUDIO_PRESENT_TRACE=<file>`: the window's frame timeline, one line
 //! per event, times in µs of CLOCK_MONOTONIC (the clock Wayland
 //! presentation feedback reports in):
 //!

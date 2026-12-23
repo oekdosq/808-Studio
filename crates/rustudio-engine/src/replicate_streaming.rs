@@ -301,7 +301,7 @@ fn cell_count(lo: CellKey, hi: CellKey) -> i64 {
     })
 }
 
-/// Whether Play streams Workspace regions to the client. `STUDIO 808_NO_STREAMING=1`
+/// Whether Play streams Workspace regions to the client. `RUSTUDIO_NO_STREAMING=1`
 /// sends the whole Workspace as before streaming existed (an escape hatch if a
 /// place behaves worse with streaming on).
 pub fn enabled(d: &Document) -> bool {

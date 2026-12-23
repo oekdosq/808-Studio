@@ -1,6 +1,6 @@
 //! Development aid: prints a model file's instance tree with the
 //! properties that matter for characters (`cargo test dump_model_file --
-//! --ignored --nocapture` with STUDIO 808_DUMP=path).
+//! --ignored --nocapture` with RUSTUDIO_DUMP=path).
 
 #[cfg(test)]
 mod tests {
@@ -36,7 +36,7 @@ mod tests {
                 .filter(|(k, _)| keys.iter().any(|w| w == k.as_str()))
                 .map(|(k, v)| {
                     let s = format!("{k}={v:?}");
-                    let limit = std::env::var("STUDIO 808_DUMP_CHARS")
+                    let limit = std::env::var("RUSTUDIO_DUMP_CHARS")
                         .ok()
                         .and_then(|v| v.parse().ok())
                         .unwrap_or(220);
@@ -65,7 +65,7 @@ mod mesh_dump {
     #[test]
     #[ignore]
     fn dump_mesh_bounds() {
-        for p in std::env::var("STUDIO 808_MESH")
+        for p in std::env::var("RUSTUDIO_MESH")
             .unwrap_or_default()
             .split(',')
         {
@@ -91,7 +91,7 @@ mod client_copy {
     #[test]
     #[ignore]
     fn client_copy_root() {
-        let Ok(path) = std::env::var("STUDIO 808_PLACE") else { return };
+        let Ok(path) = std::env::var("RUSTUDIO_PLACE") else { return };
         let doc = rustudio_core::doc::Document::open(std::path::Path::new(&path)).expect("open");
         let root = doc.dom.root_ref();
         let kids: Vec<String> = doc.dom.get_by_ref(root).unwrap().children().iter()
@@ -116,7 +116,7 @@ mod light_dump {
     #[test]
     #[ignore]
     fn dump_lights() {
-        let Ok(path) = std::env::var("STUDIO 808_PLACE") else { return };
+        let Ok(path) = std::env::var("RUSTUDIO_PLACE") else { return };
         let doc = rustudio_core::doc::Document::open(std::path::Path::new(&path)).expect("open");
         let l = doc.find_child(doc.dom.root_ref(), "Lighting").unwrap();
         let li = doc.dom.get_by_ref(l).unwrap();
@@ -158,7 +158,7 @@ mod project_diff {
     #[test]
     #[ignore]
     fn diff_project_place() {
-        let (Ok(proj), Ok(place)) = (std::env::var("STUDIO 808_PROJECT"), std::env::var("STUDIO 808_PLACE")) else {
+        let (Ok(proj), Ok(place)) = (std::env::var("RUSTUDIO_PROJECT"), std::env::var("RUSTUDIO_PLACE")) else {
             return;
         };
         let files = crate::project::project_files(std::path::Path::new(&proj));
@@ -250,7 +250,7 @@ mod attr_dump {
     #[test]
     #[ignore]
     fn dump_attributes() {
-        let (Ok(path), Ok(name)) = (std::env::var("STUDIO 808_PLACE"), std::env::var("STUDIO 808_NAME")) else {
+        let (Ok(path), Ok(name)) = (std::env::var("RUSTUDIO_PLACE"), std::env::var("RUSTUDIO_NAME")) else {
             return;
         };
         let doc = rustudio_core::doc::Document::open(std::path::Path::new(&path)).expect("open");

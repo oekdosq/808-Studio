@@ -710,7 +710,7 @@ pub fn clean(p: &Path) -> PathBuf {
 /// The folder a project's paths must stay inside: the git repository that
 /// holds the project folder (a `.git` folder or file in it or an ancestor),
 /// else the project folder itself. `None` when Studio Settings > rustudio >
-/// Projects lets project files reach anywhere (`STUDIO 808_PROJECT_ANY_PATH`).
+/// Projects lets project files reach anywhere (`RUSTUDIO_PROJECT_ANY_PATH`).
 /// The repository, not the folder, so a test project in `tests/ui/x/` can
 /// map `../../../src` (as Rojo allows) while a downloaded project still
 /// can't reach `~/.ssh`.

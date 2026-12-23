@@ -313,7 +313,7 @@ fn main() {
             .start(
                 canvas,
                 web_options,
-                Box::new(move |cc| Ok(Box::new(rustudio::app::STUDIO 808App::new_web(cc, open_demo)))),
+                Box::new(move |cc| Ok(Box::new(rustudio::app::RustudioApp::new_web(cc, open_demo)))),
             )
             .await;
 
@@ -368,7 +368,7 @@ fn main() {
                 // Backpack without overlapping their peak WASM allocations at boot.
                 // On mobile browsers, skip by default (decoding the 17 MB DataModelPatch.rbxm
                 // on Play stalls single-threaded mobile WASM for 30+ seconds and trips Android
-                // WebGPU device-lost / iOS Jetsam OOM kills; STUDIO 808's built-in CoreGui runs
+                // WebGPU device-lost / iOS Jetsam OOM kills; Rustudio's built-in CoreGui runs
                 // instantaneously instead). Pass `?core=1` on mobile to opt back in.
                 if will_load_core {
                     wasm_bindgen_futures::spawn_local(async move {
@@ -486,7 +486,7 @@ fn main() {
                     };
                     loading.set_inner_html(&format!(
                         "<div class=\"error-box\">\
-                           <h2>Failed to start STUDIO 808 Web</h2>\
+                           <h2>Failed to start Rustudio Web</h2>\
                            {hint}\
                            <p style=\"font-size:12px;opacity:.85\">Diagnostics: secureContext={secure}, navigator.gpu={webgpu_present}, webgl2={webgl2_ok}</p>\
                            <pre>{err:?}</pre>\
@@ -502,12 +502,12 @@ fn main() {
 fn main() -> eframe::Result<()> {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
-            .with_title("STUDIO 808 Web (Native Preview)")
+            .with_title("Rustudio Web (Native Preview)")
             .with_inner_size([1280.0, 800.0]),
         ..Default::default()
     };
     eframe::run_native(
-        "STUDIO 808 Web",
+        "Rustudio Web",
         options,
         Box::new(|cc| Ok(Box::new(rustudio_web::WebShellApp::new(cc)))),
     )

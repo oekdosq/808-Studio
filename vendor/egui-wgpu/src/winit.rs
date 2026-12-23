@@ -24,7 +24,7 @@ pub fn root_surface_uses_mailbox() -> bool {
     ROOT_SURFACE_MAILBOX.load(Ordering::Relaxed)
 }
 
-/// rustudio: a stage of painting the root window, for `STUDIO 808_PRESENT_TRACE`
+/// rustudio: a stage of painting the root window, for `RUSTUDIO_PRESENT_TRACE`
 /// (rustudio's src/present_trace.rs).
 #[derive(Debug)]
 pub enum PresentStage {

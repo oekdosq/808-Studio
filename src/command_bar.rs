@@ -110,7 +110,7 @@ fn popup_border() -> Color32 {
     theme::divider()
 }
 
-/// Static manifest for STUDIO 808's modular Command Bar plugin.
+/// Static manifest for Rustudio's modular Command Bar plugin.
 pub const META: NativePluginMeta = NativePluginMeta {
     id: PLUGIN_ID,
     display_name: "Command Bar",
@@ -1002,7 +1002,7 @@ mod tests {
     #[test]
     fn command_bar_executes_luau_in_edit_vm_logs_output_and_supports_undo() {
         let ctx = egui::Context::default();
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx,
             None,
             None,

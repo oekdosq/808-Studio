@@ -1,4 +1,4 @@
-//! STUDIO 808_SOLVER=studio: the player's character and the client's own loose parts
+//! RUSTUDIO_SOLVER=studio: the player's character and the client's own loose parts
 //! (round HANG, Studio observations).
 //!
 //! A LocalScript that clones a part, destroys the original and unanchors the clone
@@ -49,7 +49,7 @@ fn debug() -> bool {
     *D.get_or_init(|| std::env::var_os("STUDIO 808_LINK_DEBUG").is_some())
 }
 
-/// STUDIO 808_NO_CLIENT_LINK=1 or the rustudio option: off (A/B and perf
+/// RUSTUDIO_NO_CLIENT_LINK=1 or the rustudio option: off (A/B and perf
 /// checks; the studio path as before).
 pub fn off() -> bool {
     !rustudio_core::rustudio_settings::client_link()

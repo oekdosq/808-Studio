@@ -389,7 +389,7 @@ pub struct Toolbox {
     /// Transient UI state (popups, the filter sheet, hover).
     pub ui: ui::UiState,
     /// Account-changing requests are logged instead of sent
-    /// (STUDIO 808_TOOLBOX_DRY_RUN=1, the default in checks).
+    /// (RUSTUDIO_TOOLBOX_DRY_RUN=1, the default in checks).
     pub dry_run: bool,
     pub sent: Vec<api::Mutation>,
     /// Results of `toolbox:*` deep links for `--result` (the check reads them).

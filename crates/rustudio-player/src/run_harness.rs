@@ -34,7 +34,7 @@ pub struct RunHarness {
     pub from_play: bool,
     pub play_started: Option<Instant>,
     /// Play's simulated seconds since it started, when frames step a fixed dt
-    /// (`--fixed-dt` / `STUDIO 808_FIXED_DT`): then the harness clock is this one,
+    /// (`--fixed-dt` / `RUSTUDIO_FIXED_DT`): then the harness clock is this one,
     /// kept in `f64` so long fixed-step runs do not accumulate `f32` rounding
     /// drift across thousands of frames.
     pub play_game_time: Option<f64>,
@@ -42,14 +42,14 @@ pub struct RunHarness {
     pub frame_ms: Vec<f32>,
     pub last_frame: Option<Instant>,
     /// `--no-ui`: the 3D view (or the game) alone over the whole window; no
-    /// editor UI is built (STUDIO 808App::no_ui_frame).
+    /// editor UI is built (RustudioApp::no_ui_frame).
     pub no_ui: bool,
     /// `--no-render`: no GPU device on purpose (src/offscreen.rs); shots
     /// write no picture.
     pub no_render: bool,
     /// Whether Play Core UI (`CoreGui`: topbar, leaderboard, chat, backpack)
     /// starts shown: false by default in `--headless` / `--no-render` runs
-    /// unless overridden by `--show-core-ui` or `STUDIO 808_SHOW_CORE_UI=1`.
+    /// unless overridden by `--show-core-ui` or `RUSTUDIO_SHOW_CORE_UI=1`.
     pub show_core_gui: bool,
     /// True when `show_core_gui` was explicitly forced by CLI or env.
     pub show_core_gui_explicit: bool,
@@ -96,7 +96,7 @@ pub static EXIT_CODE: std::sync::atomic::AtomicI32 = std::sync::atomic::AtomicI3
 /// shown and whether that value was explicitly overridden.
 ///
 /// Precedence: explicit CLI flag (`--show-core-ui` / `--hide-core-ui` /
-/// `--no-core-ui`) > `STUDIO 808_SHOW_CORE_UI` env var > `!headless`.
+/// `--no-core-ui`) > `RUSTUDIO_SHOW_CORE_UI` env var > `!headless`.
 pub fn resolve_show_core_gui(cli: Option<bool>, env: Option<&str>, headless: bool) -> (bool, bool) {
     if let Some(v) = cli {
         return (v, true);
@@ -436,7 +436,7 @@ impl RunHarness {
             })
         });
         if let Some(image) = shot {
-            // STUDIO 808_SAVE_PLACE=FILE.rbxl: Workspace and Lighting as drawn
+            // RUSTUDIO_SAVE_PLACE=FILE.rbxl: Workspace and Lighting as drawn
             // at the first shot, for offline repros of a played map
             // (without PackageLinks, whose PackageContent a server sends
             // as a string the file format refuses).
@@ -554,7 +554,7 @@ impl RunHarness {
         let mut bench_done = false;
         if let Some(b) = self.bench.as_mut() {
             // Edit-mode benchmark: turn the camera slowly so several views count.
-            // (STUDIO 808_BENCH_STILL=1: the camera stays put, an idle editor)
+            // (RUSTUDIO_BENCH_STILL=1: the camera stays put, an idle editor)
             if !b.play && std::env::var_os("STUDIO 808_BENCH_STILL").is_none() {
                 game.cam.yaw += rustudio_core::mech::BENCH_TURN_DEG_PER_S.to_radians() * dt;
                 game.cam.focus = game.cam.pos + game.cam.forward() * (game.cam.focus - game.cam.pos).length();
@@ -1140,7 +1140,7 @@ pub fn save_png(image: &egui::ColorImage, path: &std::path::Path) -> Result<(), 
     .map_err(|e| e.to_string())
 }
 
-/// STUDIO 808_FRAME_GRID=HZ (tests only): a frame's time snapped to whole
+/// RUSTUDIO_FRAME_GRID=HZ (tests only): a frame's time snapped to whole
 /// periods of a HZ display, the remainder carried, as a vsynced monitor
 /// hands frames out. Headless runs pace frames with a timer that drifts
 /// against the 240 Hz world clock; the drift changes on which tick a frame

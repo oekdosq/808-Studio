@@ -1412,7 +1412,7 @@ impl ClientSim {
                 }
             }
             let mut now: HashSet<Ref> = HashSet::default();
-            // STUDIO 808_SOLVER=studio: the player's character meets the client's bodies
+            // RUSTUDIO_SOLVER=studio: the player's character meets the client's bodies
             // in the server's world, through their stand-ins (physics_client_link.rs);
             // here it would push them a second time. Under rapier its parts come in.
             let link = server.studio.is_some() && server.link.player.is_some() && !super::client_link::off();

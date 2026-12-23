@@ -4,10 +4,10 @@
 //! Streams scrubbed device specs, GPU/renderer capabilities, 10-second
 //! frame-timing / hitch / memory heartbeats, warnings/errors, and previous
 //! crash reports to `https://web.rustudio.org/__debug_log` (or
-//! `STUDIO 808_DEBUG_REPORT_URL`) on a single non-blocking background thread.
+//! `RUSTUDIO_DEBUG_REPORT_URL`) on a single non-blocking background thread.
 //!
 //! Enabled by default on Android and iOS early releases; can be disabled via
-//! `STUDIO 808_NO_AUTO_TELEMETRY=1` or the setting `android_auto_telemetry=false`.
+//! `RUSTUDIO_NO_AUTO_TELEMETRY=1` or the setting `android_auto_telemetry=false`.
 
 use std::collections::{HashSet, VecDeque};
 use std::path::PathBuf;

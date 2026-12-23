@@ -2,7 +2,7 @@
 //!
 //! Uses Roblox Studio's official Assistant tool names and argument schemas so
 //! Roblox's server-managed `/v1/system-prompt` and LLM gateway work with full
-//! accuracy, while delegating scene/Luau/play/capture work to STUDIO 808's
+//! accuracy, while delegating scene/Luau/play/capture work to Rustudio's
 //! existing editor & MCP engine (`src/mcp/exec.rs`).
 
 use std::collections::BTreeMap;
@@ -100,7 +100,7 @@ pub fn is_mutating_tool(name: &str) -> bool {
     crate::mcp::tools::find(name).is_some_and(|t| t.write)
 }
 
-/// Returns the full tool suite for BYOK providers: every available STUDIO 808 MCP tool
+/// Returns the full tool suite for BYOK providers: every available Rustudio MCP tool
 /// (filtered to read-only in Plan mode), plus Assistant-native planning, Q&A, `multi_edit`,
 /// and (when signed in to Roblox) Creator Store asset search/insert.
 pub fn byok_tool_definitions(plan_mode: bool, has_roblox_session: bool) -> Vec<ToolDefinition> {
@@ -526,7 +526,7 @@ pub(crate) fn execute_tool(ed: &mut Editor, ctx: &egui::Context, name: &str, arg
             None => ToolExec::err("Error: skill_name is required."),
         },
         other => {
-            // Full STUDIO 808 MCP passthrough for BYOK providers (40+ desktop / 24+ web tools).
+            // Full Rustudio MCP passthrough for BYOK providers (40+ desktop / 24+ web tools).
             if crate::mcp::tools::find(other).is_some() {
                 let is_screenshot = other == "screenshot";
                 match ed.mcp_call(ctx, other, args) {

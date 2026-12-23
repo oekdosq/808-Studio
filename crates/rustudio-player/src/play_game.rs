@@ -319,7 +319,7 @@ pub struct GameState {
     pub last_activity: f64,
     idled_at: f64,
     warned: HashSet<String>,
-    /// Audio::play starts per sound key (STUDIO 808_AUDIO_LOG measurement).
+    /// Audio::play starts per sound key (RUSTUDIO_AUDIO_LOG measurement).
     pub audio_starts: HashMap<u64, u32>,
     /// The same per SoundId, and how often each id was fetched (self-test).
     pub audio_starts_by_id: HashMap<String, u32>,
@@ -3959,7 +3959,7 @@ impl Game {
         }
     }
 
-    /// STUDIO 808_AUDIO_LOG=FILE: one line per Audio::play start (key, sound id,
+    /// RUSTUDIO_AUDIO_LOG=FILE: one line per Audio::play start (key, sound id,
     /// frame, how many times this key has started), to tell a caller that
     /// re-triggers from a mixer that repeats.
     fn log_audio_start(&mut self, key: u64, id: &str) {
@@ -5950,7 +5950,7 @@ mod tool_tests {
         "#), None);
     }
 
-    /// Roblox's Backpack CoreScript (what STUDIO 808_CORE_SCRIPTS=1 runs)
+    /// Roblox's Backpack CoreScript (what RUSTUDIO_CORE_SCRIPTS=1 runs)
     /// equips a hotbar slot with `tool.Parent = Character` from the client.
     /// In local Play that is the character's equip: Equipped fires on both
     /// sides and the server's tool is in the character. (The tool only moved

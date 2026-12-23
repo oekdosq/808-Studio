@@ -31,7 +31,7 @@ struct PlayerApp {
     run: RunHarness,
     /// Explicit multi-client count (`--play-multi N`, 0..=8) if passed; when
     /// `None`, falls back to `rustudio_settings::clients()` (`--clients N` /
-    /// `STUDIO 808_CLIENTS`) and uses multi-client Play when > 1.
+    /// `RUSTUDIO_CLIENTS`) and uses multi-client Play when > 1.
     multi_clients: Option<usize>,
     last_frame: Instant,
     last_work_ms: f32,
@@ -188,7 +188,7 @@ impl PlayerApp {
             game.player_viewport(ui, self.run.started);
         });
         // Ctrl+F6 (Studio's MicroProfiler key in a game): the profiler overlay;
-        // STUDIO 808_PROFILER_OVERLAY=1 opens it from the start (checks).
+        // RUSTUDIO_PROFILER_OVERLAY=1 opens it from the start (checks).
         if let Some(on) = rustudio_engine::gui::share().microprofiler_req.take() {
             self.profiler = if on {
                 Some(self.profiler.take().unwrap_or_else(rustudio_profiler_ui::ProfilerWindow::new))
@@ -645,7 +645,7 @@ pub fn run() -> eframe::Result<()> {
     if headless {
         let code = offscreen::run(
             wgpu_options,
-            // (STUDIO 808_HEADLESS_HZ paces a bench too: frame work at a display's rate)
+            // (RUSTUDIO_HEADLESS_HZ paces a bench too: frame work at a display's rate)
             offscreen::Options {
                 size: [width, height],
                 render: !no_render,

@@ -1,5 +1,5 @@
 //! The Start Page's group lists from the last session, per account:
-//! `~/.cache/rustudio/start-groups-<userId>.json` (STUDIO 808_CACHE_DIR moves
+//! `~/.cache/rustudio/start-groups-<userId>.json` (RUSTUDIO_CACHE_DIR moves
 //! it with the place cache). Shown at startup while the lists refresh, so
 //! the groups don't wait on ~90 requests.
 

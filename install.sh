@@ -110,9 +110,9 @@ fi
 cat > "$bindir/rustudio" <<EOF
 #!/bin/sh
 # Installed by rustudio's install.sh; ./install.sh --uninstall removes it.
-: "\${STUDIO 808_API_DUMP:=$libdir/api-dump.json}"
-: "\${STUDIO 808_SUITE_PLUGINS_DIR:=$libdir/plugins}"
-export STUDIO 808_API_DUMP STUDIO 808_SUITE_PLUGINS_DIR
+: "\${RUSTUDIO_API_DUMP:=$libdir/api-dump.json}"
+: "\${RUSTUDIO_SUITE_PLUGINS_DIR:=$libdir/plugins}"
+export RUSTUDIO_API_DUMP RUSTUDIO_SUITE_PLUGINS_DIR
 exec "$libdir/rustudio" "\$@"
 EOF
 chmod 755 "$bindir/rustudio"

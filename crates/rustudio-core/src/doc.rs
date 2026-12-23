@@ -928,7 +928,7 @@ pub fn is_archivable(inst: &rbx_dom_weak::Instance) -> bool {
 }
 
 /// Returns the legacy `MeshData2` bytes when a `PartOperation` has an older
-/// STUDIO 808-generated `MeshData2` (`CSGMDL` v5 with `nt == 0`, no tangents)
+/// Rustudio-generated `MeshData2` (`CSGMDL` v5 with `nt == 0`, no tangents)
 /// and no modern `SolidMeshHolder` or cloud `AssetId`/`Content`.
 ///
 /// Roblox's CSGMDL v5 mesh validation strictly rejects `nt == 0`
@@ -2038,7 +2038,7 @@ impl Document {
     fn from_dom(mut dom: WeakDom, kind: DocKind, path: Option<PathBuf>, title: String) -> Self {
         // Instances of a class share their common property values from here
         // on (rbx_dom_weak's PropMap): ~1 GB less on a 180 000 instance place.
-        // STUDIO 808_NO_SHARE_PROPS=1 leaves every instance with its own
+        // RUSTUDIO_NO_SHARE_PROPS=1 leaves every instance with its own
         // values, to rule the sharing in or out of a property bug.
         static OFF: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
         if !*OFF.get_or_init(|| std::env::var_os("STUDIO 808_NO_SHARE_PROPS").is_some()) {
@@ -2838,7 +2838,7 @@ impl Document {
     }
 
     /// A placeholder while the real document is lent to a script world: its two
-    /// roots take refs outside the creation counter (STUDIO 808_DETERMINISTIC), since how
+    /// roots take refs outside the creation counter (RUSTUDIO_DETERMINISTIC), since how
     /// many a frame makes depends on the frame's work.
     pub fn placeholder() -> Self {
         rbx_dom_weak::with_scratch_refs(Self::empty)

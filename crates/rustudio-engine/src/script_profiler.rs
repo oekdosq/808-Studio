@@ -142,10 +142,10 @@ pub fn sample_hz() -> u32 {
     SAMPLE_HZ.load(Relaxed)
 }
 
-/// STUDIO 808_SCRIPT_PROFILE=1|live|exact|<hz>: start at launch (headless
+/// RUSTUDIO_SCRIPT_PROFILE=1|live|exact|<hz>: start at launch (headless
 /// captures, benches: `--bench` adds a "scripts" summary to its report and
-/// STUDIO 808_SCRIPT_PROFILE_OUT=PATH writes PATH.json + PATH.folded). Reads
-/// the env once. With STUDIO 808_BENCH_INSTR=1, script and callback
+/// RUSTUDIO_SCRIPT_PROFILE_OUT=PATH writes PATH.json + PATH.folded). Reads
+/// the env once. With RUSTUDIO_BENCH_INSTR=1, script and callback
 /// rows also count self work (instructions on Linux, cycles on Windows).
 pub fn init_from_env() {
     static ONCE: std::sync::Once = std::sync::Once::new();
@@ -2013,7 +2013,7 @@ impl Snapshot {
 }
 
 /// The bench report's "scripts" entry (None when nothing was profiled);
-/// writes STUDIO 808_SCRIPT_PROFILE_OUT when set.
+/// writes RUSTUDIO_SCRIPT_PROFILE_OUT when set.
 pub fn bench_report() -> Option<serde_json::Value> {
     if FLAGS.load(Relaxed) == 0 {
         return None;

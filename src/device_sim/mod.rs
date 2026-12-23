@@ -1,5 +1,5 @@
 //! The Device Simulator's editor state: which device is shown, its
-//! orientation and display scaling, kept in STUDIO 808's settings for runs a
+//! orientation and display scaling, kept in Rustudio's settings for runs a
 //! person drives (Studio keeps them across sessions too).
 
 pub mod calibrate;

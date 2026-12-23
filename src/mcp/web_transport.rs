@@ -1,5 +1,5 @@
 //! Browser (`wasm32`) MCP transport: outbound `web_sys::WebSocket` to the
-//! STUDIO 808 Web MCP relay (`/__mcp_ws`).
+//! Rustudio Web MCP relay (`/__mcp_ws`).
 //!
 //! Works across desktop browsers AND iPhone Safari:
 //! - Automatically reconnects with backoff if the relay drops or iOS Safari
@@ -10,7 +10,7 @@
 //!   `prompts/list` immediately; queues `tools/call` as a [`Job`] for
 //!   `Editor::mcp_tick` and sends the JSON-RPC response back when finished.
 //! - Surfaces OAuth 2.1 `auth_request` prompts so browser-based OAuth 2.1 MCP
-//!   connections can be approved with one tap inside STUDIO 808 Web.
+//!   connections can be approved with one tap inside Rustudio Web.
 
 #![cfg(target_arch = "wasm32")]
 

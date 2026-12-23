@@ -1,5 +1,5 @@
 //! Lists schema properties and event args of given wire value types in a
-//! recorded Team Create stream (STUDIO 808_TC_STREAM_OUT).
+//! recorded Team Create stream (RUSTUDIO_TC_STREAM_OUT).
 //!   cargo run -p rustudio-net --example tc_types -- STREAM.bin 0x28 [0x27 ...]
 use rustudio_net::replicator::{split_stream, Decoder};
 

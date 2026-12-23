@@ -765,7 +765,7 @@ impl Renderer {
         image_delta: &epaint::ImageDelta,
     ) {
         profiling::function_scope!();
-        // (rustudio: STUDIO 808_ATLAS_TRACE reports slow texture updates)
+        // (rustudio: RUSTUDIO_ATLAS_TRACE reports slow texture updates)
         #[cfg(not(target_arch = "wasm32"))]
         struct Slow(std::time::Instant, [usize; 2], bool, bool);
         #[cfg(not(target_arch = "wasm32"))]

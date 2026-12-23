@@ -1,14 +1,14 @@
 //! Touch-friendly floating `Cut | Copy | Paste | Select All` callout menu and
 //! stationary long-press handler for focused `TextEdit` widgets (and other
-//! `STUDIO 808FocusedTextSnapshot` owners) on Android and non-iOS touch screens.
+//! `RustudioFocusedTextSnapshot` owners) on Android and non-iOS touch screens.
 //!
 //! On native iOS, Apple's `UITextInteraction` renders the system callout menu,
 //! so this module stays inactive unless native iOS text selection is disabled.
 
 use eframe::egui;
 use eframe::egui::widgets::text_edit::{
-    STUDIO 808_FOCUSED_TEXT_SNAPSHOT_KEY, STUDIO 808_NATIVE_TEXT_CMDS_KEY, STUDIO 808FocusedTextSnapshot,
-    STUDIO 808NativeTextCommand,
+    RUSTUDIO_FOCUSED_TEXT_SNAPSHOT_KEY, RUSTUDIO_NATIVE_TEXT_CMDS_KEY, RustudioFocusedTextSnapshot,
+    RustudioNativeTextCommand,
 };
 use eframe::egui::{Color32, Pos2, Rect, RichText, Stroke, TouchId, TouchPhase, Vec2};
 use rustudio_core::time::Instant;
@@ -207,11 +207,11 @@ fn queue_action(ctx: &egui::Context, action: PendingTouchTextAction) {
     });
 }
 
-fn push_native_text_cmd(ctx: &egui::Context, cmd: STUDIO 808NativeTextCommand) {
-    let key = egui::Id::new(STUDIO 808_NATIVE_TEXT_CMDS_KEY);
+fn push_native_text_cmd(ctx: &egui::Context, cmd: RustudioNativeTextCommand) {
+    let key = egui::Id::new(RUSTUDIO_NATIVE_TEXT_CMDS_KEY);
     ctx.data_mut(|d| {
         let mut cmds = d
-            .get_temp::<Vec<STUDIO 808NativeTextCommand>>(key)
+            .get_temp::<Vec<RustudioNativeTextCommand>>(key)
             .unwrap_or_default();
         cmds.push(cmd);
         d.insert_temp(key, cmds);
@@ -221,11 +221,11 @@ fn push_native_text_cmd(ctx: &egui::Context, cmd: STUDIO 808NativeTextCommand) {
 fn active_snapshot(
     ctx: &egui::Context,
     max_frame_age: u64,
-) -> Option<STUDIO 808FocusedTextSnapshot> {
+) -> Option<RustudioFocusedTextSnapshot> {
     let cur = ctx.cumulative_frame_nr();
     let focused = ctx.memory(|m| m.focused());
     ctx.data(|d| {
-        d.get_temp::<STUDIO 808FocusedTextSnapshot>(egui::Id::new(STUDIO 808_FOCUSED_TEXT_SNAPSHOT_KEY))
+        d.get_temp::<RustudioFocusedTextSnapshot>(egui::Id::new(RUSTUDIO_FOCUSED_TEXT_SNAPSHOT_KEY))
     })
     .filter(|s| {
         cur.saturating_sub(s.frame) <= max_frame_age
@@ -249,7 +249,7 @@ fn sel_handles_contain(ctx: &egui::Context, pos: Pos2) -> bool {
     })
 }
 
-fn layer_above_snapshot_at(ctx: &egui::Context, snap: &STUDIO 808FocusedTextSnapshot, pos: Pos2) -> bool {
+fn layer_above_snapshot_at(ctx: &egui::Context, snap: &RustudioFocusedTextSnapshot, pos: Pos2) -> bool {
     let Some(hit_layer) = ctx.layer_id_at(pos) else {
         return false;
     };
@@ -284,7 +284,7 @@ fn utf16_to_local_char(text: &str, target_utf16: u32) -> usize {
 }
 
 /// Finds the nearest local character index inside `snap.text` for a screen-space `pos`.
-fn local_char_index_at_pos(snap: &STUDIO 808FocusedTextSnapshot, pos: Pos2) -> Option<usize> {
+fn local_char_index_at_pos(snap: &RustudioFocusedTextSnapshot, pos: Pos2) -> Option<usize> {
     if snap.rows.is_empty() {
         return None;
     }
@@ -363,7 +363,7 @@ fn word_range_at(text: &str, char_idx: usize) -> Option<(usize, usize)> {
 
 /// Extracts the currently selected slice from `snap.text` if the entire
 /// selection lies inside `snap`'s visible text window.
-fn selected_text_in_window(snap: &STUDIO 808FocusedTextSnapshot) -> Option<String> {
+fn selected_text_in_window(snap: &RustudioFocusedTextSnapshot) -> Option<String> {
     if snap.sel_start_char >= snap.sel_end_char {
         return None;
     }
@@ -391,7 +391,7 @@ fn selected_text_in_window(snap: &STUDIO 808FocusedTextSnapshot) -> Option<Strin
 
 /// Computes the screen-space bounding rectangle of the active selection range
 /// within `snap`, clamped to `snap.field_rect`.
-fn selection_rect_for_snapshot(snap: &STUDIO 808FocusedTextSnapshot) -> Option<Rect> {
+fn selection_rect_for_snapshot(snap: &RustudioFocusedTextSnapshot) -> Option<Rect> {
     if snap.rows.is_empty() {
         return None;
     }
@@ -451,10 +451,10 @@ fn selection_rect_for_snapshot(snap: &STUDIO 808FocusedTextSnapshot) -> Option<R
 }
 
 impl TouchTextMenuController {
-    /// Runs from `STUDIO 808App::raw_input_hook` *before* `TouchScroll::process`
+    /// Runs from `RustudioApp::raw_input_hook` *before* `TouchScroll::process`
     /// to:
     /// 1. Deliver any queued floating-bar action (`Copy` / `Cut` / `Paste` /
-    ///    `SelectAll`) into `raw.events` / `STUDIO 808_NATIVE_TEXT_CMDS_KEY`.
+    ///    `SelectAll`) into `raw.events` / `RUSTUDIO_NATIVE_TEXT_CMDS_KEY`.
     /// 2. Detect stationary touch long-presses inside the focused text widget
     ///    and open the floating callout bar *without* collapsing an existing
     ///    selection.
@@ -501,7 +501,7 @@ impl TouchTextMenuController {
                 } => {
                     push_native_text_cmd(
                         ctx,
-                        STUDIO 808NativeTextCommand::SetSelection {
+                        RustudioNativeTextCommand::SetSelection {
                             widget_id_raw,
                             start_char: 0,
                             end_char: total_chars,
@@ -616,7 +616,7 @@ impl TouchTextMenuController {
                             if let Some((lo, hi)) = word_range_at(&snap.text, local_idx) {
                                 push_native_text_cmd(
                                     ctx,
-                                    STUDIO 808NativeTextCommand::SetSelection {
+                                    RustudioNativeTextCommand::SetSelection {
                                         widget_id_raw: snap.widget_id.value(),
                                         start_char: snap.window_base_char + lo,
                                         end_char: snap.window_base_char + hi,

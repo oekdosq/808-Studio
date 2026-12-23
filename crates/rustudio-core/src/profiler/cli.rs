@@ -21,7 +21,7 @@ pub struct CliCapture {
 
 impl CliCapture {
     /// `instr`: scopes also count the thread's instructions (`--instr`, or
-    /// STUDIO 808_BENCH_INSTR / STUDIO 808_PROFILE_INSTR set).
+    /// RUSTUDIO_BENCH_INSTR / RUSTUDIO_PROFILE_INSTR set).
     pub fn new(out: PathBuf, seconds: f32, play: bool, instr: bool) -> CliCapture {
         let warmup = std::env::var("STUDIO 808_BENCH_WARMUP")
             .ok()
@@ -30,7 +30,7 @@ impl CliCapture {
         let mut cfg = super::config();
         // keep the whole window, whatever the ring's usual length
         cfg.history_secs = cfg.history_secs.max(seconds + warmup + 2.0);
-        // (STUDIO 808_PROFILE_NO_GPU: no timestamp queries, to tell their cost apart)
+        // (RUSTUDIO_PROFILE_NO_GPU: no timestamp queries, to tell their cost apart)
         if std::env::var_os("STUDIO 808_PROFILE_NO_GPU").is_some() {
             cfg.gpu_timing = false;
         }

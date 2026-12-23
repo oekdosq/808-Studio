@@ -49,7 +49,7 @@ libc = "0.2"
 
 [target.'cfg(not(any(target_arch = "wasm32", target_os = "ios", target_os = "android")))'.dependencies]
 # luau-jit: Luau's code generator for --!native scripts (vendor mlua: only
-# those, as Roblox; STUDIO 808_NO_NATIVE=1 turns it off). Disabled on iOS/Android
+# those, as Roblox; RUSTUDIO_NO_NATIVE=1 turns it off). Disabled on iOS/Android
 # to avoid W^X / SELinux execmem restrictions on mobile devices.
 mlua = { version = "0.12", features = ["luau", "luau-jit"] }
 

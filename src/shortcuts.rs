@@ -854,7 +854,7 @@ impl ShortcutBindings {
 
     /// Syncs custom bindings to `web/index.html` (`window.__rswSetCustomShortcuts`)
     /// so the browser does not hijack user-bound `Ctrl+...` / `Alt+...` / `F1..F11`
-    /// combos on STUDIO 808 Web.
+    /// combos on Rustudio Web.
     #[cfg(target_arch = "wasm32")]
     fn sync_web_hooks(&mut self) {
         let Some(win) = web_sys::window() else {

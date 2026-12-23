@@ -1,5 +1,5 @@
 //! rustudio's own options (File > Studio Settings > "rustudio" page): the
-//! behaviours that were only reachable through `STUDIO 808_*` environment
+//! behaviours that were only reachable through `RUSTUDIO_*` environment
 //! variables. Roblox Studio's settings stay in src/studio_settings.rs; these
 //! are rustudio's additions and live in their own file,
 //! `$XDG_CONFIG_HOME/rustudio/rustudio-settings.json` (only values that differ
@@ -11,10 +11,10 @@
 //!
 //! The saved file is loaded only by `init(true)`, which main calls for runs a
 //! person drives (`layout_store::enabled`). Test, harness, bench, headless and
-//! tool runs never call it with true, and `STUDIO 808_DETERMINISTIC` refuses it
+//! tool runs never call it with true, and `RUSTUDIO_DETERMINISTIC` refuses it
 //! outright, so a choice made in the dialog can't change what a test measures.
-//! `STUDIO 808_SETTINGS_FILE=<file>` picks the file for any other run (the UI
-//! checks use it), still not under `STUDIO 808_DETERMINISTIC`.
+//! `RUSTUDIO_SETTINGS_FILE=<file>` picks the file for any other run (the UI
+//! checks use it), still not under `RUSTUDIO_DETERMINISTIC`.
 //!
 //! Options a Play session keeps (solver, spin guard, client link, live data) are
 //! latched at Play start (`latch_for_play`), so a change applies at the next
@@ -27,7 +27,7 @@ use crate::time::Instant;
 
 use serde_json::Value;
 
-/// Which solver steps the bodies (`STUDIO 808_SOLVER`, read once per process).
+/// Which solver steps the bodies (`RUSTUDIO_SOLVER`, read once per process).
 /// Unset or empty = `studio` (the default since the solver landed on master);
 /// `rapier` = the old physics, unchanged.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -130,14 +130,14 @@ pub const ROTATION_LOCK_MODES: &[(&str, &str)] = &[
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum ToolImpl {
     #[default]
-    STUDIO 808,
+    Rustudio,
     Roblox,
 }
 
 impl ToolImpl {
     pub fn id(self) -> &'static str {
         match self {
-            ToolImpl::STUDIO 808 => "rustudio",
+            ToolImpl::Rustudio => "rustudio",
             ToolImpl::Roblox => "roblox",
         }
     }
@@ -708,8 +708,8 @@ fn default_file() -> PathBuf {
 }
 
 /// Which file a run reads, if any: `persist` (a run a person drives) gives
-/// the user's file, `STUDIO 808_SETTINGS_FILE` an explicit one; never under
-/// `STUDIO 808_DETERMINISTIC`.
+/// the user's file, `RUSTUDIO_SETTINGS_FILE` an explicit one; never under
+/// `RUSTUDIO_DETERMINISTIC`.
 fn file_for(persist: bool, deterministic: bool, explicit: Option<PathBuf>) -> Option<PathBuf> {
     if deterministic {
         return None;
@@ -910,7 +910,7 @@ pub fn resolve_bool_on_default(env: Option<&str>, saved: Option<&Value>) -> bool
     }
 }
 
-/// Viewport camera look sensitivity multiplier (`STUDIO 808_CAMERA_SENSITIVITY`,
+/// Viewport camera look sensitivity multiplier (`RUSTUDIO_CAMERA_SENSITIVITY`,
 /// then saved, then `1.0`).
 pub fn camera_sensitivity() -> f32 {
     resolve_float(
@@ -922,7 +922,7 @@ pub fn camera_sensitivity() -> f32 {
     )
 }
 
-/// Playtest raw mouse look sensitivity multiplier (`STUDIO 808_PLAY_MOUSE_SENSITIVITY`,
+/// Playtest raw mouse look sensitivity multiplier (`RUSTUDIO_PLAY_MOUSE_SENSITIVITY`,
 /// then saved, then `1.0`).
 pub fn play_mouse_sensitivity() -> f32 {
     resolve_float(
@@ -934,7 +934,7 @@ pub fn play_mouse_sensitivity() -> f32 {
     )
 }
 
-/// Invert vertical camera look in the editor viewport (`STUDIO 808_CAMERA_INVERT_Y`,
+/// Invert vertical camera look in the editor viewport (`RUSTUDIO_CAMERA_INVERT_Y`,
 /// then saved, then `false`).
 pub fn camera_invert_y() -> bool {
     resolve_bool_off_default(
@@ -943,7 +943,7 @@ pub fn camera_invert_y() -> bool {
     )
 }
 
-/// Opt-in verbose debug logging (`STUDIO 808_DEBUG_LOGGING`, then saved, then `false`).
+/// Opt-in verbose debug logging (`RUSTUDIO_DEBUG_LOGGING`, then saved, then `false`).
 pub fn debug_logging() -> bool {
     resolve_bool_off_default(
         env("STUDIO 808_DEBUG_LOGGING").as_deref(),
@@ -952,7 +952,7 @@ pub fn debug_logging() -> bool {
 }
 
 /// Early-release mobile (Android / iOS) auto-upload of scrubbed diagnostics &
-/// perf heartbeats (`STUDIO 808_AUTO_TELEMETRY`, then saved, defaulting to `true`
+/// perf heartbeats (`RUSTUDIO_AUTO_TELEMETRY`, then saved, defaulting to `true`
 /// on Android and iOS).
 pub fn android_auto_telemetry() -> bool {
     if !cfg!(any(target_os = "android", target_os = "ios")) {
@@ -994,7 +994,7 @@ pub fn set_setup_done(done: bool) {
     flush();
 }
 
-/// The solver: `STUDIO 808_SOLVER` (as before: unset/empty/studio, rapier,
+/// The solver: `RUSTUDIO_SOLVER` (as before: unset/empty/studio, rapier,
 /// studio-nextgen; anything else studio with a note), then saved, then studio.
 pub fn resolve_solver(env: Option<&str>, saved: Option<&Value>) -> SolverKind {
     match env {
@@ -1012,7 +1012,7 @@ pub fn resolve_solver(env: Option<&str>, saved: Option<&Value>) -> SolverKind {
     }
 }
 
-/// Spin guard: `STUDIO 808_SOLVER_GYRO_GUARD=off|0` turns it off (any other
+/// Spin guard: `RUSTUDIO_SOLVER_GYRO_GUARD=off|0` turns it off (any other
 /// value leaves it on, as before), then saved, then on.
 pub fn resolve_spin_guard(env: Option<&str>, saved: Option<&Value>) -> bool {
     match env {
@@ -1030,7 +1030,7 @@ pub fn resolve_off_switch(env_present: bool, saved: Option<&Value>, default: boo
     }
 }
 
-/// Local asset folder: `STUDIO 808_LOCAL_ASSETS` when set (empty = off), then
+/// Local asset folder: `RUSTUDIO_LOCAL_ASSETS` when set (empty = off), then
 /// saved, then off.
 pub fn resolve_local_assets(env: Option<&str>, saved: Option<&Value>) -> Option<PathBuf> {
     let p = match env {
@@ -1048,7 +1048,7 @@ pub fn spin_guard_now() -> bool {
     resolve_spin_guard(env("STUDIO 808_SOLVER_GYRO_GUARD").as_deref(), saved("spin_guard").as_ref())
 }
 
-/// Live cloud data in a published place: `STUDIO 808_LIVE_DATA` when set (only
+/// Live cloud data in a published place: `RUSTUDIO_LIVE_DATA` when set (only
 /// "1" means live, as before), then saved, then on for web / off for native.
 pub fn resolve_live_data(env: Option<&str>, saved: Option<&Value>) -> bool {
     let default = cfg!(target_arch = "wasm32");
@@ -1058,7 +1058,7 @@ pub fn resolve_live_data(env: Option<&str>, saved: Option<&Value>) -> bool {
     }
 }
 
-/// Project paths outside the project's repository: `STUDIO 808_PROJECT_ANY_PATH=1`
+/// Project paths outside the project's repository: `RUSTUDIO_PROJECT_ANY_PATH=1`
 /// when set, then saved, then off (project.rs `bound`).
 pub fn project_any_path() -> bool {
     match env("STUDIO 808_PROJECT_ANY_PATH") {
@@ -1068,7 +1068,7 @@ pub fn project_any_path() -> bool {
 }
 
 /// Join Team Create sessions in Read-Only (Safe) mode by default:
-/// `STUDIO 808_TEAM_CREATE_READ_ONLY=1` when set, then saved, then off.
+/// `RUSTUDIO_TEAM_CREATE_READ_ONLY=1` when set, then saved, then off.
 pub fn resolve_team_create_read_only(env: Option<&str>, saved: Option<&Value>) -> bool {
     match env {
         Some(v) => v == "1",
@@ -1091,18 +1091,18 @@ pub fn client_link_now() -> bool {
     resolve_off_switch(env("STUDIO 808_NO_CLIENT_LINK").is_some(), saved("client_link").as_ref(), true)
 }
 
-/// Fetch the classic death sound: off under `STUDIO 808_NO_STUDIO_FETCH`.
+/// Fetch the classic death sound: off under `RUSTUDIO_NO_STUDIO_FETCH`.
 pub fn classic_death_sound_fetch() -> bool {
     resolve_off_switch(env("STUDIO 808_NO_STUDIO_FETCH").is_some(), saved("classic_death_sound").as_ref(), true)
 }
 
-/// Play the classic death sound once fetched. `STUDIO 808_NO_STUDIO_FETCH`
+/// Play the classic death sound once fetched. `RUSTUDIO_NO_STUDIO_FETCH`
 /// only stops downloads (as before), so with it set a fetched file still plays.
 pub fn classic_death_sound_use() -> bool {
     env("STUDIO 808_NO_STUDIO_FETCH").is_some() || saved("classic_death_sound").and_then(|v| v.as_bool()).unwrap_or(true)
 }
 
-/// The GitHub release check at start (`STUDIO 808_UI_SHOTS` keeps it off too).
+/// The GitHub release check at start (`RUSTUDIO_UI_SHOTS` keeps it off too).
 pub fn update_check() -> bool {
     env("STUDIO 808_UI_SHOTS").is_none()
         && resolve_off_switch(env("STUDIO 808_NO_UPDATE_CHECK").is_some(), saved("update_check").as_ref(), true)
@@ -1112,7 +1112,7 @@ pub fn local_assets() -> Option<PathBuf> {
     resolve_local_assets(env("STUDIO 808_LOCAL_ASSETS").as_deref(), saved("local_assets").as_ref())
 }
 
-/// Roblox's CoreScripts in Play (core_scripts.rs): `STUDIO 808_CORE_SCRIPTS`
+/// Roblox's CoreScripts in Play (core_scripts.rs): `RUSTUDIO_CORE_SCRIPTS`
 /// when set (`0` / `false` / `off` turns them off; any other value turns them
 /// on), then saved, then on by default (falling back silently to native UI when
 /// Studio's DataModelPatch.rbxm is not installed).
@@ -1128,13 +1128,13 @@ pub fn core_scripts() -> bool {
 }
 
 /// True only when the user explicitly forced CoreScripts on via
-/// `STUDIO 808_CORE_SCRIPTS=1` (so missing `DataModelPatch.rbxm` reports an error
+/// `RUSTUDIO_CORE_SCRIPTS=1` (so missing `DataModelPatch.rbxm` reports an error
 /// instead of silently falling back to the native UI).
 pub fn core_scripts_forced() -> bool {
     matches!(env("STUDIO 808_CORE_SCRIPTS").as_deref(), Some(v) if !(v == "0" || v.eq_ignore_ascii_case("false") || v.eq_ignore_ascii_case("off")))
 }
 
-/// Roblox Studio's built-in plugins (experimental): `STUDIO 808_BUILTIN_PLUGINS`
+/// Roblox Studio's built-in plugins (experimental): `RUSTUDIO_BUILTIN_PLUGINS`
 /// when set (`""` / `0` / `false` / `off` turns them off; `1` / `true` / `on`
 /// or a comma-separated list of plugin names turns them on), then saved, then
 /// off by default.
@@ -1154,7 +1154,7 @@ pub fn builtin_plugins() -> bool {
 
 /// Implementation choice for a duplicated tool: env var (`rustudio`|`roblox`,
 /// also `native`/`0`/`false` and `plugin`/`1`/`true`), then saved, then
-/// `ToolImpl::STUDIO 808`.
+/// `ToolImpl::Rustudio`.
 pub fn resolve_tool_impl(env: Option<&str>, saved: Option<&Value>) -> ToolImpl {
     match env {
         Some(v) => {
@@ -1171,15 +1171,15 @@ pub fn resolve_tool_impl(env: Option<&str>, saved: Option<&Value>) -> ToolImpl {
                 || v == "0"
                 || v.eq_ignore_ascii_case("false")
             {
-                ToolImpl::STUDIO 808
+                ToolImpl::Rustudio
             } else {
                 eprintln!("rustudio: unknown tool choice {v:?} (rustudio|roblox), using rustudio");
-                ToolImpl::STUDIO 808
+                ToolImpl::Rustudio
             }
         }
         None => match saved.and_then(Value::as_str) {
             Some(v) if v.eq_ignore_ascii_case("roblox") => ToolImpl::Roblox,
-            _ => ToolImpl::STUDIO 808,
+            _ => ToolImpl::Rustudio,
         },
     }
 }
@@ -1196,7 +1196,7 @@ pub fn use_roblox_tool(tool: BuiltinTool) -> bool {
     builtin_plugins() && builtin_tool_impl(tool) == ToolImpl::Roblox
 }
 
-/// Optional comma-separated filter from `STUDIO 808_BUILTIN_PLUGINS` (e.g.
+/// Optional comma-separated filter from `RUSTUDIO_BUILTIN_PLUGINS` (e.g.
 /// `AlignmentTool,TerrainEditor`). Returns `None` when all built-in plugins
 /// should load (`1` / `true` / `on` / saved setting).
 pub fn builtin_plugins_filter() -> Option<Vec<String>> {
@@ -1384,7 +1384,7 @@ pub enum Shown {
 static WEAK_GPU: std::sync::atomic::AtomicBool = std::sync::atomic::AtomicBool::new(false);
 
 /// Weak-GPU mode (rustudio-render gpu_caps.rs: software adapters, OpenGL,
-/// integrated GPUs, low-VRAM discrete GPUs, STUDIO 808_LOWEND=1): Graphics quality
+/// integrated GPUs, low-VRAM discrete GPUs, RUSTUDIO_LOWEND=1): Graphics quality
 /// defaults to Automatic, which then starts at its lowest level.
 pub fn set_weak_gpu(on: bool) {
     WEAK_GPU.store(on, std::sync::atomic::Ordering::Relaxed);
@@ -1613,7 +1613,7 @@ pub fn rotation_lock_mode_to_id(mode: u8) -> &'static str {
     }
 }
 
-/// Active rotation lock setting id (`STUDIO 808_ROTATION_LOCK` > saved > `"auto"`).
+/// Active rotation lock setting id (`RUSTUDIO_ROTATION_LOCK` > saved > `"auto"`).
 pub fn rotation_lock_id() -> &'static str {
     performance_value("rotation_lock")
 }
@@ -1868,7 +1868,7 @@ pub enum FpsLimit {
     Cap(f32),
 }
 
-/// The Editor frame limit mode from `STUDIO 808_PERF_FPS` or the saved setting
+/// The Editor frame limit mode from `RUSTUDIO_PERF_FPS` or the saved setting
 /// (defaults to `FpsLimit::Display`, matching the screen's refresh rate).
 pub fn fps_limit_mode() -> FpsLimit {
     let Some(v) = env("STUDIO 808_PERF_FPS").or_else(|| saved("fps")?.as_str().map(str::to_owned)) else {
@@ -1936,12 +1936,12 @@ pub fn resolve_addon_choice(env: Option<&str>, saved: Option<&Value>, default: &
     default.to_string()
 }
 
-/// Active UI theme addon id (`STUDIO 808_UI_THEME` > saved `addon_ui_theme` > `"rustudio.studio-dark"`).
+/// Active UI theme addon id (`RUSTUDIO_UI_THEME` > saved `addon_ui_theme` > `"rustudio.studio-dark"`).
 pub fn resolve_ui_theme(env: Option<&str>, saved: Option<&Value>) -> String {
     resolve_addon_choice(env, saved, DEFAULT_UI_THEME)
 }
 
-/// Active UI theme addon id (`STUDIO 808_UI_THEME`, then saved, then `"rustudio.studio-dark"`).
+/// Active UI theme addon id (`RUSTUDIO_UI_THEME`, then saved, then `"rustudio.studio-dark"`).
 pub fn addon_ui_theme() -> String {
     resolve_ui_theme(env("STUDIO 808_UI_THEME").as_deref(), saved("addon_ui_theme").as_ref())
 }
@@ -1955,7 +1955,7 @@ pub fn set_addon_ui_theme(id: &str) {
     );
 }
 
-/// Active script syntax theme id (`STUDIO 808_SCRIPT_THEME` > saved `addon_script_theme` > `"studio-settings"`).
+/// Active script syntax theme id (`RUSTUDIO_SCRIPT_THEME` > saved `addon_script_theme` > `"studio-settings"`).
 pub fn addon_script_theme() -> String {
     resolve_addon_choice(
         env("STUDIO 808_SCRIPT_THEME").as_deref(),
@@ -1973,7 +1973,7 @@ pub fn set_addon_script_theme(id: &str) {
     );
 }
 
-/// Active icon pack id (`STUDIO 808_ICON_PACK` > saved `addon_icon_pack` > `"default"`).
+/// Active icon pack id (`RUSTUDIO_ICON_PACK` > saved `addon_icon_pack` > `"default"`).
 pub fn addon_icon_pack() -> String {
     resolve_addon_choice(
         env("STUDIO 808_ICON_PACK").as_deref(),
@@ -1991,7 +1991,7 @@ pub fn set_addon_icon_pack(id: &str) {
     );
 }
 
-/// Active font pack id (`STUDIO 808_FONT_PACK` > saved `addon_font_pack` > `"default"`).
+/// Active font pack id (`RUSTUDIO_FONT_PACK` > saved `addon_font_pack` > `"default"`).
 pub fn addon_font_pack() -> String {
     resolve_addon_choice(
         env("STUDIO 808_FONT_PACK").as_deref(),
@@ -2009,7 +2009,7 @@ pub fn set_addon_font_pack(id: &str) {
     );
 }
 
-/// Active keymap preset id (`STUDIO 808_KEYMAP` > saved `addon_keymap` > `"default"`).
+/// Active keymap preset id (`RUSTUDIO_KEYMAP` > saved `addon_keymap` > `"default"`).
 pub fn addon_keymap() -> String {
     resolve_addon_choice(
         env("STUDIO 808_KEYMAP").as_deref(),
@@ -2433,7 +2433,7 @@ pub fn set_pointer_lock(enabled: bool) {
     POINTER_LOCK_ENABLED.store(enabled, std::sync::atomic::Ordering::Relaxed);
 }
 
-/// Number of simulated clients in Play (`--clients N` or `STUDIO 808_CLIENTS`).
+/// Number of simulated clients in Play (`--clients N` or `RUSTUDIO_CLIENTS`).
 /// 0 = unset (defaults to 1).
 static CLI_CLIENTS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(0);
 
@@ -2457,7 +2457,7 @@ pub fn clients() -> usize {
 }
 
 /// Simulated round-trip network latency in milliseconds (`--rtt MS` or
-/// `STUDIO 808_RTT_MS`). Unset = 0 ms (instant in-process delivery).
+/// `RUSTUDIO_RTT_MS`). Unset = 0 ms (instant in-process delivery).
 static CLI_RTT_MS: AtomicU64 = AtomicU64::new(u64::MAX);
 
 pub fn set_rtt_ms(ms: f64) {
@@ -2602,14 +2602,14 @@ mod tests {
         assert_eq!(resolve_local_assets(Some(""), Some(&json!("/a"))), None);
         assert_eq!(resolve_local_assets(Some("/b"), Some(&json!("/a"))), Some(PathBuf::from("/b")));
         // Built-in tool choices: default rustudio, env beats saved beats default.
-        assert_eq!(resolve_tool_impl(None, None), ToolImpl::STUDIO 808);
+        assert_eq!(resolve_tool_impl(None, None), ToolImpl::Rustudio);
         assert_eq!(resolve_tool_impl(None, Some(&json!("roblox"))), ToolImpl::Roblox);
-        assert_eq!(resolve_tool_impl(None, Some(&json!("rustudio"))), ToolImpl::STUDIO 808);
+        assert_eq!(resolve_tool_impl(None, Some(&json!("rustudio"))), ToolImpl::Rustudio);
         assert_eq!(resolve_tool_impl(Some("roblox"), Some(&json!("rustudio"))), ToolImpl::Roblox);
-        assert_eq!(resolve_tool_impl(Some("rustudio"), Some(&json!("roblox"))), ToolImpl::STUDIO 808);
+        assert_eq!(resolve_tool_impl(Some("rustudio"), Some(&json!("roblox"))), ToolImpl::Rustudio);
         assert_eq!(resolve_tool_impl(Some("1"), None), ToolImpl::Roblox);
-        assert_eq!(resolve_tool_impl(Some("0"), Some(&json!("roblox"))), ToolImpl::STUDIO 808);
-        assert_eq!(resolve_tool_impl(Some("bogus"), Some(&json!("roblox"))), ToolImpl::STUDIO 808);
+        assert_eq!(resolve_tool_impl(Some("0"), Some(&json!("roblox"))), ToolImpl::Rustudio);
+        assert_eq!(resolve_tool_impl(Some("bogus"), Some(&json!("roblox"))), ToolImpl::Rustudio);
     }
 
     #[test]
@@ -2713,7 +2713,7 @@ mod tests {
     #[test]
     fn harness_runs_never_load_the_saved_file() {
         // Runs a person drives read the user's file; harness runs (persist
-        // false) read nothing unless a file is named; STUDIO 808_DETERMINISTIC
+        // false) read nothing unless a file is named; RUSTUDIO_DETERMINISTIC
         // reads nothing at all.
         assert_eq!(file_for(true, false, None), Some(default_file()));
         assert_eq!(file_for(false, false, None), None);

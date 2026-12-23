@@ -2,7 +2,7 @@
 //!
 //! In live Team Create sessions, comments use Roblox Studio's native
 //! `AnnotationsService` + `WorkspaceAnnotation` protocol so pins, replies,
-//! edits, resolves, and deletes replicate two-way between STUDIO 808 and
+//! edits, resolves, and deletes replicate two-way between Rustudio and
 //! official Roblox Studio clients in real time.
 //!
 //! For offline/local `.rbxl` files without an active Team Create session,
@@ -588,7 +588,7 @@ pub fn toggle_resolved(doc: &mut Document, target: Ref, comment_id: u64) -> Opti
     Some(next)
 }
 
-/// Deletes `comment_id` from `target`. Removes the `_STUDIO 808Comments`
+/// Deletes `comment_id` from `target`. Removes the `_RustudioComments`
 /// attribute completely when the last comment is deleted.
 pub fn delete_comment(doc: &mut Document, target: Ref, comment_id: u64) -> bool {
     if !doc.exists(target) {
@@ -2059,7 +2059,7 @@ impl PartCommentsState {
     }
 
     // -------------------------------------------------------------------------
-    // Offline / local `.rbxl` fallback overlay (`_STUDIO 808Comments` attribute)
+    // Offline / local `.rbxl` fallback overlay (`_RustudioComments` attribute)
     // -------------------------------------------------------------------------
 
     fn draw_legacy_overlay(

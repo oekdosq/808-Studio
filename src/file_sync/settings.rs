@@ -1,7 +1,7 @@
 //! File Sync's settings (Argon's plugin settings, minus the server ones:
 //! rustudio reads the disk itself) and the projects remembered per place.
 //! Kept in `$XDG_CONFIG_HOME/rustudio/file-sync.json` for runs a person
-//! drives; `STUDIO 808_FILE_SYNC_SETTINGS=<file>` picks the file for any run.
+//! drives; `RUSTUDIO_FILE_SYNC_SETTINGS=<file>` picks the file for any run.
 //! Test and harness runs start from the defaults.
 
 use std::path::PathBuf;

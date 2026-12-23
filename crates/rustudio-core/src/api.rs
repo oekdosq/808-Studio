@@ -143,7 +143,7 @@ fn read_dump(path: &std::path::Path) -> Option<String> {
     std::fs::read_to_string(path).ok().or_else(built_in)
 }
 
-/// The dump's JSON text: `STUDIO 808_API_DUMP`, else api-dump.json beside the
+/// The dump's JSON text: `RUSTUDIO_API_DUMP`, else api-dump.json beside the
 /// executable or in the source tree, else the copy built in.
 pub fn dump_text() -> Option<String> {
     read_dump(&dump_path())

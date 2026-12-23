@@ -1,4 +1,4 @@
-//! Modular [`NativePlugin`] adapter for STUDIO 808's Animation Editor
+//! Modular [`NativePlugin`] adapter for Rustudio's Animation Editor
 //! (`AnimationClipEditor` 1:1 port).
 //!
 //! Runs inside [`crate::plugin_host::PluginHost`] using the same dock widget
@@ -397,7 +397,7 @@ fn now_secs() -> f64 {
 /// `UNIX_EPOCH` wall-clock timestamp against uptime.
 const TOAST_STAMP_SENTINEL: f64 = 0.0;
 
-/// Static manifest for STUDIO 808's modular Animation Editor plugin.
+/// Static manifest for Rustudio's modular Animation Editor plugin.
 pub const META: NativePluginMeta = NativePluginMeta {
     id: PLUGIN_ID,
     display_name: "Animation Editor",

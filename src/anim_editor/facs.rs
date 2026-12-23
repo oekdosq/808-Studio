@@ -1,4 +1,4 @@
-//! Complete Facial Animation / FaceControls (FACS) utilities for STUDIO 808's native
+//! Complete Facial Animation / FaceControls (FACS) utilities for Rustudio's native
 //! `AnimationClipEditor` (matching `Util/FacsUtils`, `FaceControlsEditorWindow`,
 //! `RigUtils.focusCameraOnFace`, and `Thunks/MergeBodyAndFacialAnimation`).
 

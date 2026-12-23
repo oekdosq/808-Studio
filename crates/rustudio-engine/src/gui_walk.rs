@@ -88,7 +88,7 @@ pub(super) fn text_bound(size: f32) -> f32 {
 ///   was before: "11111" in Montserrat Bold at 18 px is 31 px, five rounded
 ///   6.11 px advances would be 30.
 ///
-/// `STUDIO 808_TEXT_SUBPIXEL` set to `on`, `true` or `1` picks the pen.
+/// `RUSTUDIO_TEXT_SUBPIXEL` set to `on`, `true` or `1` picks the pen.
 pub(super) fn text_advance() -> egui::epaint::text::StudioAdvance {
     static PEN: std::sync::LazyLock<bool> = std::sync::LazyLock::new(|| {
         std::env::var("STUDIO 808_TEXT_SUBPIXEL").is_ok_and(|v| matches!(v.trim().to_ascii_lowercase().as_str(), "on" | "true" | "1"))

@@ -61,9 +61,9 @@ EOF
 chmod +x "$PKG/start.sh"
 
 cat >"$PKG/README-WEB.md" <<'EOF'
-# STUDIO 808 Web (Self-Hosted)
+# Rustudio Web (Self-Hosted)
 
-Run STUDIO 808 in any modern desktop or mobile browser.
+Run Rustudio in any modern desktop or mobile browser.
 
 ## Quick Start
 

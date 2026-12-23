@@ -1022,7 +1022,7 @@ mod linux {
                 ATOM,
                 INCR,
                 ROBLOX_STUDIO: ROBLOX_STUDIO_MIME.as_bytes(),
-                STUDIO 808_CLIPBOARD,
+                RUSTUDIO_CLIPBOARD,
             }
         }
 
@@ -1186,14 +1186,14 @@ mod linux {
         }
 
         fn read_selection(reader: &XWin, target: Atom, timeout: Duration) -> Option<Vec<u8>> {
-            let _ = reader.conn.delete_property(reader.win, reader.atoms.STUDIO 808_CLIPBOARD);
+            let _ = reader.conn.delete_property(reader.win, reader.atoms.RUSTUDIO_CLIPBOARD);
             reader
                 .conn
                 .convert_selection(
                     reader.win,
                     reader.atoms.CLIPBOARD,
                     target,
-                    reader.atoms.STUDIO 808_CLIPBOARD,
+                    reader.atoms.RUSTUDIO_CLIPBOARD,
                     Time::CURRENT_TIME,
                 )
                 .ok()?;
@@ -1237,7 +1237,7 @@ mod linux {
                     }
                     Some(Event::PropertyNotify(ev)) if incr_mode => {
                         if ev.window != reader.win
-                            || ev.atom != reader.atoms.STUDIO 808_CLIPBOARD
+                            || ev.atom != reader.atoms.RUSTUDIO_CLIPBOARD
                             || ev.state != Property::NEW_VALUE
                         {
                             continue;
@@ -1247,7 +1247,7 @@ mod linux {
                             .get_property(
                                 true,
                                 reader.win,
-                                reader.atoms.STUDIO 808_CLIPBOARD,
+                                reader.atoms.RUSTUDIO_CLIPBOARD,
                                 AtomEnum::ANY,
                                 0,
                                 u32::MAX / 4,
@@ -1720,7 +1720,7 @@ mod tests {
             assert_eq!(out.stdout, bytes, "wl-paste payload mismatch");
 
             // Now publish a >512 KiB payload from an external process (`wl-copy`)
-            // and verify STUDIO 808 reads it back verbatim.
+            // and verify Rustudio reads it back verbatim.
             let big: Vec<u8> = (0..(600 * 1024)).map(|i| (i % 251) as u8).collect();
             let mut child = std::process::Command::new("wl-copy")
                 .args(["-t", ROBLOX_STUDIO_MIME])

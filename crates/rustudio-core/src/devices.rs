@@ -391,7 +391,7 @@ pub fn display_size_for(form: Form, platform: Platform, size: [u32; 2], resoluti
 // ------------------------------------------------------------ frame art
 
 /// The six kinds of device frame Studio draws (its art is Roblox's;
-/// STUDIO 808 draws its own from these measurements).
+/// Rustudio draws its own from these measurements).
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 pub enum FrameFamily {
     HomeButtonIphone,
@@ -743,7 +743,7 @@ pub fn validate(d: &Device, others: &[Device]) -> Result<(), String> {
 }
 
 /// Custom devices and the Standard devices hidden from the lists
-/// (`devices.json` in STUDIO 808's config folder).
+/// (`devices.json` in Rustudio's config folder).
 #[derive(Clone, Debug, Default, PartialEq)]
 pub struct CustomDevices {
     pub devices: Vec<Device>,

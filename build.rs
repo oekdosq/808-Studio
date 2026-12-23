@@ -193,13 +193,13 @@ fn git_sha() {
             .map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string())
     };
     if let Some(sha) = git(&["rev-parse", "--short=10", "HEAD"]) {
-        println!("cargo:rustc-env=STUDIO 808_GIT_SHA={sha}");
+        println!("cargo:rustc-env=RUSTUDIO_GIT_SHA={sha}");
     }
     // The Linux IPA launcher supplies HEAD even when the branch is packed.
     // Watching a missing loose ref would invalidate every cached iOS build.
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("ios") {
-        println!("cargo:rerun-if-env-changed=STUDIO 808_IOS_HEAD");
-        if std::env::var_os("STUDIO 808_IOS_HEAD").is_some() {
+        println!("cargo:rerun-if-env-changed=RUSTUDIO_IOS_HEAD");
+        if std::env::var_os("RUSTUDIO_IOS_HEAD").is_some() {
             return;
         }
     }

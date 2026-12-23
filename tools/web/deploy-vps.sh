@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Deploy or update STUDIO 808 Web on an Ubuntu VPS (Vultr / Hetzner / DO / Linode)
+# Deploy or update Rustudio Web on an Ubuntu VPS (Vultr / Hetzner / DO / Linode)
 # behind Cloudflare Tunnel.
 
 # Usage:
@@ -13,8 +13,8 @@
 #   sudo tools/web/deploy-vps.sh --release v0.11.4
 set -euo pipefail
 
-REPO="${STUDIO 808_GITHUB_REPO:-rustudio-org/rustudio}"
-INSTALL_DIR="${STUDIO 808_WEB_DIR:-/opt/rustudio-web}"
+REPO="${RUSTUDIO_GITHUB_REPO:-rustudio-org/rustudio}"
+INSTALL_DIR="${RUSTUDIO_WEB_DIR:-/opt/rustudio-web}"
 
 usage() {
   cat <<EOF
@@ -166,7 +166,7 @@ EOF
 
     echo "==> Deploying ${TAG} on ${HOST}"
     ssh -o BatchMode=yes "$HOST" \
-      "STUDIO 808_GITHUB_REPO=$(printf '%q' "$REPO") STUDIO 808_WEB_DIR=$(printf '%q' "$INSTALL_DIR") bash -s -- --release $(printf '%q ' "$TAG" "${EXTRA_FLAGS[@]}")" \
+      "RUSTUDIO_GITHUB_REPO=$(printf '%q' "$REPO") RUSTUDIO_WEB_DIR=$(printf '%q' "$INSTALL_DIR") bash -s -- --release $(printf '%q ' "$TAG" "${EXTRA_FLAGS[@]}")" \
       < "$ROOT/tools/web/deploy-vps.sh"
     echo "==> Deployed ${TAG} successfully to ${HOST}"
     ;;

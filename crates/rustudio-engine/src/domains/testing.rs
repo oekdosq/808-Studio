@@ -21,8 +21,8 @@
 //!   objects (TestCase, TestResult, TestSuite, TestFailure, TestRunResult)
 //!   answer from what they carry.
 //! - StudioTestService: GetTestArgs / EndTest drive a headless test run
-//!   (STUDIO 808_TEST_ARGS in, EndTest stops Play and writes
-//!   STUDIO 808_TEST_RESULT); AddPlayers / CanLeaveTest / LeaveTest give
+//!   (RUSTUDIO_TEST_ARGS in, EndTest stops Play and writes
+//!   RUSTUDIO_TEST_RESULT); AddPlayers / CanLeaveTest / LeaveTest give
 //!   Studio's errors outside a server + clients session (rustudio has none).
 //! - DebuggerManager / ScriptDebugger / DebuggerBreakpoint / DebuggerWatch
 //!   (testing_debug.rs): Studio's legacy script debugger, which no longer

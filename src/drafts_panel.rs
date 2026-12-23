@@ -1,6 +1,6 @@
 //! Native dockable Team Create Drafts panel and colored line-diff viewer.
 //!
-//! Styled after STUDIO 808's Character Creator chrome: flat `PANEL`/`PANEL_DARK`
+//! Styled after Rustudio's Character Creator chrome: flat `PANEL`/`PANEL_DARK`
 //! surfaces, `1px DIVIDER` hairlines, Tabler vector icons, and compact rows.
 
 use std::collections::HashSet;

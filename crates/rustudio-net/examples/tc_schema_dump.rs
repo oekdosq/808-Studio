@@ -1,4 +1,4 @@
-//! Offline: what a captured join stream (STUDIO 808_TC_STREAM_OUT format) says
+//! Offline: what a captured join stream (RUSTUDIO_TC_STREAM_OUT format) says
 //! about some classes. Prints each class's replicated properties and wire
 //! types, the props the server's own NewObject carried for the first instance
 //! of the class, and SET_GLOBALS' service table with the services that never

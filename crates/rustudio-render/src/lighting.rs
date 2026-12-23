@@ -13,7 +13,7 @@ use rustudio_core::mech;
 use crate::render::{mat_cols, Globals, LightRaw};
 use crate::scene::{enum_u32, f32_of, vec3_of, xform_of};
 
-/// STUDIO 808_SHADE_DEBUG: one view (`albedo`), or views by run time
+/// RUSTUDIO_SHADE_DEBUG: one view (`albedo`), or views by run time
 /// (`light@80,local@85,sun@90`: each from that many seconds after start).
 fn shade_debug() -> Option<String> {
     static START: std::sync::OnceLock<rustudio_core::time::Instant> = std::sync::OnceLock::new();
@@ -32,7 +32,7 @@ fn shade_debug() -> Option<String> {
     cur
 }
 
-/// STUDIO 808_LIGHT_OVERRIDE (lighting checks): `Brightness=0;Ambient=128,128,128;nolocal;nopost;noatmos`
+/// RUSTUDIO_LIGHT_OVERRIDE (lighting checks): `Brightness=0;Ambient=128,128,128;nolocal;nopost;noatmos`
 /// overrides Lighting properties (numbers, or colours as 0–255 r,g,b) and
 /// drops local lights / post effects / the Atmosphere, in any mode.
 fn light_overrides() -> &'static Vec<(String, String)> {
@@ -664,7 +664,7 @@ pub fn globals(
         sun_casc: [[[0.0; 4]; 4]; 4],
         sun_sphere: [[0.0; 4]; 4],
         sun_rect: [[0.0; 4]; 4],
-        // x: Sky.StarCount (0 when hidden or 0); z: STUDIO 808_SHADE_DEBUG.
+        // x: Sky.StarCount (0 when hidden or 0); z: RUSTUDIO_SHADE_DEBUG.
         sky_rot: [
             star_count,
             fx.blur,

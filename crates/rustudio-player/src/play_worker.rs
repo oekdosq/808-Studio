@@ -18,7 +18,7 @@ use local_clients::{
     ClientCmd, ClientInitCfg, ClientInputFrame, ClientPublishedFrame, LocalClientWorker,
 };
 
-/// Opt-in, zero-overhead stall diagnostic gated by `STUDIO 808_STALL_TRACE=<path>`.
+/// Opt-in, zero-overhead stall diagnostic gated by `RUSTUDIO_STALL_TRACE=<path>`.
 /// When the env var is unset or empty, `enabled()` is a single `LazyLock` check
 /// with zero allocations, zero syscalls, and zero clock reads on hot paths.
 pub(super) mod stall_trace {
@@ -335,7 +335,7 @@ mod tests {
         assert_eq!((first.1, second.1), (13, 14));
     }
 
-    /// A `--fixed-dt` replay with the worker (STUDIO 808_PLAY_WORKER=1) steps
+    /// A `--fixed-dt` replay with the worker (RUSTUDIO_PLAY_WORKER=1) steps
     /// the same simulation as the direct path: every display joins its
     /// step, the worker knows the fixed step, and no step is skipped.
     #[test]
@@ -1586,7 +1586,7 @@ pub(crate) struct ThreadedPlay {
     /// `game:Shutdown()` so `threaded_step` can run `stop_play(host)` while
     /// `main.play` (`saved_doc` / `saved_cam`) is still intact.
     leave_requested: bool,
-    /// Opt-in `STUDIO 808_STALL_TRACE` timestamps for Main client-frame staleness.
+    /// Opt-in `RUSTUDIO_STALL_TRACE` timestamps for Main client-frame staleness.
     stall_last_main_at: Option<rustudio_core::time::Instant>,
     stall_last_client_apply_at: Option<rustudio_core::time::Instant>,
     stall_last_emit_at: Option<rustudio_core::time::Instant>,
@@ -2955,7 +2955,7 @@ pub(crate) fn parallel_clients_enabled(
 }
 
 impl Game {
-    /// On for Play and Run; `STUDIO 808_PLAY_WORKER=0` steps on the main
+    /// On for Play and Run; `RUSTUDIO_PLAY_WORKER=0` steps on the main
     /// thread. A `--fixed-dt` replay steps directly unless it is set to 1:
     /// the worker's GUI boxes reach scripts a step later than direct ones.
     pub fn use_gameplay_worker(&self) -> bool {
@@ -4820,7 +4820,7 @@ impl Game {
     }
 
     /// The worker's engine calls from Lua (the bench's `api`, slowest first),
-    /// and its STUDIO 808_API_SITES file.
+    /// and its RUSTUDIO_API_SITES file.
     pub(crate) fn worker_api_profile(&self, frames: f64) -> Option<serde_json::Value> {
         let threaded = self.play_thread.as_ref()?;
         let mut merged: std::collections::HashMap<String, (f64, u64)> = Default::default();

@@ -11,7 +11,7 @@
 //!   (and a terrain-config byte); Studio's StudioAppSettings.json serves it
 //!   True, so Studio says "Beta is not enabled" before any argument check.
 //!   rustudio does the same unless the beta is switched on
-//!   (`STUDIO 808_TERRAIN_ASYNC_BETA=1`; tests use `set_async_beta`).
+//!   (`RUSTUDIO_TERRAIN_ASYNC_BETA=1`; tests use `set_async_beta`).
 //! - Argument checks and their messages, in Studio's order (its argument
 //!   parser): Region3, resolution (a power of 2 in 4…8388608), region size
 //!   (non-empty, at most TerrainMaxBufferSizeBytes voxels), 1…4 channel ids,

@@ -4227,7 +4227,7 @@ impl Game {
         if !bg_server {
             self.maybe_begin_pixel_inspect(rect, rrect, size, &lights, &[]);
         }
-        // (STUDIO 808_NO_FX leaves them out, to measure their cost.)
+        // (RUSTUDIO_NO_FX leaves them out, to measure their cost.)
         if self.renderer.is_some() && !env_no_fx() {
             let fx_dt = std::mem::take(&mut self.effects_accum_dt);
             let doc_dir = self.doc.path.as_ref().and_then(|p| p.parent()).map(|p| p.to_path_buf());
@@ -4346,7 +4346,7 @@ impl Game {
         // GUIs over the 3D view: ScreenGuis (the player's while playing,
         // StarterGui's while editing), SurfaceGuis and BillboardGuis.
         // Effects share these batches with world GUIs. Clear every frame,
-        // including when Show UI / STUDIO 808_NO_GUI skips Gui::draw; otherwise
+        // including when Show UI / RUSTUDIO_NO_GUI skips Gui::draw; otherwise
         // live particles and beams accumulate all previous frames' geometry.
         self.gui.world_batches.clear();
         self.gui.begin_vram_frame();
@@ -4405,7 +4405,7 @@ impl Game {
             let Game { doc, cam, assets, play, gui, game_grab, fixed_dt, show_core_gui, .. } = self;
             let show_core_gui = *show_core_gui;
             gui.hide_core_gui = !show_core_gui;
-            // (STUDIO 808_NO_GUI hides every GUI, to tell GUI from 3D in tests.)
+            // (RUSTUDIO_NO_GUI hides every GUI, to tell GUI from 3D in tests.)
             // Always run `gui.draw` even when an unfocused multi-window Server
             // viewport reuses its cached 3D frame (`!has_pending`): Humanoid
             // overhead nameplates and AlwaysOnTop BillboardGuis paint as 2D
@@ -4432,7 +4432,7 @@ impl Game {
                     },
                 );
                 if let Some(v) = &device {
-                    // A disc per finger while LeftAlt is held (STUDIO 808's own
+                    // A disc per finger while LeftAlt is held (Rustudio's own
                     // look for Studio's markers: about 46 points across).
                     let o = egui::vec2(v.safe.left, v.safe.top + mech::GUI_TOP_INSET);
                     let r = mech::TOUCH_MARKER_SIZE / 2.0;

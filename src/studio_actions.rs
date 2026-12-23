@@ -1510,7 +1510,7 @@ impl Editor {
         }
 
         // switch window to main viewport when playtesting
-        // (the dock lives on STUDIO 808App, which consumes this flag in ui())
+        // (the dock lives on RustudioApp, which consumes this flag in ui())
         self.switch_to_viewport = true;
     }
 
@@ -2268,7 +2268,7 @@ mod weld_tool_tests {
     fn weld_tool_matches_studio_constraint_tool_behavior() {
         let ctx = egui::Context::default();
         rustudio_engine::theme::apply(&ctx);
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx,
             None,
             None,
@@ -2342,7 +2342,7 @@ mod weld_tool_tests {
     fn constraint_falls_back_to_native_when_builtin_plugins_enabled_but_unloaded() {
         let ctx = egui::Context::default();
         rustudio_engine::theme::apply(&ctx);
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx,
             None,
             None,
@@ -2380,7 +2380,7 @@ mod weld_tool_tests {
     fn wireframe_action_is_enabled_and_toggles() {
         let ctx = egui::Context::default();
         rustudio_engine::theme::apply(&ctx);
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx,
             None,
             None,
@@ -2402,7 +2402,7 @@ mod weld_tool_tests {
     fn focus_selection_switches_camera_to_orbit_mode() {
         let ctx = egui::Context::default();
         rustudio_engine::theme::apply(&ctx);
-        let mut app = crate::app::STUDIO 808App::new_in(
+        let mut app = crate::app::RustudioApp::new_in(
             &ctx,
             None,
             None,

@@ -1232,7 +1232,7 @@ pub fn r15_clothing_base(base: &Base, key: &str, part_name: &str) -> Option<Arc<
     b
 }
 
-/// STUDIO 808_SKIN_CPU=1: deform on the CPU and re-upload (the old path,
+/// RUSTUDIO_SKIN_CPU=1: deform on the CPU and re-upload (the old path,
 /// kept for comparison and for machines without compute).
 pub fn cpu_skinning() -> bool {
     static CPU: std::sync::OnceLock<bool> = std::sync::OnceLock::new();

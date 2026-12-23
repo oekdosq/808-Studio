@@ -1,4 +1,4 @@
-//! Native QUIC link layer for private STUDIO 808 playtesting.
+//! Native QUIC link layer for private Rustudio playtesting.
 //!
 //! Security model:
 //! - Each [`Listener`] generates an ephemeral self-signed TLS 1.3 certificate and a
@@ -70,7 +70,7 @@ const RUNTIME_FLUSH_TIMEOUT: Duration = Duration::from_millis(250);
 /// Brief window after `endpoint.close()` so `CONNECTION_CLOSE` frames leave the UDP socket.
 const ENDPOINT_CLOSE_DRAIN_TIMEOUT: Duration = Duration::from_millis(30);
 
-/// ALPN identifier isolating STUDIO 808 playtest QUIC connections.
+/// ALPN identifier isolating Rustudio playtest QUIC connections.
 const ALPN_PROTO: &[u8] = b"rustudio-play-v1";
 /// Fixed synthetic SNI used for the ephemeral self-signed certificate (RFC 2606 `.invalid`).
 const SERVER_SNI: &str = "rustudio-play.invalid";

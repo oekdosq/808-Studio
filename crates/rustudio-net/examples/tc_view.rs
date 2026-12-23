@@ -6,7 +6,7 @@
 //! instance count, decode errors and the first levels of the tree. No network.
 //!
 //!   cargo run --release --offline -p rustudio-net --example tc_view -- STREAM.bin [DEPTH]
-//! Set STUDIO 808_SNAPSHOT_OUT to export the replayed model without a live join.
+//! Set RUSTUDIO_SNAPSHOT_OUT to export the replayed model without a live join.
 use rustudio_net::model::LiveModel;
 use rustudio_net::replicator::{split_stream, Decoder};
 

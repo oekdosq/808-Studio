@@ -1,6 +1,6 @@
 //! Lightweight WASM stubs for native-only `rustudio` subsystems (plugins,
 //! Roblox cloud/account sync, Team Create, MCP server, local project sync,
-//! CLI selftest/update/hyprland) so the real 1:1 desktop `STUDIO 808App` UI
+//! CLI selftest/update/hyprland) so the real 1:1 desktop `RustudioApp` UI
 //! compiles directly to `wasm32-unknown-unknown`.
 
 use std::path::PathBuf;
@@ -878,7 +878,7 @@ impl Editor {
                 );
                 ui.add_space(6.0);
                 ui.label(
-                    "Joining a live Team Create session from STUDIO 808 Web runs RUPP + QUIC v1 + \
+                    "Joining a live Team Create session from Rustudio Web runs RUPP + QUIC v1 + \
                      TLS 1.3 directly in your browser over the local WebSocket-to-UDP relay. \
                      Using an unofficial client may risk account moderation or sync issues \
                      compared to opening a local copy.",

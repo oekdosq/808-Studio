@@ -145,9 +145,9 @@ pub struct RegisteredSnippetPack {
 pub struct DiscoveryConfig {
     /// True for interactive runs driven by a user (`layout_store::enabled` on Desktop, `true` on Web).
     pub interactive: bool,
-    /// True when `STUDIO 808_DETERMINISTIC` is set.
+    /// True when `RUSTUDIO_DETERMINISTIC` is set.
     pub deterministic: bool,
-    /// True when `--no-addons` or `STUDIO 808_NO_ADDONS=1` disables all user addons.
+    /// True when `--no-addons` or `RUSTUDIO_NO_ADDONS=1` disables all user addons.
     pub no_addons: bool,
     /// True when `--with-addons` explicitly opts into user addons even in deterministic/harness runs.
     pub with_addons: bool,
@@ -210,7 +210,7 @@ impl DiscoveryConfig {
     }
 }
 
-/// Returns true if `STUDIO 808_NO_ADDONS` env value requests disabling user addons.
+/// Returns true if `RUSTUDIO_NO_ADDONS` env value requests disabling user addons.
 pub fn env_disables_addons(val: Option<&str>) -> bool {
     match val.map(str::trim) {
         Some(v) if !v.is_empty() => {
@@ -220,7 +220,7 @@ pub fn env_disables_addons(val: Option<&str>) -> bool {
     }
 }
 
-/// Default user addons folder (`STUDIO 808_ADDONS_DIR` if set and non-empty,
+/// Default user addons folder (`RUSTUDIO_ADDONS_DIR` if set and non-empty,
 /// else `rustudio_core::paths::addons()`).
 pub fn default_addons_dir() -> PathBuf {
     #[cfg(not(target_arch = "wasm32"))]

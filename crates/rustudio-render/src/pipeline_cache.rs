@@ -13,7 +13,7 @@
 //! device here); every pipeline descriptor passes [`current`] as its
 //! `cache`. wgpu checks the blob's header (adapter, driver version) and
 //! starts empty when it doesn't match (`fallback`), so a driver update
-//! costs one slow start, not a crash. `STUDIO 808_NO_PIPELINE_CACHE=1`
+//! costs one slow start, not a crash. `RUSTUDIO_NO_PIPELINE_CACHE=1`
 //! turns it off.
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering};

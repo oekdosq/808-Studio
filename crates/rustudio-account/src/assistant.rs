@@ -1327,8 +1327,8 @@ mod tests {
             quota.next_reset_eligible_time
         );
 
-        let place_id = std::env::var("STUDIO 808_TEST_PLACE_ID")
-            .expect("set STUDIO 808_TEST_PLACE_ID for the live probe")
+        let place_id = std::env::var("RUSTUDIO_TEST_PLACE_ID")
+            .expect("set RUSTUDIO_TEST_PLACE_ID for the live probe")
             .parse::<u64>().expect("expected a numeric place ID");
         let threads = list_cloud_threads(&session, place_id, 5);
         println!("Cloud threads for place: {:?}", threads.map(|v| v.to_string()));

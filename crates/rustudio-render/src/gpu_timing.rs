@@ -1,4 +1,4 @@
-//! STUDIO 808_GPU_TIMING=1: GPU time per pass group, from timestamp queries.
+//! RUSTUDIO_GPU_TIMING=1: GPU time per pass group, from timestamp queries.
 //!
 //! `begin(device, encoder)` writes a timestamp; each `mark(encoder, label)`
 //! writes another and books the GPU time since the previous one to `label`.

@@ -1,5 +1,5 @@
 //! Studio Settings across a restart (tests/studio_settings.rs runs this
-//! twice on one settings file, STUDIO 808_STUDIO_SETTINGS):
+//! twice on one settings file, RUSTUDIO_STUDIO_SETTINGS):
 //! - `write`: File > Studio Settings, then real clicks and typing in the
 //!   dialog (untick Scroll Towards Cursor Position, Camera Speed 3, the
 //!   Selection page's Selection Line Thickness 4), Close, plus two values

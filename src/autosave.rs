@@ -2,7 +2,7 @@
 //!
 //! Periodically snapshots dirty documents into a dedicated AutoSaves folder
 //! (`$XDG_STATE_HOME/rustudio/AutoSaves` on Linux, `Application Support/rustudio/AutoSaves`
-//! on macOS, `%LOCALAPPDATA%\rustudio\AutoSaves` on Windows, or `STUDIO 808_AUTOSAVE_DIR`)
+//! on macOS, `%LOCALAPPDATA%\rustudio\AutoSaves` on Windows, or `RUSTUDIO_AUTOSAVE_DIR`)
 //! without ever silently overwriting the user's working `.rbxl` / `.rbxlx` file.
 //!
 //! Design properties:
@@ -374,8 +374,8 @@ impl AutoSaveState {
 }
 
 /// Whether local autosave is active for this run (plain interactive runs,
-/// or explicitly opted in with `STUDIO 808_AUTOSAVE_DIR`; disabled by
-/// `STUDIO 808_NO_AUTOSAVE=1`).
+/// or explicitly opted in with `RUSTUDIO_AUTOSAVE_DIR`; disabled by
+/// `RUSTUDIO_NO_AUTOSAVE=1`).
 pub fn is_enabled_for_run(harness: &Harness) -> bool {
     if cfg!(target_arch = "wasm32") {
         return false;
@@ -397,7 +397,7 @@ pub fn autosave_dir() -> PathBuf {
     rustudio_core::paths::autosaves()
 }
 
-/// Effective autosave interval from Studio Settings (or `STUDIO 808_AUTOSAVE_INTERVAL_SECS` override).
+/// Effective autosave interval from Studio Settings (or `RUSTUDIO_AUTOSAVE_INTERVAL_SECS` override).
 pub fn autosave_interval() -> Duration {
     if let Ok(raw) = std::env::var("STUDIO 808_AUTOSAVE_INTERVAL_SECS") {
         if let Ok(secs) = raw.trim().parse::<u64>() {

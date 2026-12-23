@@ -1,5 +1,5 @@
 //! The asset report (round 23): every image and mesh a place's properties
-//! name, and whether rustudio shows it. `STUDIO 808_ASSET_REPORT=FILE` writes
+//! name, and whether rustudio shows it. `RUSTUDIO_ASSET_REPORT=FILE` writes
 //! it as JSON at each harness screenshot; tools/fidelity puts it in the
 //! place's report so a texture that stops loading shows up.
 //!
@@ -107,7 +107,7 @@ impl Game {
         json!({ "summary": summary, "ids": rows })
     }
 
-    /// STUDIO 808_ASSET_REPORT: write the report (called at each harness shot).
+    /// RUSTUDIO_ASSET_REPORT: write the report (called at each harness shot).
     pub fn write_asset_report(&self) {
         let Some(path) = std::env::var_os("STUDIO 808_ASSET_REPORT") else { return };
         let r = self.asset_report();

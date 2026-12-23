@@ -693,7 +693,7 @@ pub struct Globals {
     pub ssao: [f32; 4],
     pub dof: [f32; 4],
     /// Render tuning: x shading detail (2 high, 1 medium, 0 low), y 1 =
-    /// STUDIO 808_PROBE_FLAT (a flat colour from every part, measuring the
+    /// RUSTUDIO_PROBE_FLAT (a flat colour from every part, measuring the
     /// raster's cost without the shading), z the terrain probe, w Automatic.
     pub perf: [f32; 4],
     /// Studio's low-quality ambient terms with the environment cubes
@@ -3860,11 +3860,11 @@ fn morton(c: [i32; 3]) -> u64 {
     spread(o(c[0])) | spread(o(c[1])) << 1 | spread(o(c[2])) << 2
 }
 
-/// Culling stages switched off, for diagnosis: STUDIO 808_CULL_OFF=LIST, and
-/// STUDIO 808_CULL_OFF_FILE=PATH, the same list read from PATH each frame
+/// Culling stages switched off, for diagnosis: RUSTUDIO_CULL_OFF=LIST, and
+/// RUSTUDIO_CULL_OFF_FILE=PATH, the same list read from PATH each frame
 /// while it exists (one view compared with and without a stage in one
 /// run). LIST: occlusion, frustum, lod, distance, or all.
-/// STUDIO 808_NO_OCCLUSION=1 is `occlusion`.
+/// RUSTUDIO_NO_OCCLUSION=1 is `occlusion`.
 #[derive(Clone, Copy, Default)]
 struct CullOff {
     occlusion: bool,
@@ -6163,7 +6163,7 @@ struct ViewportPipelines {
     opaque_low: Option<[[std::sync::OnceLock<wgpu::RenderPipeline>; 2]; 2]>,
     /// fs_part_enc specialised (shader.wgsl SPEC_*) for runs of untextured,
     /// non-glass/water/ForceField parts in a frame without a debug view:
-    /// [cull back, two-sided]. Built eagerly when STUDIO 808_SPEC_PIPELINE is set.
+    /// [cull back, two-sided]. Built eagerly when RUSTUDIO_SPEC_PIPELINE is set.
     opaque_plain: Option<[wgpu::RenderPipeline; 2]>,
     /// Whether plain opaque runs may use background-compiled `plain_spec`
     /// pipelines specialised to the frame's globals.
@@ -6457,12 +6457,12 @@ impl ViewportPipelines {
         // The debug views stay compiled in: without them ANV fuses some of
         // the lighting's shared products differently (one test-place pixel's
         // green rounded a step lower, deterministically); with them every
-        // pixel is the generic program's. (STUDIO 808_SPEC_KEEP=t,k keeps
+        // pixel is the generic program's. (RUSTUDIO_SPEC_KEEP=t,k keeps
         // those paths too: a diagnostic.)
         let keep = std::env::var("STUDIO 808_SPEC_KEEP").unwrap_or_default();
         let flag = |c: char| if keep.contains(c) { 1.0 } else { 0.0 };
         let plain = [("SPEC_TEXTURED", flag('t')), ("SPEC_SPECIAL_KINDS", flag('k')), ("SPEC_DEBUG_VIEWS", 1.0)];
-        // Eager opaque_plain when STUDIO 808_SPEC_PIPELINE is explicitly set;
+        // Eager opaque_plain when RUSTUDIO_SPEC_PIPELINE is explicitly set;
         // otherwise desktop non-ANV/non-GL viewports compile `plain_spec`
         // lazily on a worker thread via `plain_for` (zero startup stall).
         let plain_spec_enabled = probe_bgl.is_none() && spec_pipelines_for(device);
@@ -7338,7 +7338,7 @@ impl ViewportPipelines {
     }
 }
 
-/// STUDIO 808_SPEC_PIPELINE: force eager specialised fs_part pipelines even on
+/// RUSTUDIO_SPEC_PIPELINE: force eager specialised fs_part pipelines even on
 /// adapters where they are skipped by default.
 fn spec_pipelines_forced() -> bool {
     static ON: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
@@ -7348,7 +7348,7 @@ fn spec_pipelines_forced() -> bool {
 /// Whether plain opaque runs should use specialised fs_part pipelines
 /// (shader.wgsl SPEC_*). On by default on desktop non-GL backends except
 /// Intel Mesa ANV (where FMA fusion rounds one test-place pixel by 1/255).
-/// STUDIO 808_NO_SPEC_PIPELINE disables; STUDIO 808_SPEC_PIPELINE forces on.
+/// RUSTUDIO_NO_SPEC_PIPELINE disables; RUSTUDIO_SPEC_PIPELINE forces on.
 fn spec_pipelines_for(device: &wgpu::Device) -> bool {
     static OFF: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     if *OFF.get_or_init(|| std::env::var_os("STUDIO 808_NO_SPEC_PIPELINE").is_some()) {
@@ -16445,7 +16445,7 @@ impl Renderer {
 /// per texel, whatever the order, so the result is the full redraw's. Studio
 /// keeps its cascades too (tiled depth cache); on a low-end laptop
 /// Place B redrew 1.3M static caster triangles a frame, Studio's Play drew
-/// 60-68k (stats().ShadowsTriangleCount). STUDIO 808_SHADOW_CACHE=0: off.
+/// 60-68k (stats().ShadowsTriangleCount). RUSTUDIO_SHADOW_CACHE=0: off.
 struct SunCache {
     enabled: bool,
     max_entries: usize,
@@ -16761,7 +16761,7 @@ impl SunCache {
     }
 }
 
-/// STUDIO 808_DRAW_TOP=N: every N frames, print the meshes with the most
+/// RUSTUDIO_DRAW_TOP=N: every N frames, print the meshes with the most
 /// triangles drawn per frame, per pass (a measurement switch).
 mod draw_top {
     use std::cell::RefCell;

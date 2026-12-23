@@ -297,7 +297,7 @@ pub struct FaceVertex {
 /// Contact A of a pair (GEOM §1.2): the lower class; for equal classes the smaller
 /// u64 at prim (not identified, GEOM Open 6) — taken as the part's creation
 /// order (fitted: stack3 tick 3 matches Studio to 1e-5 only with the plate, created
-/// first, as A; STUDIO 808_SOLVER_PAIR_A=high flips it).
+/// first, as A; RUSTUDIO_SOLVER_PAIR_A=high flips it).
 pub fn first_is_a(s1: &Shape, s2: &Shape, c1: u64, c2: u64) -> bool {
     static HIGH: std::sync::OnceLock<bool> = std::sync::OnceLock::new();
     let high = *HIGH.get_or_init(|| std::env::var("STUDIO 808_SOLVER_PAIR_A").is_ok_and(|v| v == "high"));
@@ -710,7 +710,7 @@ fn reduce(p: &mut [PPt], off: f32, thr: f32, sel: &mut [usize; 4]) -> usize {
         let s = q.x[2] - off;
         if s <= thr {
             q.flag = true;
-            // STUDIO 808_SOLVER_REDUCE_TIE=1 (diagnostic, LOOSE-3 item 2): depths compared as equal.
+            // RUSTUDIO_SOLVER_REDUCE_TIE=1 (diagnostic, LOOSE-3 item 2): depths compared as equal.
             if s <= lo || reduce_tie() {
                 lo = s;
                 i0 = Some(i);

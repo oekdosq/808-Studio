@@ -11,7 +11,7 @@
 //! (the harness writes no picture, only the log and frame times).
 //!
 //! Frames are paced at 60 Hz (a display's vsync, which a windowed test run
-//! gets from gamescope), or at `STUDIO 808_HEADLESS_HZ`, except under --bench
+//! gets from gamescope), or at `RUSTUDIO_HEADLESS_HZ`, except under --bench
 //! without it, which measures unpaced.
 //!
 //! `--device-scale S` draws at a device pixel scale, as a Roblox client on a
@@ -150,7 +150,7 @@ pub fn run<A: eframe::App>(
     let mut app = make(&ctx, rs.clone());
     let start = Instant::now();
     let sim_start = rustudio_core::sim_clock::now();
-    // STUDIO 808_HEADLESS_HZ: another display rate (a 144 Hz monitor's vsync).
+    // RUSTUDIO_HEADLESS_HZ: another display rate (a 144 Hz monitor's vsync).
     let hz = std::env::var("STUDIO 808_HEADLESS_HZ")
         .ok()
         .and_then(|v| v.parse::<f64>().ok())
@@ -306,7 +306,7 @@ pub fn run<A: eframe::App>(
 }
 
 /// The interactive window presents in mailbox mode (Settings > rustudio >
-/// Performance > Presentation, `STUDIO 808_PERF_PRESENT=fifo` forces Fifo).
+/// Performance > Presentation, `RUSTUDIO_PERF_PRESENT=fifo` forces Fifo).
 pub fn interactive_mailbox() -> bool {
     rustudio_core::rustudio_settings::performance_value("present") != "fifo"
 }
@@ -390,7 +390,7 @@ pub fn wgpu_options(bench_mode: bool) -> egui_wgpu::WgpuConfiguration {
                 if !rustudio_render::gpu_caps::skip_depth_clip_control(&adapter_info) {
                     d.required_features |= adapter.features() & egui_wgpu::wgpu::Features::DEPTH_CLIP_CONTROL;
                 }
-                // STUDIO 808_GPU_TIMING: timestamp queries (gpu_timing.rs).
+                // RUSTUDIO_GPU_TIMING: timestamp queries (gpu_timing.rs).
                 // Skipped on PowerVR Rogue / A/B-Series Vulkan drivers to avoid
                 // per-frame query resolves and `"gpu timing read"` map_async
                 // readbacks on TBDR drivers.
@@ -410,7 +410,7 @@ pub fn wgpu_options(bench_mode: bool) -> egui_wgpu::WgpuConfiguration {
                 // with them and 1.79-1.81 GB with these, with the same frame
                 // instructions, GPU time and texture load time (RX 9070,
                 // Vulkan; Windows RTX 3070: 1.83-2.09 -> 1.58-1.61 GB).
-                // STUDIO 808_GPU_MEMORY=performance: wgpu's default blocks.
+                // RUSTUDIO_GPU_MEMORY=performance: wgpu's default blocks.
                 if std::env::var("STUDIO 808_GPU_MEMORY").ok().as_deref() != Some("performance") {
                     d.memory_hints = egui_wgpu::wgpu::MemoryHints::MemoryUsage;
                 }

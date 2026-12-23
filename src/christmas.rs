@@ -7,9 +7,9 @@ use std::time::Duration;
 
 use egui::{Color32, ColorImage, Pos2, Rect, Sense, TextureHandle, TextureOptions};
 
-/// True during December (local clock), except under `STUDIO 808_DETERMINISTIC`
+/// True during December (local clock), except under `RUSTUDIO_DETERMINISTIC`
 /// so automated checks stay stable year-round.
-/// `STUDIO 808_CHRISTMAS=1` / `0` overrides for local testing.
+/// `RUSTUDIO_CHRISTMAS=1` / `0` overrides for local testing.
 pub fn is_active() -> bool {
     static ACTIVE: OnceLock<bool> = OnceLock::new();
     *ACTIVE.get_or_init(|| {
