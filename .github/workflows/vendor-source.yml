@@ -61,13 +61,25 @@ jobs:
           root = Path(".")
           replacements = [
               ("Rustudio", "STUDIO 808"),
-              ("RUSTUDIO", "STUDIO 808"),
               ("io.github.rippelz.rustudio", "io.github.oekdosq.studio808"),
           ]
           string_literal = re.compile(r'"(?:\\.|[^"\\])*"')
 
           def replace_text(value):
               for old, new in replacements:
+                  value = value.replace(old, new)
+              return value
+
+          def replace_rust_string(value):
+              value = replace_text(value)
+              for old, new in [
+                  ("rustudio {} ready.", "STUDIO 808 {} ready."),
+                  ("rustudio {} ({}) crashed:", "STUDIO 808 {} ({}) crashed:"),
+                  ("rustudio: crash report written to", "STUDIO 808: crash report written to"),
+                  ("rustudio crashed: fatal signal", "STUDIO 808 crashed: fatal signal"),
+                  ("rustudio crashed: fatal", "STUDIO 808 crashed: fatal"),
+                  ("rustudio crashed last time:", "STUDIO 808 crashed last time:"),
+              ]:
                   value = value.replace(old, new)
               return value
 
@@ -80,9 +92,11 @@ jobs:
                   continue
               suffix = path.suffix.lower()
               if suffix == ".rs":
+                  updated = string_literal.sub(lambda m: replace_rust_string(m.group(0)), data)
+              elif suffix in {".toml", ".properties"}:
                   updated = string_literal.sub(lambda m: replace_text(m.group(0)), data)
-              elif suffix in {".toml", ".properties", ".java"}:
-                  updated = string_literal.sub(lambda m: replace_text(m.group(0)), data)
+              elif suffix == ".java":
+                  updated = string_literal.sub(lambda m: replace_rust_string(m.group(0)), data)
               elif suffix == ".xml":
                   updated = re.sub(r'android:label="Rustudio"', 'android:label="STUDIO 808"', data)
                   updated = re.sub(r'<string name="app_name">Rustudio</string>', '<string name="app_name">STUDIO 808</string>', updated)
