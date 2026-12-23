@@ -34,10 +34,6 @@ jobs:
       - name: Checkout STUDIO 808 build config
         uses: actions/checkout@v4
 
-      - name: Get pinned Rustudio source
-        run: |
-          git clone --depth 1 --branch v0.11.4 https://github.com/rustudio-org/rustudio.git upstream
-
       - name: Brand Android app as STUDIO 808
         run: |
           set -euo pipefail
@@ -46,7 +42,7 @@ jobs:
           from PIL import Image, ImageDraw, ImageFont
           from pathlib import Path
 
-          root = Path("upstream/assets/icons")
+          root = Path("assets/icons")
           root.mkdir(parents=True, exist_ok=True)
           size = 512
           im = Image.new("RGBA", (size, size), (19, 23, 29, 255))
@@ -67,7 +63,7 @@ jobs:
           d.text(((size-tw)//2, 330-box[1]), text, font=font, fill=(245, 242, 235, 255), stroke_width=1)
           for n in (48, 64, 128, 256):
               im.resize((n, n), Image.Resampling.LANCZOS).save(root / f"rustudio-{n}.png")
-          manifest = Path("upstream/tools/android/AndroidManifest.xml")
+          manifest = Path("tools/android/AndroidManifest.xml")
           s = manifest.read_text()
           # Give STUDIO 808 its own Android package ID so it can coexist
           # with the upstream Rustudio install instead of colliding with it.
@@ -103,7 +99,7 @@ jobs:
         uses: Swatinem/rust-cache@v2
         with:
           workspaces: |
-            upstream -> upstream/target
+            . -> target
 
       - name: Install native build dependencies
         run: |
@@ -111,13 +107,12 @@ jobs:
           sudo apt-get install -y --no-install-recommends clang lld llvm pkg-config zstd
 
       - name: Build APK
-        working-directory: upstream
         run: |
           set -euo pipefail
           chmod +x tools/android/build-apk.sh
           tools/android/build-apk.sh --arm64
           mkdir -p ../dist
-          cp target/android/rustudio-0.11.4-arm64-v8a.apk ../dist/STUDIO-808-v0.11.4-arm64-v8a.apk
+          cp target/android/rustudio-0.11.4-arm64-v8a.apk dist/STUDIO-808-v0.11.4-arm64-v8a.apk
 
       - name: Verify APK
         run: |
