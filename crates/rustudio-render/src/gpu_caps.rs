@@ -177,6 +177,13 @@ pub fn android_vulkan_blocklist_reason(info: &wgpu::AdapterInfo) -> Option<&'sta
             return Some("legacy Mali r20p0 and earlier Vulkan drivers return VK_ERROR_FRAGMENTED_POOL");
         }
     }
+    // PowerVR BXM/BXE/BXS/BXT and AXE/AXM drivers have shown a black
+    // presentation surface on affected Android 16 devices even when Vulkan
+    // instance/device creation succeeds. Prefer the GLES path for these
+    // adapters; the Android window backend retries with a GL-only instance.
+    if is_powervr_ab_series_gpu(&info.name) {
+        return Some("PowerVR A/B-Series Android Vulkan presentation is unreliable; retry with OpenGL ES");
+    }
     None
 }
 
@@ -1357,6 +1364,15 @@ mod tests {
             transient_saves_memory: None,
             limit_bucket: None,
         }
+    }
+
+    #[test]
+    fn powervr_ab_series_is_blocklisted_only_for_vulkan() {
+        use wgpu::{Backend as B, DeviceType as D};
+        let pvr_vk = info("PowerVR BXM-8-256", B::Vulkan, D::IntegratedGpu);
+        let pvr_gl = info("PowerVR BXM-8-256", B::Gl, D::IntegratedGpu);
+        assert!(android_vulkan_blocklist_reason(&pvr_vk).unwrap().contains("PowerVR A/B-Series"));
+        assert!(android_vulkan_blocklist_reason(&pvr_gl).is_none());
     }
 
     #[test]
