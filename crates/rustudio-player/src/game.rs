@@ -464,19 +464,19 @@ impl Game {
         let renderer = render_state.as_ref().map(|rs| {
             rustudio_render::gpu_health::watch(&rs.adapter, &rs.device);
             // PowerVR BXM/AXM Vulkan drivers can lose the device when
-            // render-thread queue submissions race main-thread or worker
-            // buffer allocations. Keep all wgpu work serialized on the
-            // Android UI thread for these adapters. This also disables
-            // worker-side staging/mip paths via single_context_backend.
-            if rustudio_render::gpu_caps::single_context_backend(&rs.device) {
-                rustudio_render::render_thread::set_inline(true);
-                log::warn!(
-                    target: "rustudio::gpu",
-                    "STUDIO 808 compatibility mode: serializing all GPU work for {} ({:?})",
-                    rs.adapter.get_info().name,
-                    rs.adapter.get_info().backend
-                );
-            }
+    // render-thread queue submissions race main-thread or worker
+    // buffer allocations. Keep all wgpu work serialized on the
+    // Android UI thread for these adapters. This also disables
+    // worker-side staging/mip paths via single_context_backend.
+    if rustudio_render::gpu_caps::single_context_backend(&rs.device) {
+        rustudio_render::render_thread::set_inline(true);
+        log::warn!(
+            target: "rustudio::gpu",
+            "STUDIO 808 compatibility mode: serializing all GPU work for {} ({:?})",
+            rs.adapter.get_info().name,
+            rs.adapter.get_info().backend
+        );
+    }
             // Weak-GPU mode and the renderer's binding set (gpu_caps.rs),
             // before automatic_quality below takes its first level.
             let caps = rustudio_render::gpu_caps::GpuCaps::of_adapter(&rs.adapter, &rs.device);
