@@ -1,6 +1,10 @@
 name: Vendor upstream source into STUDIO 808
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/vendor-source.yml"
   workflow_dispatch:
     inputs:
       upstream_tag:
