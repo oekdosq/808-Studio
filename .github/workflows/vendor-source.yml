@@ -100,6 +100,7 @@ jobs:
               elif suffix == ".xml":
                   updated = re.sub(r'android:label="Rustudio"', 'android:label="STUDIO 808"', data)
                   updated = re.sub(r'<string name="app_name">Rustudio</string>', '<string name="app_name">STUDIO 808</string>', updated)
+                  updated = updated.replace('android:value="Keeps the active Rustudio', 'android:value="Keeps the active STUDIO 808')
               elif suffix in {".md", ".txt", ".json", ".json5", ".html", ".css", ".js", ".mjs", ".ts", ".tsx", ".svg", ".desktop"}:
                   updated = replace_text(data)
               else:
