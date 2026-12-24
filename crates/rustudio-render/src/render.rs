@@ -16427,12 +16427,26 @@ impl Renderer {
     /// Whether the mesh at this slot is drawn with back faces culled:
     /// built-in shapes always, loaded meshes when mesh_cull_slot says so.
     fn culls_back(&self, slot: usize) -> bool {
+        // PowerVR GLES drivers can reject viewport mesh winding after Android's
+        // Vulkan fallback. Keep both faces; depth testing still occludes hidden faces.
+        let name = self.caps.name.to_ascii_lowercase();
+        if self.caps.backend == wgpu::Backend::Gl
+            && ["powervr", "bxm", "bxe", "bxs", "bxt", "axe", "axm"].iter().any(|n| name.contains(n))
+        {
+            return false;
+        }
         slot < BUILTIN_MESHES || self.meshes.get(slot).is_some_and(|m| m.cull == Some(true))
     }
 
     /// Whether the slot's sides are known (built-in shapes, file meshes)
     /// rather than drawn two-sided for an unknown winding (CSG).
     fn culling_known(&self, slot: usize) -> bool {
+        let name = self.caps.name.to_ascii_lowercase();
+        if self.caps.backend == wgpu::Backend::Gl
+            && ["powervr", "bxm", "bxe", "bxs", "bxt", "axe", "axm"].iter().any(|n| name.contains(n))
+        {
+            return false;
+        }
         slot < BUILTIN_MESHES || self.meshes.get(slot).is_some_and(|m| m.cull.is_some())
     }
 }
