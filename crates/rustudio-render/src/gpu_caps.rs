@@ -468,9 +468,32 @@ impl GpuCaps {
                 .allowed_usages
                 .contains(wgpu::TextureUsages::STORAGE_BINDING);
         caps.vram_bytes = adapter_vram_bytes(adapter);
-        record_rgba16f_format_features(
-            adapter.get_texture_format_features(wgpu::TextureFormat::Rgba16Float),
-        );
+        let rgba16f = adapter.get_texture_format_features(wgpu::TextureFormat::Rgba16Float);
+        record_rgba16f_format_features(rgba16f);
+
+        // Android PowerVR drivers can expose the adapter and create a device
+        // successfully while rejecting or mishandling individual render
+        // target formats later. Record the exact format capabilities once at
+        // device initialization so a black viewport can be distinguished
+        // from a scene/presentation failure without forcing a GPU readback.
+        if cfg!(target_os = "android") {
+            let depth32 = adapter.get_texture_format_features(wgpu::TextureFormat::Depth32Float);
+            let rgb10a2 = adapter.get_texture_format_features(wgpu::TextureFormat::Rgb10a2Unorm);
+            let r16f = adapter.get_texture_format_features(wgpu::TextureFormat::R16Float);
+            log::info!(
+                target: "rustudio::gpu",
+                "Android render-format capabilities: backend={:?}, RGBA16F usages={:?} flags={:?}; Depth32Float usages={:?} flags={:?}; Rgb10a2Unorm usages={:?} flags={:?}; R16Float usages={:?} flags={:?}",
+                caps.backend,
+                rgba16f.allowed_usages,
+                rgba16f.flags,
+                depth32.allowed_usages,
+                depth32.flags,
+                rgb10a2.allowed_usages,
+                rgb10a2.flags,
+                r16f.allowed_usages,
+                r16f.flags,
+            );
+        }
         caps
     }
 
