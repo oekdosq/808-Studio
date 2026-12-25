@@ -13051,8 +13051,20 @@ impl Renderer {
         size: [u32; 2],
         frame: &Frame,
         fx: Option<&crate::world_gui::FxFrame>,
-        off: CullOff,
+        mut off: CullOff,
     ) -> Option<egui::TextureId> {
+        // PowerVR BXM GLES has exhibited a sky-only viewport even when the
+        // scene contains uploaded parts. Temporarily bypass every visibility
+        // rejection stage on this driver family; keep normal depth testing.
+        let gpu_name = self.caps.name.to_ascii_lowercase();
+        if self.caps.backend == wgpu::Backend::Gl
+            && ["powervr", "bxm", "bxe", "bxs", "bxt", "axe", "axm"].iter().any(|n| gpu_name.contains(n))
+        {
+            off.occlusion = true;
+            off.frustum = true;
+            off.lod = true;
+            off.distance = true;
+        }
         let water_travel = self.water_clock.advance(frame.water);
         let fx = fx.filter(|f| !f.draws.is_empty());
         let svc_t0 = Instant::now();
